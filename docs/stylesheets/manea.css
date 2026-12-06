@@ -1,0 +1,1138 @@
+/* Paleta oficial Manea-Pirka (#00453D, #FFA02E, #FAF4DC) */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #00453d;
+  --md-primary-fg-color--light: #0d5e54;
+  --md-primary-fg-color--dark: #00312b;
+  --md-primary-bg-color: #faf4dc;
+  --md-accent-fg-color: #e6820e;
+  --md-accent-fg-color--transparent: rgba(255, 160, 46, 0.14);
+
+  --manea-green: #00453d;
+  --manea-green-deep: #002b26;
+  --manea-amber: #ffa02e;
+  --manea-cream: #faf4dc;
+  --manea-card-bg: #ffffff;
+  --manea-card-border: rgba(0, 69, 61, 0.14);
+  --manea-track-bg: rgba(0, 69, 61, 0.11);
+  --manea-input-bg: #f8faf9;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #00453d;
+  --md-primary-fg-color--light: #0f6b60;
+  --md-primary-fg-color--dark: #002b26;
+  --md-accent-fg-color: #ffa02e;
+  --md-accent-fg-color--transparent: rgba(255, 160, 46, 0.16);
+
+  --manea-green: #00453d;
+  --manea-green-deep: #002420;
+  --manea-amber: #ffa02e;
+  --manea-cream: #faf4dc;
+  --manea-card-bg: #1e2329;
+  --manea-card-border: rgba(255, 160, 46, 0.22);
+  --manea-track-bg: rgba(255, 255, 255, 0.1);
+  --manea-input-bg: #161b22;
+}
+
+/* Seguridad responsive global para componentes propios */
+.manea-hero-banner,
+.manea-hero-banner *,
+.manea-kpis *,
+.manea-cards *,
+.manea-showcase-grid *,
+.manea-progress-hero *,
+.manea-roadmap-list *,
+.manea-form-shell,
+.manea-form-shell *,
+.manea-chart-grid * {
+  box-sizing: border-box;
+}
+
+/* Diagramas Mermaid con tarjeta elegante y scroll táctil en móvil */
+.mermaid {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--manea-card-bg);
+  border: 1px solid var(--manea-card-border);
+  border-radius: 16px;
+  padding: 1.25rem 1rem;
+  margin: 1.15rem 0 1.6rem 0;
+  box-shadow: 0 8px 24px rgba(0, 43, 38, 0.06);
+  text-align: center;
+}
+
+/* =========================================================
+   Esquemas Visuales de Arquitectura (100% Responsive)
+   ========================================================= */
+.manea-arch-board {
+  background: linear-gradient(145deg, #00352f 0%, #00211d 100%);
+  border: 1px solid rgba(255, 160, 46, 0.3);
+  border-radius: 18px;
+  padding: 1.5rem 1.4rem;
+  margin: 1.2rem 0 2rem 0;
+  color: #faf4dc;
+  box-shadow: 0 16px 36px rgba(0, 43, 38, 0.22);
+}
+
+.manea-arch-board__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(250, 244, 220, 0.14);
+}
+
+.manea-arch-board__title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #faf4dc;
+}
+
+.manea-arch-board__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.74rem;
+  color: rgba(250, 244, 220, 0.85);
+}
+
+.manea-legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.manea-legend-dot::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.manea-legend-dot--amber::before {
+  background: #ffa02e;
+  box-shadow: 0 0 8px rgba(255, 160, 46, 0.75);
+}
+
+.manea-legend-dot--teal::before {
+  background: #2dd4bf;
+  box-shadow: 0 0 8px rgba(45, 212, 191, 0.65);
+}
+
+.manea-arch-layers {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.manea-arch-layer {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(250, 244, 220, 0.14);
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.manea-arch-layer--highlight {
+  border-color: rgba(255, 160, 46, 0.45);
+  background: rgba(255, 160, 46, 0.06);
+}
+
+.manea-arch-layer__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.25rem;
+}
+
+.manea-arch-step {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #ffa02e;
+  color: #002b26;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.manea-arch-layer__title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #faf4dc;
+  line-height: 1.25;
+}
+
+.manea-arch-node {
+  background: rgba(0, 33, 29, 0.82);
+  border: 1px solid rgba(250, 244, 220, 0.14);
+  border-left: 3px solid #2dd4bf;
+  border-radius: 10px;
+  padding: 0.68rem 0.78rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.manea-arch-node--amber {
+  border-left-color: #ffa02e;
+}
+
+.manea-arch-node__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #ffa02e;
+  margin-top: 2px;
+}
+
+.manea-arch-node--teal .manea-arch-node__icon {
+  color: #2dd4bf;
+}
+
+.manea-arch-node strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #faf4dc;
+  line-height: 1.25;
+}
+
+.manea-arch-node span {
+  display: block;
+  font-size: 0.74rem;
+  color: rgba(250, 244, 220, 0.76);
+  line-height: 1.35;
+  margin-top: 0.15rem;
+}
+
+.manea-arch-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.2rem;
+  min-width: 78px;
+}
+
+.manea-arch-link__badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 160, 46, 0.16);
+  color: #ffc273;
+  border: 1px solid rgba(255, 160, 46, 0.4);
+  line-height: 1.2;
+}
+
+.manea-arch-link__badge--teal {
+  background: rgba(45, 212, 191, 0.14);
+  color: #7eece0;
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
+.manea-arch-arrow {
+  width: 54px;
+  height: 22px;
+  overflow: visible;
+}
+
+.manea-arch-arrow--down {
+  display: none;
+  width: 24px;
+  height: 36px;
+}
+
+@keyframes maneaFlowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.manea-flow-line {
+  stroke-dasharray: 6 6;
+  animation: maneaFlowDash 1.4s linear infinite;
+}
+
+/* =========================================================
+   Esquema 2: Ciclo Energético y Decisión Inercial
+   ========================================================= */
+.manea-cycle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 1.2rem 0 2rem 0;
+}
+
+.manea-cycle-step {
+  background: var(--manea-card-bg);
+  border: 1px solid var(--manea-card-border);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.manea-cycle-step--sleep {
+  border-left: 5px solid #00453d;
+}
+
+.manea-cycle-step--tx {
+  border-left: 5px solid #ffa02e;
+}
+
+.manea-cycle-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--manea-green);
+  color: #faf4dc;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.manea-cycle-step--tx .manea-cycle-num {
+  background: #ffa02e;
+  color: #002b26;
+}
+
+.manea-cycle-connector {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-accent-fg-color);
+  letter-spacing: 0.03em;
+}
+
+.manea-cycle-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+
+.manea-branch {
+  background: var(--manea-card-bg);
+  border: 2px solid var(--manea-card-border);
+  border-radius: 14px;
+  padding: 1.05rem 1.15rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+}
+
+.manea-branch--eco {
+  border-color: rgba(14, 159, 120, 0.45);
+}
+
+.manea-branch--gnss {
+  border-color: rgba(255, 160, 46, 0.55);
+}
+
+.manea-branch__tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.manea-branch--eco .manea-branch__tag {
+  background: rgba(14, 159, 120, 0.16);
+  color: #0e9f78;
+}
+
+.manea-branch--gnss .manea-branch__tag {
+  background: rgba(255, 160, 46, 0.18);
+  color: #e6820e;
+}
+
+.manea-branch h4 {
+  margin: 0 0 0.45rem 0 !important;
+  font-size: 0.96rem !important;
+}
+
+.manea-branch ul {
+  margin: 0 !important;
+  padding-left: 1.1rem !important;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   Esquema 3: Mapa Visual de Trama Binaria (15 bytes)
+   ========================================================= */
+.manea-packet-box {
+  background: var(--manea-card-bg);
+  border: 1px solid var(--manea-card-border);
+  border-radius: 14px;
+  padding: 1.15rem 1.2rem;
+  margin: 1rem 0 1.6rem 0;
+}
+
+.manea-packet-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.manea-packet-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2.4fr 2.4fr 1.4fr 1.2fr 1.2fr 1.2fr;
+  gap: 0.35rem;
+}
+
+.manea-byte-seg {
+  border-radius: 9px;
+  padding: 0.55rem 0.4rem;
+  text-align: center;
+  color: #faf4dc;
+  background: #00453d;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.manea-byte-seg strong {
+  display: block;
+  font-size: 0.76rem;
+}
+
+.manea-byte-seg span {
+  opacity: 0.85;
+  font-size: 0.68rem;
+}
+
+.manea-byte-seg--amber {
+  background: #d97a08;
+  color: #ffffff;
+}
+
+.manea-byte-seg--teal {
+  background: #0f766e;
+}
+
+.manea-byte-seg--dark {
+  background: #002b26;
+}
+
+@media (max-width: 960px) {
+  .manea-arch-layers {
+    grid-template-columns: 1fr;
+  }
+  .manea-arch-link {
+    flex-direction: row;
+    min-width: 0;
+    padding: 0.25rem 0;
+  }
+  .manea-arch-arrow--right {
+    display: none;
+  }
+  .manea-arch-arrow--down {
+    display: block;
+  }
+  .manea-packet-bar {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .manea-arch-board {
+    padding: 1.1rem 0.9rem;
+    border-radius: 14px;
+  }
+  .manea-packet-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Header & Tabs */
+.md-header {
+  background-color: var(--manea-green);
+}
+
+.md-tabs {
+  background-color: #003831;
+}
+
+/* =========================================================
+   Landing Hero Fotográfico (Desktop + Mobile stack limpio)
+   ========================================================= */
+.manea-hero-banner {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0.4rem 0 2.2rem 0;
+  border: 1px solid rgba(255, 160, 46, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 43, 38, 0.22);
+  background: #002b26;
+}
+
+.manea-hero-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% center;
+  z-index: 0;
+}
+
+.manea-hero-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(0, 43, 38, 0.94) 0%,
+    rgba(0, 43, 38, 0.80) 46%,
+    rgba(0, 43, 38, 0.10) 100%
+  );
+  z-index: 1;
+}
+
+.manea-hero-banner__content {
+  position: relative;
+  z-index: 2;
+  max-width: 590px;
+  width: 100%;
+  padding: 2.3rem 2.2rem;
+  color: #faf4dc;
+}
+
+.manea-hero__logo {
+  max-width: 215px;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.manea-hero__badge {
+  display: inline-block;
+  background: rgba(255, 160, 46, 0.22);
+  color: #ffa02e;
+  border: 1px solid rgba(255, 160, 46, 0.55);
+  border-radius: 999px;
+  padding: 0.24rem 0.78rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.manea-hero-banner__content h1 {
+  color: #faf4dc !important;
+  font-size: clamp(1.42rem, 3.2vw, 2rem) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 0.8rem 0 !important;
+  font-weight: 800 !important;
+}
+
+.manea-hero-banner__content p {
+  color: rgba(250, 244, 220, 0.93);
+  font-size: clamp(0.9rem, 1.8vw, 0.98rem);
+  line-height: 1.58;
+  margin: 0 0 1.35rem 0;
+}
+
+.manea-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.manea-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none !important;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.manea-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.manea-btn--primary {
+  background: #ffa02e;
+  color: #002b26 !important;
+  box-shadow: 0 6px 16px rgba(255, 160, 46, 0.3);
+}
+
+.manea-btn--outline {
+  background: rgba(0, 43, 38, 0.45);
+  color: #faf4dc !important;
+  border: 1px solid rgba(250, 244, 220, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.manea-btn--secondary {
+  background: var(--manea-green);
+  color: #faf4dc !important;
+}
+
+/* =========================================================
+   Tarjetas de Consumo / KPIs
+   ========================================================= */
+.manea-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0 2.1rem 0;
+}
+
+.manea-kpi {
+  background: var(--manea-card-bg);
+  border: 1px solid var(--manea-card-border);
+  border-top: 4px solid var(--manea-amber);
+  border-radius: 14px;
+  padding: 1.15rem 1.2rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.manea-kpi__label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+  font-weight: 700;
+}
+
+.manea-kpi__value {
+  font-size: clamp(1.32rem, 3vw, 1.65rem);
+  font-weight: 800;
+  margin: 0.3rem 0;
+  color: var(--md-accent-fg-color);
+  line-height: 1.2;
+}
+
+.manea-kpi__desc {
+  font-size: 0.85rem;
+  opacity: 0.88;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   Tarjetas de Objetivos & Galería Visual
+   ========================================================= */
+.manea-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem 0;
+}
+
+.manea-card {
+  background: var(--manea-card-bg);
+  border: 1px solid var(--manea-card-border);
+  border-radius: 14px;
+  padding: 1.2rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.manea-card h3 {
+  margin-top: 0 !important;
+  font-size: 1rem !important;
+}
+
+.manea-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.1rem;
+  margin: 1.1rem 0 2rem 0;
+}
+
+.manea-photo-card {
+  background: var(--manea-card-bg);
+  border: 1px solid var(--manea-card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.manea-photo-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.manea-photo-card--wide {
+  margin-bottom: 1.7rem;
+}
+
+.manea-photo-card--wide img {
+  aspect-ratio: 16 / 9;
+  max-height: 320px;
+  object-position: center 35%;
+}
+
+.manea-photo-card--product img {
+  object-fit: contain;
+  background: #ffffff;
+  padding: 0.6rem;
+}
+
+.manea-photo-card__caption {
+  padding: 0.9rem 1.05rem;
+  font-size: 0.85rem;
+  line-height: 1.48;
+}
+
+.manea-photo-card__caption strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.93rem;
+}
+
+/* =========================================================
+   Barras de Carga / Progreso (Estado y Hoja de Ruta)
+   ========================================================= */
+.manea-progress-hero {
+  background: linear-gradient(135deg, #00453d 0%, #002b26 100%);
+  color: #faf4dc;
+  border-radius: 16px;
+  padding: 1.55rem 1.65rem;
+  margin: 1rem 0 2rem 0;
+  border: 1px solid rgba(255, 160, 46, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 43, 38, 0.2);
+}
+
+.manea-progress-hero__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.manea-progress-hero__title {
+  font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+  font-weight: 700;
+  margin: 0;
+}
+
+.manea-progress-hero__pct {
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-weight: 800;
+  color: #ffa02e;
+  line-height: 1;
+}
+
+.manea-bar-track {
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(250, 244, 220, 0.16);
+  overflow: hidden;
+  position: relative;
+}
+
+.manea-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffa02e 0%, #ffc46b 100%);
+  transition: width 0.6s ease;
+  box-shadow: 0 0 12px rgba(255, 160, 46, 0.45);
+}
+
+.manea-progress-hero__note {
+  margin: 0.85rem 0 0 0;
+  font-size: 0.86rem;
+  color: rgba(250, 244, 220, 0.88);
+  line-height: 1.5;
+}
+
+.manea-roadmap-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 2rem 0;
+}
+
+.manea-milestone {
+  background: var(--manea-card-bg);
+  border: 1px solid var(--manea-card-border);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+}
+
+.manea-milestone__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.manea-milestone__title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.manea-milestone__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.manea-pill {
+  display: inline-block;
+  padding: 0.16rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.manea-pill--done {
+  background: rgba(0, 128, 96, 0.16);
+  color: #0e9f78;
+}
+
+.manea-pill--active {
+  background: rgba(255, 160, 46, 0.18);
+  color: #e6820e;
+}
+
+.manea-pill--next {
+  background: rgba(100, 116, 139, 0.18);
+  color: #64748b;
+}
+
+.manea-bar-track--card {
+  height: 11px;
+  background: var(--manea-track-bg);
+}
+
+.manea-bar-fill--green {
+  background: linear-gradient(90deg, #00453d 0%, #198574 100%);
+  box-shadow: none;
+}
+
+.manea-milestone__desc {
+  margin: 0.6rem 0 0 0;
+  font-size: 0.85rem;
+  opacity: 0.86;
+  line-height: 1.48;
+}
+
+/* =========================================================
+   Formulario de Consultas y Colaboración (Mobile-friendly)
+   ========================================================= */
+.manea-form-shell {
+  background: var(--manea-card-bg);
+  border: 1px solid var(--manea-card-border);
+  border-radius: 16px;
+  padding: 1.5rem 1.55rem;
+  margin: 1.25rem 0 2rem 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.manea-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 0.9rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.manea-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.manea-field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.manea-field input,
+.manea-field select,
+.manea-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--manea-card-border);
+  background: var(--manea-input-bg);
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.manea-field input:focus,
+.manea-field select:focus,
+.manea-field textarea:focus {
+  border-color: var(--manea-amber);
+  box-shadow: 0 0 0 3px rgba(255, 160, 46, 0.18);
+}
+
+.manea-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.manea-profile-opt {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.manea-profile-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.manea-profile-opt__box {
+  border: 2px solid var(--manea-card-border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: var(--manea-input-bg);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  height: 100%;
+}
+
+.manea-profile-opt input:checked + .manea-profile-opt__box {
+  border-color: var(--manea-amber);
+  background: rgba(255, 160, 46, 0.1);
+}
+
+.manea-profile-opt__box strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 0.25rem;
+}
+
+.manea-profile-opt__box span {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.84;
+  line-height: 1.4;
+}
+
+.manea-check-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+.manea-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--manea-card-border);
+  background: var(--manea-input-bg);
+  font-size: 0.82rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.manea-chip input {
+  accent-color: #e6820e;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+}
+
+.manea-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.manea-form-status {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  display: none;
+  word-break: break-word;
+}
+
+.manea-form-status.is-visible {
+  display: block;
+}
+
+.manea-form-status--ok {
+  background: rgba(14, 159, 120, 0.14);
+  border: 1px solid rgba(14, 159, 120, 0.4);
+}
+
+.manea-form-status--info {
+  background: rgba(255, 160, 46, 0.14);
+  border: 1px solid rgba(255, 160, 46, 0.45);
+}
+
+/* =========================================================
+   Chart Containers
+   ========================================================= */
+.manea-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0 2rem 0;
+}
+
+.manea-chart-card {
+  background: var(--manea-card-bg);
+  border: 1px solid var(--manea-card-border);
+  border-radius: 12px;
+  padding: 1.1rem 1.15rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  min-width: 0;
+}
+
+.manea-chart-card h3 {
+  margin: 0 0 0.35rem 0 !important;
+  font-size: 0.98rem !important;
+}
+
+.manea-chart-card p {
+  font-size: 0.82rem;
+  opacity: 0.82;
+  margin: 0 0 0.85rem 0;
+}
+
+.manea-chart-wrap {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+/* =========================================================
+   Adaptación Tablet & Mobile (<= 780px y <= 520px)
+   ========================================================= */
+@media (max-width: 780px) {
+  /* En móvil apilamos la foto arriba para que la vaca con el collar se vea limpia y sin texto encima */
+  .manea-hero-banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    min-height: 0;
+    border-radius: 14px;
+  }
+
+  .manea-hero-banner__bg {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 225px;
+    object-position: 32% 35%;
+    display: block;
+  }
+
+  .manea-hero-banner__overlay {
+    display: none;
+  }
+
+  .manea-hero-banner__content {
+    max-width: none;
+    padding: 1.4rem 1.25rem 1.55rem 1.25rem;
+    background: linear-gradient(180deg, #003b34 0%, #002621 100%);
+  }
+
+  .manea-hero__logo {
+    max-width: 165px;
+    margin-bottom: 0.75rem;
+  }
+
+  .manea-progress-hero {
+    padding: 1.25rem 1.15rem;
+    border-radius: 14px;
+  }
+
+  .manea-form-shell {
+    padding: 1.15rem 1rem;
+    border-radius: 14px;
+  }
+
+  /* Evita zoom automático en iOS Safari al enfocar inputs */
+  .manea-field input,
+  .manea-field select,
+  .manea-field textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .manea-hero-banner__bg {
+    height: 200px;
+  }
+
+  .manea-hero__actions .manea-btn,
+  .manea-form-actions .manea-btn {
+    width: 100%;
+  }
+
+  .manea-chart-card {
+    padding: 0.95rem 0.85rem;
+  }
+
+  .manea-chart-wrap {
+    height: 235px;
+  }
+
+  .manea-chip {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.72rem;
+  }
+}

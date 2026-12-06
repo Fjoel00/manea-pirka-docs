@@ -1,0 +1,77 @@
+site_name: Manea-Pirka
+site_description: Monitoreo ganadero inteligente de ultra bajo consumo para campo abierto.
+site_author: Equipo Manea-Pirka
+
+theme:
+  name: material
+  language: es
+  logo: assets/logo-icon.svg
+  favicon: assets/logo-icon.svg
+  font:
+    text: Plus Jakarta Sans
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Cambiar a modo claro
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+
+nav:
+  - Inicio: index.md
+  - Arquitectura: arquitectura.md
+  - Resultados y Métricas: resultados.md
+  - Plataforma (Backend & Frontend):
+      - Resumen Tecnológico: plataforma/index.md
+      - Backend e Ingesta: plataforma/backend.md
+      - Frontend y Visualización: plataforma/frontend.md
+      - Infraestructura y Despliegue: plataforma/infraestructura.md
+  - Estado y Hoja de Ruta: estado-proyecto.md
+  - Consultas y Colaboración: colaborar.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - stylesheets/manea.css
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js
+  - javascripts/charts.js
+  - javascripts/colaborar.js
+
+copyright: Copyright &copy; 2026 Manea-Pirka — Documentación Pública del Proyecto

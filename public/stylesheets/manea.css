@@ -1293,6 +1293,10 @@ body:has(.manea-hero-banner) .md-content__inner {
   margin-top: 0.5rem;
 }
 
+.manea-form-actions [hidden] {
+  display: none;
+}
+
 .manea-form-status {
   margin-top: 1rem;
   padding: 0.9rem 1rem;

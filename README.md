@@ -35,9 +35,11 @@ Abrí `http://127.0.0.1:8000` en tu navegador.
 
 ## Cómo activar envíos directos del formulario en GitHub Pages
 
-Editá las primeras líneas de `docs/javascripts/colaborar.js` y completá:
+Editá las primeras líneas de `public/javascripts/colaborar.js` (la copia que usa Astro) y completá:
 - `FORMSPREE_ENDPOINT` (gratis en [formspree.io](https://formspree.io) para recibir respuestas directo al correo), y/o
 - `CONTACT_EMAIL` / `WHATSAPP_NUMBER`.
+
+Sin un canal configurado, el formulario solo permite copiar un resumen y no envía consultas. Si también usás MkDocs, replicá la configuración en `docs/javascripts/colaborar.js`.
 
 ## Cómo publicar en GitHub Pages
 

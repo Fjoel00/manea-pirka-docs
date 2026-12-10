@@ -54,6 +54,15 @@
     el.innerHTML = html;
   }
 
+  function validateForm(form, statusEl) {
+    const emptyField = Array.from(form.querySelectorAll("[required]")).find((field) => !field.value.trim());
+    if (!emptyField) return true;
+    showStatus(statusEl, "info", "Completá tu nombre, email o WhatsApp y mensaje.");
+    emptyField.focus();
+    emptyField.reportValidity();
+    return false;
+  }
+
   function initColabForm() {
     const form = document.getElementById("maneaColabForm");
     if (!form || form.dataset.bound === "1") return;
@@ -61,53 +70,58 @@
 
     const statusEl = document.getElementById("maneaFormStatus");
     const copyBtn = document.getElementById("btnCopiarResumen");
+    const submitBtn = form.querySelector("[data-collab-submit]");
+    const availability = form.querySelector("[data-collab-availability]");
+    const hasChannel = Boolean(CONFIG.FORMSPREE_ENDPOINT || CONFIG.CONTACT_EMAIL || CONFIG.WHATSAPP_NUMBER);
+
+    if (submitBtn) {
+      submitBtn.hidden = !hasChannel;
+      submitBtn.disabled = !hasChannel;
+      if (!CONFIG.FORMSPREE_ENDPOINT) submitBtn.textContent = "Ver opciones de envío";
+    }
+    if (availability && hasChannel) {
+      availability.textContent = CONFIG.FORMSPREE_ENDPOINT
+        ? "Podés enviar la consulta al equipo o copiar un resumen."
+        : "Podés preparar la consulta y elegir cómo enviarla, o copiar un resumen.";
+    }
 
     if (copyBtn) {
+      copyBtn.disabled = false;
+      if (!hasChannel) copyBtn.classList.replace("manea-btn--secondary", "manea-btn--primary");
       copyBtn.addEventListener("click", async function () {
+        if (!validateForm(form, statusEl)) return;
         const data = buildSummary(form);
-        if (!data.payload.nombre || !data.payload.contacto || !data.payload.mensaje) {
-          showStatus(
-            statusEl,
-            "info",
-            "Completá al menos <strong>Nombre</strong>, <strong>Email o WhatsApp</strong> y tu <strong>Mensaje</strong> antes de copiar el resumen."
-          );
-          return;
-        }
         try {
           await navigator.clipboard.writeText(data.text);
           showStatus(
             statusEl,
             "ok",
-            "<strong>Resumen copiado al portapapeles.</strong> Ya podés pegarlo directamente por WhatsApp o correo."
+            "<strong>Resumen copiado.</strong> No se envió la consulta."
           );
         } catch (_) {
-          showStatus(
-            statusEl,
-            "info",
-            "Copiá este texto manualmente:<br><pre style='white-space:pre-wrap;margin-top:0.5rem;'>" +
-              data.text.replace(/</g, "&lt;") +
-              "</pre>"
-          );
+          showStatus(statusEl, "info", "No pudimos acceder al portapapeles. Copiá el resumen manualmente.");
+          const output = document.createElement("textarea");
+          output.className = "manea-collab-copy-output";
+          output.setAttribute("aria-label", "Resumen para copiar");
+          output.readOnly = true;
+          output.rows = 7;
+          output.value = data.text;
+          statusEl.append(output);
+          output.focus();
+          output.select();
         }
       });
     }
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
+      if (!hasChannel || submitBtn?.disabled || !validateForm(form, statusEl)) return;
       const data = buildSummary(form);
-
-      if (!data.payload.nombre || !data.payload.contacto || !data.payload.mensaje) {
-        showStatus(
-          statusEl,
-          "info",
-          "Por favor completá los campos obligatorios marcados con <strong>*</strong> (Nombre, Email o WhatsApp y Mensaje)."
-        );
-        return;
-      }
 
       // 1) Si configuraron Formspree, envía directo por POST JSON
       if (CONFIG.FORMSPREE_ENDPOINT) {
         try {
+          if (submitBtn) submitBtn.disabled = true;
           showStatus(statusEl, "info", "Enviando tu consulta...");
           const resp = await fetch(CONFIG.FORMSPREE_ENDPOINT, {
             method: "POST",
@@ -131,9 +145,11 @@
           showStatus(
             statusEl,
             "info",
-            "No pudimos enviar automáticamente en este momento. Usá el botón <strong>Copiar resumen para compartir</strong> para enviarlo directo."
+            "No pudimos enviar la consulta. Podés volver a intentar o usar <strong>Copiar resumen</strong>."
           );
           return;
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
         }
       }
 
@@ -168,23 +184,10 @@
           statusEl,
           "ok",
           "<strong>¡Tu mensaje está listo!</strong> Elegí cómo enviarlo:<div style='margin-top:0.65rem;display:flex;gap:0.6rem;flex-wrap:wrap;'>" +
-            links.join("") +
+          links.join("") +
             "</div>"
         );
-        return;
       }
-
-      // 3) Modo demostración / previo a configurar Formspree o email
-      try {
-        await navigator.clipboard.writeText(data.text);
-      } catch (_) {}
-
-      showStatus(
-        statusEl,
-        "ok",
-        "<strong>¡Consulta preparada y copiada al portapapeles!</strong> " +
-          "Para recibir envíos automáticos al correo desde GitHub Pages, solo pegá tu URL de Formspree o email en <code>docs/javascripts/colaborar.js</code>."
-      );
     });
   }
 

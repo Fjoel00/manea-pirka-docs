@@ -8,9 +8,171 @@ const base = import.meta.env.BASE_URL.endsWith("/")
 ---
 
 <SiteLayout
-  title="Consultas y Colaboración"
+  title="Participar"
   description="Sumate a validar Manea-Pirka en el campo o colaborar con el desarrollo técnico."
 >
-  <MarkdownContent source={source} sourcePath="docs/participar/index.md" />
+  <div class="participate-page">
+    <MarkdownContent source={source} sourcePath="docs/participar/index.md" />
+  </div>
   <script is:inline src={`${base}javascripts/colaborar.js`}></script>
 </SiteLayout>
+
+<style is:global>
+  .participate-page {
+    --participate-surface: var(--manea-card-bg);
+    --participate-tint: color-mix(in srgb, var(--manea-green) 5%, var(--participate-surface));
+    --participate-title: var(--manea-green-deep);
+    --participate-accent: #945000;
+    --participate-muted: var(--md-default-fg-color--light);
+  }
+
+  [data-md-color-scheme="slate"] .participate-page {
+    --participate-surface: color-mix(in srgb, var(--manea-card-bg) 65%, var(--manea-green-deep));
+    --participate-tint: color-mix(in srgb, var(--manea-track-bg) 45%, var(--participate-surface));
+    --participate-title: var(--md-default-fg-color);
+    --participate-accent: var(--manea-amber);
+  }
+
+  .participate-page .content-page { max-width: 74rem; }
+
+  .participate-page .manea-participate-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--manea-card-border);
+    border-radius: 1.2rem;
+    background: radial-gradient(ellipse at top left, var(--participate-tint), transparent 75%), var(--participate-surface);
+  }
+
+  .participate-page .manea-participate-hero__copy {
+    align-self: center;
+    padding: clamp(1rem, 4vw, 2.65rem);
+  }
+
+  .participate-page .manea-participate-hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .participate-page .manea-participate-eyebrow {
+    color: var(--participate-accent);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .participate-page :is(.manea-participate-hero, #formulario) :is(h1, h2) {
+    margin: 0.3rem 0 0.65rem;
+    color: var(--participate-title);
+  }
+
+  .participate-page :is(.manea-participate-hero p, .manea-participate-intro) {
+    max-width: 60ch;
+    margin: 0 0 0.9rem;
+    color: var(--participate-muted);
+  }
+
+  .participate-page #formulario {
+    max-width: 67rem;
+    margin: clamp(1.75rem, 4vw, 3rem) auto 0;
+    scroll-margin-top: 6rem;
+  }
+
+  .participate-page .manea-form-shell {
+    padding: clamp(0.9rem, 2.8vw, 1.5rem);
+    background: var(--participate-surface);
+  }
+
+  .participate-page .manea-participate-group {
+    display: block;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .participate-page .manea-participate-group legend {
+    margin-bottom: 0.55rem;
+    padding: 0;
+    color: var(--participate-title);
+    font-weight: 800;
+  }
+
+  .participate-page .manea-profile-grid { margin-bottom: 0; }
+  .participate-page .manea-profile-opt__box strong { color: var(--participate-title); }
+  .participate-page .manea-profile-opt__box span { color: var(--participate-muted); opacity: 1; }
+  .participate-page :is(.manea-participate-fields-note, .manea-field label > span, .manea-participate-topics summary span) {
+    color: var(--participate-muted);
+    font-size: 0.81rem;
+    font-weight: 500;
+  }
+
+  .participate-page .manea-participate-fields-note { margin: -0.3rem 0 0.75rem; }
+  .participate-page .manea-participate-topics {
+    margin: 0.8rem 0 1.3rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--manea-card-border);
+    border-radius: 0.7rem;
+    background: var(--participate-tint);
+  }
+
+  .participate-page .manea-participate-topics summary {
+    color: var(--participate-title);
+    font-size: 0.86rem;
+    font-weight: 750;
+    cursor: pointer;
+  }
+
+  .participate-page .manea-check-grid { margin: 0.55rem 0 0.2rem; }
+  .participate-page .manea-chip:has(input:checked) { border-color: var(--participate-accent); }
+  .participate-page .manea-chip input[type="checkbox"] { flex: 0 0 auto; }
+  .participate-page .manea-form-grid { margin-bottom: 0; }
+
+  .participate-page .manea-participate-availability {
+    margin: 0.25rem 0 0.8rem;
+    padding: 0.65rem 0.8rem;
+    border-inline-start: 3px solid var(--participate-accent);
+    border-radius: 0.45rem;
+    background: var(--participate-tint);
+    color: var(--participate-muted);
+    font-size: 0.84rem;
+  }
+
+  .participate-page .manea-participate-availability strong { color: var(--participate-title); }
+  .participate-page :is(a, button, summary):focus-visible { outline: 2px solid var(--participate-accent); outline-offset: 3px; }
+  .participate-page .manea-form-actions :disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .participate-page .manea-form-status:empty {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  [data-md-color-scheme="slate"] .participate-page .manea-btn--secondary {
+    color: var(--participate-title);
+    border-color: var(--manea-card-border);
+    background: var(--participate-tint);
+  }
+
+  .participate-page .manea-form-status .manea-collab-copy-output {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--manea-card-border);
+    border-radius: 0.5rem;
+    background: var(--manea-input-bg);
+    color: var(--participate-title);
+    font: inherit;
+    resize: vertical;
+  }
+
+  @media (max-width: 670px) {
+    .participate-page .manea-participate-hero { grid-template-columns: 1fr; }
+    .participate-page .manea-participate-hero img { height: auto; aspect-ratio: 16 / 8; }
+  }
+</style>

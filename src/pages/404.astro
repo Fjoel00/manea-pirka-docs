@@ -1,0 +1,41 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout title="Página no encontrada" description="La página que buscás no existe o fue movida.">
+  <section class="not-found">
+    <span>404 · Página no encontrada</span>
+    <h1>Este camino no está en el mapa.</h1>
+    <p>La página pudo cambiar de dirección. Volvé al inicio o explorá las secciones del proyecto.</p>
+    <a class="manea-btn manea-btn--primary" href={base}>Volver al inicio</a>
+  </section>
+</SiteLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    min-height: 65vh;
+    align-content: center;
+    justify-items: start;
+    padding-block: 3rem;
+  }
+
+  .not-found > span {
+    color: #ad5c00;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .not-found h1 {
+    margin: 0.6rem 0;
+  }
+
+  .not-found p {
+    max-width: 36rem;
+    margin: 0 0 1.4rem;
+    color: #52606d;
+  }
+</style>

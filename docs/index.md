@@ -1,7 +1,13 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 # Manea-Pirka
 
 <div class="manea-hero-banner">
-  <img src="assets/hero-campo.jpg" alt="Ganado en pastizal abierto con collar inteligente Manea-Pirka" class="manea-hero-banner__bg">
+  <div role="img" aria-label="Ganado en pastizal abierto con collar inteligente Manea-Pirka" class="manea-hero-banner__bg"></div>
   <div class="manea-hero-banner__overlay"></div>
   <div class="manea-hero-banner__content">
     <img src="assets/logo-horizontal.svg" alt="Manea-Pirka" class="manea-hero__logo">
@@ -12,8 +18,8 @@
       tus animales en campos extensos, anticipar problemas y ahorrar tiempo en cada recorrida.
     </p>
     <div class="manea-hero__actions">
-      <a href="estado-proyecto/" class="manea-btn manea-btn--primary">Ver Avance del Proyecto</a>
-      <a href="colaborar/" class="manea-btn manea-btn--outline">Consultas y MVP Real</a>
+      <a href="proyecto/" class="manea-btn manea-btn--primary">Ver Avance del Proyecto</a>
+      <a href="participar/" class="manea-btn manea-btn--outline">Consultas y MVP Real</a>
     </div>
   </div>
 </div>
@@ -97,7 +103,7 @@ El foco principal del collar es lograr la **máxima duración de batería posibl
 
 ## Explorá el Proyecto
 
-- **¿Querés ver qué tanto avanzamos?** Visitá [Estado y Hoja de Ruta](estado-proyecto.md).
-- **¿Querés ver los gráficos y pruebas obtenidas?** Entrá a [Resultados y Métricas](resultados.md).
-- **¿Buscás el detalle técnico o la plataforma web?** Mirá [Arquitectura](arquitectura.md) y [Plataforma (Backend & Frontend)](plataforma/index.md).
-- **¿Tenés campo para probar el MVP o querés aportar desde lo técnico?** Completá el formulario en [Consultas y Colaboración](colaborar.md).
+- **¿Querés ver qué tanto avanzamos?** Visitá [Estado y Hoja de Ruta](proyecto/index.md).
+- **¿Querés ver los gráficos y pruebas obtenidas?** Entrá a [Resultados y Métricas](tecnologia/resultados.md).
+- **¿Buscás el detalle técnico o la plataforma web?** Mirá [Arquitectura](tecnologia/arquitectura.md) y [Plataforma (Backend & Frontend)](tecnologia/plataforma/index.md).
+- **¿Tenés campo para probar el MVP o querés aportar desde lo técnico?** Completá el formulario en [Consultas y Colaboración](participar/index.md).

@@ -20,24 +20,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.11"
-      - name: Cache MkDocs dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
+          node-version-file: .nvmrc
+          cache: npm
       - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Build site
-        run: mkdocs build --strict
+        run: npm ci
+      - name: Build Astro site
+        run: npm run build
+        env:
+          ASTRO_BASE: /manea-pirka-docs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./site
+          path: ./dist
 
   deploy:
     environment:

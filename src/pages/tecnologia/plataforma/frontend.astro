@@ -1,0 +1,297 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const platform = `${base}tecnologia/plataforma/`;
+
+const features = [
+  {
+    title: "Mapa en tiempo real",
+    description: "Consultá la última ubicación de los collares y sus estados. El mapa se actualiza a medida que llegan nuevos reportes y muestra el nivel de batería cuando está disponible.",
+    icon: "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15",
+  },
+  {
+    title: "Geocercas",
+    description: "Dibujá y editá límites desde el mapa. Asignalos a animales o rodeos y consultá su estado desde la misma vista.",
+    icon: "M5 6l10-3 5 8-4 9-11-3zM5 6h.01M15 3h.01M20 11h.01M16 20h.01M5 17h.01",
+  },
+  {
+    title: "Animales y rodeos",
+    description: "Registrá animales, vinculalos con sus collares y organizalos en grupos para consultar el rodeo.",
+    icon: "M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m18 0v-2a4 4 0 0 0-3-3.9M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm3-3.9a4 4 0 0 1 0 7.8",
+  },
+  {
+    title: "Alertas de geocerca",
+    description: "Revisá los eventos de cruce de límites y filtrá el historial por período, relevancia o tipo de evento.",
+    icon: "M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12a2 2 0 0 0 4 0",
+  },
+  {
+    title: "Mapas de calor",
+    description: "Explorá el histórico de ubicaciones para identificar las zonas del campo donde más se concentra el rodeo.",
+    icon: "M12 22a9 9 0 0 0 9-9c0-4-5-8-9-11-1 5-5 7-5 10-1-1-1-2-1-3-2 2-3 4-3 6a9 9 0 0 0 9 7Zm0 0a4 4 0 0 0 4-4c0-2-2-4-4-6-1 3-4 4-4 6a4 4 0 0 0 4 4Z",
+  },
+  {
+    title: "Collares y administración",
+    description: "Consultá y asigná dispositivos. La aplicación también ofrece herramientas para administrar collares, clientes y usuarios.",
+    icon: "M12 15h.01M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 5h8m-8 4h8",
+  },
+];
+
+const stack = [
+  { title: "Interfaz", tools: "React · TypeScript · Vite · Tailwind CSS" },
+  { title: "Mapas", tools: "MapLibre GL · react-map-gl" },
+  { title: "Datos y navegación", tools: "TanStack Query · WebSocket · React Router" },
+];
+---
+
+<SiteLayout
+  title="Frontend y Visualización"
+  description="Aplicación web Manea-Pirka: mapas, geocercas, animales y visualización en tiempo real."
+>
+  <div class="frontend-page">
+    <nav class="frontend-breadcrumb" aria-label="Ruta de navegación">
+      <a href={platform}>Plataforma de software</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Frontend</span>
+    </nav>
+
+    <header class="frontend-hero">
+      <div class="frontend-hero__copy">
+        <span class="frontend-eyebrow">Frontend · Aplicación web</span>
+        <h1>El rodeo, en el mapa</h1>
+        <p>Consultá ubicaciones, gestioná geocercas y revisá las alertas desde una aplicación web adaptable a escritorio y celular.</p>
+        <a class="frontend-action" href="#funcionalidades">Ver funcionalidades <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <figure class="frontend-map">
+        <svg viewBox="0 0 480 245" aria-hidden="true" focusable="false">
+          <rect class="map-ground" width="480" height="245" />
+          <path class="map-terrain" d="M0 0H480V67C367 38 313 65 236 69S91 52 0 92ZM0 174C73 139 105 191 193 173S348 148 480 199V245H0Z" />
+          <path class="map-contours" d="M-14 46C78 8 165 38 226 48S368 9 495 33M-12 64C85 26 150 56 222 63S377 24 492 51M-12 83C68 45 162 74 231 79S381 43 491 69M-12 189C62 147 118 216 210 184S376 170 492 212M-10 208C65 164 121 233 216 202S388 192 492 228M-10 228C57 187 124 253 221 220S377 207 491 248" />
+          <path class="map-road" d="M-8 145C76 117 114 137 192 119S335 91 490 133" />
+          <path class="map-road-center" d="M-8 145C76 117 114 137 192 119S335 91 490 133" />
+          <path class="map-fence" d="M111 55Q151 65 210 56L354 73Q374 77 375 101L348 169Q341 187 323 188L191 199Q164 201 148 191L99 156Q84 147 90 128L96 76Q98 60 111 55Z" />
+          <path class="map-track" d="M163 150Q202 139 218 161T283 131" />
+          <g class="map-points">
+            <circle cx="163" cy="150" r="5" />
+            <circle cx="224" cy="160" r="5" />
+            <circle cx="306" cy="92" r="5" />
+            <circle cx="326" cy="146" r="5" />
+          </g>
+          <circle class="map-highlight" cx="283" cy="131" r="13" />
+          <circle class="map-location" cx="283" cy="131" r="6" />
+        </svg>
+        <figcaption>
+          <span>Mapa esquemático</span>
+          <span>Ilustración · sin datos reales</span>
+        </figcaption>
+      </figure>
+    </header>
+
+    <section class="frontend-section" id="funcionalidades" aria-labelledby="features-title">
+      <span class="frontend-eyebrow">Operación en campo</span>
+      <h2 id="features-title">Qué podés hacer en la aplicación</h2>
+      <div class="frontend-features">
+        {features.map(({ title, description, icon }) => (
+          <article class="frontend-card">
+            <span class="frontend-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d={icon} />
+              </svg>
+            </span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+      <aside class="frontend-note">
+        <strong>Alcance actual</strong>
+        <p>La batería se muestra como dato puntual, no como histórico ni como estimación de autonomía. El intervalo de reporte no se cambia desde la aplicación.</p>
+      </aside>
+    </section>
+
+    <section class="frontend-section" aria-labelledby="frontend-stack-title">
+      <span class="frontend-eyebrow">Tecnologías principales</span>
+      <h2 id="frontend-stack-title">Cómo está construida</h2>
+      <div class="frontend-stack">
+        {stack.map(({ title, tools }) => (
+          <article class="frontend-card frontend-card--stack">
+            <h3>{title}</h3>
+            <p>{tools}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .frontend-page {
+    --front-surface: var(--manea-card-bg);
+    --front-tint: color-mix(in srgb, var(--manea-green) 5%, var(--front-surface));
+    --front-title: var(--manea-green-deep);
+    --front-muted: var(--md-default-fg-color--light);
+    --front-accent: #945000;
+    --front-teal: #087267;
+    --front-map-bg: #e7eee7;
+    max-width: 74rem;
+    margin-inline: auto;
+    padding: clamp(1.2rem, 3vw, 2.5rem) 0 2rem;
+  }
+
+  :global([data-md-color-scheme="slate"]) .frontend-page {
+    --front-surface: color-mix(in srgb, var(--manea-card-bg) 65%, var(--manea-green-deep));
+    --front-tint: color-mix(in srgb, var(--manea-track-bg) 45%, var(--front-surface));
+    --front-title: var(--md-default-fg-color);
+    --front-accent: var(--manea-amber);
+    --front-teal: #7bd5c2;
+    --front-map-bg: #193832;
+  }
+
+  .frontend-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.95rem;
+    color: var(--front-muted);
+    font-size: 0.8rem;
+  }
+
+  .frontend-breadcrumb a { color: var(--front-title); text-underline-offset: 0.2em; }
+
+  .frontend-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(1.15rem, 3vw, 2.75rem);
+    padding: clamp(1.1rem, 3.4vw, 2.6rem);
+    border: 1px solid var(--manea-card-border);
+    border-radius: 1.2rem;
+    background: radial-gradient(ellipse at top left, var(--front-tint), transparent 75%), var(--front-surface);
+  }
+
+  .frontend-eyebrow {
+    color: var(--front-accent);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .frontend-hero h1 {
+    margin: 0.35rem 0 0.65rem;
+    color: var(--front-title);
+    text-wrap: balance;
+  }
+
+  .frontend-hero__copy p {
+    max-width: 47ch;
+    margin: 0 0 1rem;
+    color: var(--front-muted);
+    font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  }
+
+  .frontend-action {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.48rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--manea-green);
+    color: var(--manea-cream);
+    font-size: 0.83rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .frontend-action span { color: var(--manea-amber); }
+  .frontend-action:hover { border-color: var(--manea-amber); }
+  .frontend-page a:focus-visible { outline: 2px solid var(--front-accent); outline-offset: 3px; }
+
+  .frontend-map {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--manea-card-border);
+    border-radius: 0.95rem;
+    background: var(--front-surface);
+  }
+
+  .frontend-map svg { display: block; width: 100%; height: auto; }
+  .map-ground { fill: var(--front-map-bg); }
+  .map-terrain { fill: var(--front-teal); opacity: 0.1; }
+  .map-contours { fill: none; stroke: var(--front-teal); opacity: 0.23; }
+  .map-road { fill: none; stroke: var(--front-surface); stroke-width: 9; }
+  .map-road-center { fill: none; stroke: var(--front-teal); stroke-dasharray: 4 5; opacity: 0.38; }
+  .map-fence { fill: color-mix(in srgb, var(--front-teal) 10%, transparent); stroke: var(--front-teal); stroke-width: 2; stroke-dasharray: 6 5; }
+  .map-track { fill: none; stroke: var(--front-teal); stroke-dasharray: 2 4; }
+  .map-points { fill: var(--front-teal); stroke: var(--front-surface); stroke-width: 2; }
+  .map-highlight { fill: var(--manea-amber); opacity: 0.3; }
+  .map-location { fill: var(--manea-amber); stroke: var(--manea-green-deep); stroke-width: 2; }
+
+  .frontend-map figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.15rem 0.75rem;
+    padding: 0.6rem 0.7rem;
+    color: var(--front-muted);
+    font-size: 0.74rem;
+  }
+
+  .frontend-map figcaption span:first-child { color: var(--front-title); font-weight: 750; }
+  .frontend-section { margin-top: clamp(1.7rem, 4vw, 2.8rem); scroll-margin-top: 6rem; }
+  .frontend-section h2 { margin: 0.25rem 0 0.85rem; color: var(--front-title); }
+
+  .frontend-features,
+  .frontend-stack {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .frontend-card {
+    min-width: 0;
+    padding: 0.95rem 1.05rem;
+    border: 1px solid var(--manea-card-border);
+    border-radius: 0.9rem;
+    background: linear-gradient(145deg, var(--front-surface), var(--front-tint));
+  }
+
+  .frontend-card__icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 0.55rem;
+    background: color-mix(in srgb, var(--front-teal) 12%, transparent);
+    color: var(--front-teal);
+  }
+
+  .frontend-card__icon svg { width: 1.15rem; height: 1.15rem; }
+  .frontend-card h3 { margin: 0.55rem 0 0.3rem; color: var(--front-title); font-size: 1rem; }
+  .frontend-card--stack h3 { margin-top: 0; }
+  .frontend-card p,
+  .frontend-note p { margin: 0; color: var(--front-muted); font-size: 0.88rem; }
+
+  .frontend-note {
+    margin-top: 0.85rem;
+    padding: 0.7rem 0.9rem;
+    border-inline-start: 3px solid var(--front-accent);
+    border-radius: 0.45rem;
+    background: var(--front-tint);
+  }
+
+  .frontend-note strong { margin-bottom: 0.1rem; display: block; color: var(--front-title); font-size: 0.84rem; }
+
+  @media (max-width: 760px) {
+    .frontend-hero { grid-template-columns: 1fr; }
+    .frontend-features, .frontend-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 480px) {
+    .frontend-features, .frontend-stack { grid-template-columns: 1fr; }
+  }
+</style>

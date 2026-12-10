@@ -13,12 +13,13 @@ sitio-publico/
 │   ├── javascripts/charts.js           # Renderizado interactivo de métricas
 │   ├── javascripts/colaborar.js        # Lógica del formulario de consultas y MVP
 │   ├── stylesheets/manea.css           # Identidad visual (#00453D, #FFA02E, #FAF4DC)
-│   ├── plataforma/                     # Sección lista para Backend / Frontend / Infra
 │   ├── index.md                        # Portada centrada en consumo y objetivos
-│   ├── arquitectura.md                 # Arquitectura funcional y diagramas Mermaid
-│   ├── resultados.md                   # Gráficos interactivos y métricas
-│   ├── estado-proyecto.md              # Avance con barras de progreso y hoja de ruta
-│   └── colaborar.md                    # Formulario de consultas, problemas reales y MVP
+│   ├── tecnologia/                     # Arquitectura, resultados y plataforma
+│   │   ├── plataforma/                 # Backend / Frontend / Infraestructura
+│   │   ├── arquitectura.md             # Arquitectura funcional y diagramas Mermaid
+│   │   └── resultados.md               # Gráficos interactivos y métricas
+│   ├── proyecto/index.md               # Avance y hoja de ruta
+│   └── participar/index.md             # Consultas, problemas reales y MVP
 ├── COMO-CONTRIBUIR.md                  # Guía directa para colaboradores del repo
 ├── mkdocs.yml                          # Configuración de MkDocs Material
 └── requirements.txt                    # Dependencias Python

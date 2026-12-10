@@ -1,0 +1,116 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import MarkdownContent from "../../components/MarkdownContent.astro";
+import source from "../../../docs/tecnologia/arquitectura.md?raw";
+---
+
+<SiteLayout title="Arquitectura del Sistema" description="Cómo el collar Pirka ahorra energía en el campo y transmite sus reportes al gateway.">
+  <div class="device-architecture">
+    <MarkdownContent source={source} sourcePath="docs/tecnologia/arquitectura.md" />
+  </div>
+</SiteLayout>
+
+<style is:global>
+  .device-architecture {
+    --device-surface: var(--manea-card-bg);
+    --device-accent: #945000;
+    --device-teal: #087267;
+  }
+
+  [data-md-color-scheme="slate"] .device-architecture {
+    --device-surface: color-mix(in srgb, var(--manea-card-bg) 65%, var(--manea-green-deep));
+    --device-accent: var(--manea-amber);
+    --device-teal: #7bd5c2;
+  }
+
+  .device-architecture :is(
+    .manea-arch-overview__eyebrow,
+    .manea-arch-overview__number,
+    .manea-arch-overview__uplink,
+    .manea-cycle-connector,
+    .manea-branch--gnss .manea-branch__tag
+  ) {
+    color: var(--device-accent);
+  }
+
+  .device-architecture :is(.manea-arch-overview__downlink, .manea-branch--eco .manea-branch__tag) {
+    color: var(--device-teal);
+  }
+
+  .device-architecture .manea-arch-overview__lane {
+    display: grid;
+    grid-template-columns: minmax(13rem, max-content) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 750;
+  }
+
+  .device-architecture .manea-arch-overview + p {
+    margin: -0.5rem 0 0;
+  }
+
+  .device-architecture .manea-arch-overview + p a {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--manea-card-border);
+    border-radius: 999px;
+    background: var(--manea-green);
+    color: var(--manea-cream);
+    font-size: 0.85rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .device-architecture .manea-arch-overview + p a:hover {
+    border-color: var(--device-accent);
+  }
+
+  .device-architecture .manea-arch-overview + p a:focus-visible {
+    outline: 2px solid var(--device-accent);
+    outline-offset: 3px;
+  }
+
+  .device-architecture :is(.manea-cycle-step, .manea-branch, .manea-device-card) {
+    background: var(--device-surface);
+  }
+
+  .device-architecture .manea-cycle-copy {
+    display: block;
+    margin-top: 0.15rem;
+  }
+
+  .device-architecture :is(.manea-cycle-copy, .manea-branch p, .manea-device-card p) {
+    color: var(--md-default-fg-color--light);
+    font-size: 0.88rem;
+  }
+
+  .device-architecture :is(.manea-branch, .manea-device-card) h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+  }
+
+  .device-architecture :is(.manea-branch, .manea-device-card) p {
+    margin: 0;
+  }
+
+  .device-architecture .manea-device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0 1.6rem;
+  }
+
+  .device-architecture .manea-device-card {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--manea-card-border);
+    border-radius: 0.9rem;
+  }
+
+  @media (max-width: 560px) {
+    .device-architecture .manea-arch-overview__lane {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

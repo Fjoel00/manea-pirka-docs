@@ -1,0 +1,17 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import MarkdownContent from "../../components/MarkdownContent.astro";
+import source from "../../../docs/tecnologia/resultados.md?raw";
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<SiteLayout
+  title="Resultados y Métricas"
+  description="Indicadores de diseño y resultados de ensayos del sistema Manea-Pirka."
+>
+  <MarkdownContent source={source} sourcePath="docs/tecnologia/resultados.md" />
+  <script is:inline src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script is:inline src={`${base}javascripts/charts.js`}></script>
+</SiteLayout>

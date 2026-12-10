@@ -1,0 +1,1266 @@
+---
+import {
+  architectureConnectionCategory,
+  architectureConnectionStyles,
+  architectureEdges,
+  architectureIconPaths,
+  architectureMapLayouts,
+  architectureModes,
+  architectureNodes,
+  architectureSimulations,
+} from "../data/architecture";
+import "./architecture-map.css";
+
+const connectionStyles = Object.entries(architectureConnectionStyles);
+const geofences = architectureNodes.find((node) => node.id === "geofences")!;
+const layoutEntries = Object.entries(architectureMapLayouts);
+const boxStyle = (layout: keyof typeof architectureMapLayouts, id: Exclude<typeof architectureNodes[number]["id"], "geofences">) => {
+  const { width, height, boxes } = architectureMapLayouts[layout];
+  const [x, y, w, h] = boxes[id];
+  return `--${layout}-x:${x / width * 100}%;--${layout}-y:${y / height * 100}%;--${layout}-w:${w / width * 100}%;--${layout}-h:${h / height * 100}%;`;
+};
+---
+
+<div
+  class="architecture-explorer"
+  data-architecture-explorer
+  data-mode="overview"
+  data-visible="true"
+  data-map-layout="wide"
+  style={`--map-wide-ratio:${architectureMapLayouts.wide.width}/${architectureMapLayouts.wide.height};--map-flow-ratio:${architectureMapLayouts.flow.width}/${architectureMapLayouts.flow.height};`}
+>
+  <div class="architecture-explorer__layout">
+    <section class="architecture-explorer__map-column" aria-label="Mapa de arquitectura">
+      <div class="architecture-explorer__map-shell">
+        <div class="architecture-explorer__map-legend" aria-label="Tipos de conexión">
+          {connectionStyles.map(([category, label]) => (
+            <span class="legend-item">
+              <svg class:list={["map-key", `map-line--${category}`]} viewBox="0 0 30 10" aria-hidden="true">
+                <path d="M 1 5 H 26" />
+                <path class="map-key__arrow" d="M 24 1 L 30 5 L 24 9 Z" />
+              </svg>
+              {label}
+            </span>
+          ))}
+        </div>
+
+        <button class="architecture-explorer__map-toggle" type="button" data-map-toggle aria-controls="architecture-map-viewport" hidden>Ver mapa completo</button>
+        <div class="architecture-map-viewport" id="architecture-map-viewport" data-map-viewport>
+        <div class="architecture-map" data-architecture-map>
+          <svg
+            class="architecture-map__connections"
+            viewBox={`0 0 ${architectureMapLayouts.wide.width} ${architectureMapLayouts.wide.height}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            data-map-svg
+          >
+            <defs>
+              <pattern id="topographic-contours" width="380" height="250" patternUnits="userSpaceOnUse">
+                <path
+                  d="M-30 46 C40 12 97 17 142 49s91 41 148 12 93-29 129-4M-24 80c69-35 120-26 168 5s92 38 142 11 93-29 139-1M-28 117c62-34 125-32 171 1s88 38 143 12 99-23 143 4M-17 158c55-28 117-30 164 1s97 41 149 15 96-19 132 11M-20 202c68-31 115-27 164 6s94 37 146 10 101-21 137 7"
+                  fill="none"
+                  stroke="#71948a"
+                  stroke-opacity=".24"
+                  stroke-width="1"
+                />
+              </pattern>
+              {connectionStyles.map(([category]) => (
+                <marker id={`map-arrow-${category}`} class={`map-line--${category}`} viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0 0 10 5 0 10z" fill="currentColor" />
+                </marker>
+              ))}
+            </defs>
+            <rect class="architecture-map__topography" width="100%" height="100%" fill="url(#topographic-contours)" />
+            {layoutEntries.map(([layout, { backend, label }]) => (
+              <g class={`map-geometry--${layout}`}>
+                <path class="architecture-map__backend-boundary" d={backend} />
+                <text class="architecture-map__backend-label" x={label[0]} y={label[1]}>BACKEND MANEA · PROCESOS</text>
+                {architectureEdges.map((edge) => {
+                  const category = architectureConnectionCategory[edge.kind];
+                  const id = `edge-${layout}-${edge.id}`;
+                  const record = edge.id === "postgres-command-record";
+                  return (
+                    <>
+                      <path
+                        id={id}
+                        class:list={["architecture-edge", `map-line--${category}`, { "map-line--record": record }]}
+                        d={layout === "flow" ? edge.mobilePath : edge.desktopPath}
+                        data-edge={edge.id}
+                        data-inactive={edge.modes.includes("overview") ? undefined : ""}
+                        marker-end={record ? undefined : `url(#map-arrow-${category})`}
+                      ><title>{edge.label}</title></path>
+                      {!record && (
+                        <circle class:list={["architecture-pulse", `map-line--${category}`]} data-pulse={edge.id} r="3">
+                          <animateMotion dur="2.1s" repeatCount="indefinite">
+                            <mpath href={`#${id}`} />
+                          </animateMotion>
+                        </circle>
+                      )}
+                    </>
+                  );
+                })}
+              </g>
+            ))}
+          </svg>
+
+          <div class="architecture-map__nodes">
+            {architectureNodes.map((node) => node.id !== "geofences" && (
+              <button
+                class:list={["architecture-node", `architecture-node--${node.variant}`]}
+                type="button"
+                data-node={node.id}
+                hidden={node.id === "pending-command"}
+                aria-pressed="false"
+                aria-haspopup="dialog"
+                aria-label={`${node.title}. ${node.subtitle}. ${node.variant === "storage" ? "Infraestructura compartida. " : ""}${node.id === "event-worker" ? `${geofences.title}: ${geofences.subtitle}. ` : ""}Seleccionar para ver detalles.`}
+                style={boxStyle("wide", node.id) + boxStyle("flow", node.id)}
+              >
+                <span class="architecture-node__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d={architectureIconPaths[node.icon]} />
+                  </svg>
+                </span>
+                <span class="architecture-node__copy">
+                  <strong>{node.mapTitle ?? node.title}</strong>
+                  <small>{node.subtitle}</small>
+                </span>
+                {node.id === "event-worker" && (
+                  <span class="architecture-node__module" data-geofence-module>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={architectureIconPaths[geofences.icon]} /></svg>
+                    {geofences.title}
+                  </span>
+                )}
+                {(node.id === "redis" || node.id === "postgres") && <span class="architecture-node__category">Infra compartida</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+        </div>
+
+        <p class="architecture-explorer__map-note">
+          Seleccioná un nodo para ver su función y los protocolos de sus conexiones.
+        </p>
+      </div>
+
+    </section>
+
+    <aside class="architecture-explorer__rail" aria-label="Controles y detalles del explorador">
+      <section class="architecture-explorer__toolbar" aria-labelledby="explorer-modes-title">
+        <div class="architecture-explorer__rail-heading">
+          <span class="architecture-explorer__rail-eyebrow">Explorá la arquitectura</span>
+          <h3 id="explorer-modes-title">Modos de exploración</h3>
+        </div>
+        <div class="architecture-explorer__modes" role="group" aria-label="Modos de exploración">
+          {architectureModes.map((mode) => (
+            <button
+              class="architecture-explorer__mode"
+              type="button"
+              data-mode-button={mode.id}
+              aria-pressed={mode.id === "overview" ? "true" : "false"}
+            >
+              {mode.label}
+            </button>
+          ))}
+        </div>
+        <p class="architecture-explorer__mode-description" data-mode-description aria-live="polite">
+          {architectureModes[0].description}
+        </p>
+      </section>
+
+      <section class="architecture-explorer__simulation" aria-labelledby="simulation-title">
+        <div class="architecture-explorer__simulation-heading">
+          <span class="architecture-explorer__simulation-icon" aria-hidden="true">◉</span>
+          <div>
+            <h3 id="simulation-title">Simulaciones</h3>
+            <p>Ilustrativas · sin llamadas al backend</p>
+          </div>
+        </div>
+        <div class="architecture-explorer__simulation-actions">
+          {architectureSimulations.map((simulation) => (
+            <button class="simulation-button" type="button" data-sim-start={simulation.id}>
+              <span aria-hidden="true">▶</span>{simulation.title}
+            </button>
+          ))}
+          <div class="simulation-transport" role="group" aria-label="Controles de simulación">
+            <button class="simulation-control" type="button" data-sim-play aria-label="Reproducir simulación" disabled>
+              <span aria-hidden="true">▶</span><span class="visually-hidden">Reproducir</span>
+            </button>
+            <button class="simulation-control" type="button" data-sim-pause aria-label="Pausar simulación" disabled>
+              <span aria-hidden="true">Ⅱ</span><span class="visually-hidden">Pausar</span>
+            </button>
+            <button class="simulation-control" type="button" data-sim-reset aria-label="Reiniciar simulación" disabled>
+              <span aria-hidden="true">↺</span><span class="visually-hidden">Reiniciar</span>
+            </button>
+          </div>
+        </div>
+        <div class="architecture-explorer__simulation-status" data-sim-status aria-live="polite" aria-atomic="true">
+          <span class="architecture-explorer__simulation-placeholder">Elegí una secuencia para recorrer sus pasos.</span>
+        </div>
+      </section>
+
+      <dialog class="architecture-explorer__detail" data-node-detail aria-labelledby="node-detail-title">
+        <div class="architecture-explorer__detail-content" data-detail-content aria-live="polite" hidden>
+          <button class="architecture-explorer__detail-close" type="button" data-detail-close aria-label="Cerrar detalles">×</button>
+          <span class="architecture-explorer__detail-eyebrow">Componente seleccionado</span>
+          <h3 id="node-detail-title" data-detail-title></h3>
+          <p class="architecture-explorer__detail-responsibility" data-detail-responsibility></p>
+          <div class="detail-field" data-detail-capability hidden>
+            <h4 data-detail-capability-title></h4>
+            <p data-detail-capability-description></p>
+          </div>
+          <div class="detail-field">
+            <h4>Tecnologías</h4>
+            <ul class="technology-tags" data-detail-technologies></ul>
+          </div>
+          <div class="detail-field">
+            <h4>Entrada</h4>
+            <p data-detail-input></p>
+          </div>
+          <div class="detail-field">
+            <h4>Salida</h4>
+            <p data-detail-output></p>
+          </div>
+          <div class="detail-field">
+            <h4>Conexiones</h4>
+            <ul class="connection-list" data-detail-connections></ul>
+          </div>
+        </div>
+      </dialog>
+    </aside>
+  </div>
+</div>
+
+<script>
+  import { initializeArchitectureExplorer } from "../scripts/architecture-explorer";
+
+  initializeArchitectureExplorer();
+</script>
+
+<style>
+  .architecture-explorer {
+    --explorer-green: var(--map-heading, var(--manea-green));
+    --explorer-deep: #002b26;
+    --explorer-amber: #e6820e;
+    --explorer-cream: #faf4dc;
+    --explorer-ink: #1f3430;
+    --explorer-muted: var(--map-muted, var(--md-default-fg-color--light));
+    --explorer-line: #dce6e2;
+    margin: 1.3rem 0 2rem;
+    color: var(--explorer-ink);
+  }
+
+  .architecture-explorer__toolbar {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .architecture-explorer__modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .architecture-explorer__mode {
+    min-height: 2.55rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--explorer-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--explorer-green);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .architecture-explorer__mode:hover {
+    transform: translateY(-1px);
+    border-color: #9eb9b1;
+  }
+
+  .architecture-explorer__mode[aria-pressed="true"] {
+    border-color: var(--map-process-border);
+    background: var(--manea-green);
+    color: var(--explorer-cream);
+  }
+
+  .architecture-explorer__mode-description {
+    max-width: 75ch;
+    min-height: 1.6em;
+    margin: 0;
+    color: var(--explorer-muted);
+    font-size: 0.88rem;
+  }
+
+  .architecture-explorer__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .architecture-explorer__layout.is-detail-open {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem);
+  }
+
+  .architecture-explorer__map-column {
+    min-width: 0;
+  }
+
+  .architecture-explorer__map-shell,
+  .architecture-explorer__detail,
+  .architecture-explorer__simulation {
+    border: 1px solid var(--explorer-line);
+    border-radius: 1.1rem;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 43, 38, 0.055);
+  }
+
+  .architecture-explorer__map-shell {
+    padding: 0.85rem;
+    overflow: hidden;
+  }
+
+  .architecture-explorer__map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    padding: 0.15rem 0.25rem 0.7rem;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--explorer-muted);
+    font-size: 0.65rem;
+    font-weight: 650;
+  }
+
+  .architecture-map {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 680;
+    overflow: hidden;
+    border: 1px solid rgba(0, 69, 61, 0.1);
+    border-radius: 0.85rem;
+    background:
+      radial-gradient(ellipse at 56% 50%, rgba(0, 69, 61, 0.055), transparent 51%),
+      linear-gradient(145deg, #f9fbf7, #f2f6f2);
+    isolation: isolate;
+  }
+
+  .architecture-map__connections,
+  .architecture-map__nodes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .architecture-map__connections {
+    z-index: 0;
+    overflow: visible;
+  }
+
+  .architecture-map__topography {
+    opacity: 0.28;
+  }
+
+  .architecture-map__backend-boundary {
+    fill: rgba(0, 69, 61, 0.035);
+    stroke: rgba(0, 69, 61, 0.18);
+    stroke-dasharray: 5 7;
+    stroke-width: 1.5;
+  }
+
+  .architecture-map__backend-label {
+    fill: rgba(0, 69, 61, 0.68);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .architecture-edge {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .architecture-pulse {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  .architecture-pulse.is-active {
+    opacity: 1;
+  }
+
+  .architecture-map__nodes {
+    z-index: 1;
+  }
+
+  .architecture-node {
+    position: absolute;
+    display: flex;
+    width: clamp(7.5rem, 15%, 9.4rem);
+    min-height: 4.4rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.58rem;
+    border: 1px solid rgba(0, 69, 61, 0.2);
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--explorer-ink);
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 43, 38, 0.075);
+    cursor: pointer;
+    transition:
+      opacity 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .architecture-node:hover,
+  .architecture-node:focus-visible,
+  .architecture-node.is-selected,
+  .architecture-node.is-connected {
+    z-index: 2;
+    border-color: #e6820e;
+    box-shadow: 0 8px 20px rgba(0, 43, 38, 0.14);
+  }
+
+  .architecture-node:focus-visible,
+  .architecture-explorer button:focus-visible {
+    outline: 3px solid rgba(230, 130, 14, 0.4);
+    outline-offset: 3px;
+  }
+
+  .architecture-node.is-selected {
+    background: #fff8ed;
+  }
+
+  .architecture-node.is-dimmed {
+    opacity: 0.25;
+  }
+
+  .architecture-node--device {
+    width: clamp(8.4rem, 16.5%, 10.1rem);
+    min-height: 5.1rem;
+    border-color: rgba(230, 130, 14, 0.48);
+  }
+
+  .architecture-node--core {
+    width: clamp(8.8rem, 17%, 10.6rem);
+    min-height: 5.25rem;
+    border: 2px solid var(--explorer-green);
+    background: var(--explorer-green);
+    color: var(--explorer-cream);
+    box-shadow: 0 9px 24px rgba(0, 69, 61, 0.2);
+  }
+
+  .architecture-node--core .architecture-node__icon {
+    background: rgba(250, 244, 220, 0.13);
+    color: var(--explorer-cream);
+  }
+
+  .architecture-node--core small {
+    color: rgba(250, 244, 220, 0.76);
+  }
+
+  .architecture-node--core.is-selected,
+  .architecture-node--core:hover,
+  .architecture-node--core:focus-visible {
+    background: #00584e;
+  }
+
+  .architecture-node--command {
+    border-style: dashed;
+    border-color: rgba(21, 93, 83, 0.5);
+  }
+
+  .architecture-node__icon {
+    position: relative;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    place-items: center;
+    border-radius: 0.65rem;
+    background: rgba(0, 69, 61, 0.075);
+    color: var(--explorer-green);
+  }
+
+  .architecture-node[data-node="gateway"].is-flow-active .architecture-node__icon::after {
+    position: absolute;
+    inset: -4px;
+    border: 1px solid rgba(230, 130, 14, 0.62);
+    border-radius: 0.8rem;
+    content: "";
+    animation: gateway-signal 1.8s ease-out infinite;
+    pointer-events: none;
+  }
+
+  .architecture-explorer[data-visible="false"] .architecture-node__icon::after {
+    animation-play-state: paused !important;
+  }
+
+  .architecture-node--device .architecture-node__icon,
+  .architecture-node--network .architecture-node__icon {
+    background: rgba(230, 130, 14, 0.1);
+    color: var(--map-accent-text);
+  }
+
+  .architecture-node__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .architecture-node__copy {
+    display: grid;
+    min-width: 0;
+    gap: 0.12rem;
+  }
+
+  .architecture-node strong {
+    font-size: clamp(0.63rem, 1vw, 0.77rem);
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .architecture-node small {
+    color: var(--explorer-muted);
+    font-size: clamp(0.53rem, 0.8vw, 0.63rem);
+    line-height: 1.2;
+  }
+
+  .architecture-node--core small {
+    color: #e5f0eb;
+  }
+
+  .architecture-explorer__map-note {
+    margin: 0.6rem 0 0;
+    color: var(--explorer-muted);
+    font-size: 0.72rem;
+  }
+
+  .architecture-explorer__detail {
+    position: relative;
+    min-width: 0;
+    padding: 1.2rem;
+  }
+
+  .architecture-explorer__detail[hidden] {
+    display: none;
+  }
+
+  .architecture-explorer__detail-eyebrow {
+    color: #ad5c00;
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .architecture-explorer__detail h3 {
+    margin: 0.45rem 0 0.6rem;
+    font-size: 1.15rem;
+  }
+
+  .architecture-explorer__detail-responsibility,
+  .detail-field p {
+    margin: 0;
+    color: var(--explorer-muted);
+    font-size: 0.83rem;
+    line-height: 1.55;
+  }
+
+  .architecture-explorer__detail-content {
+    display: grid;
+    gap: 0.9rem;
+    animation: detail-enter 220ms ease both;
+  }
+
+  .architecture-explorer__detail-content[hidden] {
+    display: none;
+  }
+
+  .architecture-explorer__detail-close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--explorer-line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--explorer-green);
+    font-size: 1.35rem;
+    cursor: pointer;
+  }
+
+  .architecture-explorer__detail-content h3 {
+    padding-right: 1.5rem;
+  }
+
+  .detail-field {
+    display: grid;
+    gap: 0.35rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e9efec;
+  }
+
+  .detail-field h4 {
+    margin: 0;
+    color: var(--explorer-green);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .technology-tags,
+  .connection-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .technology-tags li {
+    padding: 0.22rem 0.5rem;
+    border: 1px solid #dce7e2;
+    border-radius: 999px;
+    background: #f7faf8;
+    color: #31534b;
+    font-size: 0.68rem;
+    font-weight: 650;
+  }
+
+  .connection-list {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .connection-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    color: var(--explorer-muted);
+    font-size: 0.72rem;
+  }
+
+  .connection-list li::before {
+    color: var(--explorer-amber);
+    content: "↔";
+    font-weight: 800;
+  }
+
+  .architecture-explorer__simulation {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 0.8rem;
+    padding: 1rem 1.1rem;
+  }
+
+  .architecture-explorer__simulation-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .architecture-explorer__simulation-icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    place-items: center;
+    border-radius: 0.65rem;
+    background: rgba(230, 130, 14, 0.12);
+    color: #ad5c00;
+  }
+
+  .architecture-explorer__simulation h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--explorer-green);
+  }
+
+  .architecture-explorer__simulation-heading p {
+    margin: 0.15rem 0 0;
+    color: var(--explorer-muted);
+    font-size: 0.72rem;
+  }
+
+  .architecture-explorer__simulation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .simulation-button,
+  .simulation-control {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid rgba(0, 69, 61, 0.18);
+    border-radius: 0.65rem;
+    background: #fff;
+    color: var(--explorer-green);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+
+  .simulation-button:hover,
+  .simulation-control:not(:disabled):hover {
+    transform: translateY(-1px);
+    border-color: #e6820e;
+    background: #fff8ed;
+  }
+
+  .simulation-button span {
+    color: #ad5c00;
+    font-size: 0.65rem;
+  }
+
+  .simulation-control {
+    width: 2.5rem;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  .simulation-control:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .architecture-explorer__simulation-status {
+    min-height: 1.4rem;
+    color: var(--explorer-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .architecture-explorer__simulation-status strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--explorer-green);
+  }
+
+  .architecture-explorer__simulation-placeholder {
+    color: #71817c;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @keyframes detail-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes gateway-signal {
+    0% { opacity: 0.72; transform: scale(0.94); }
+    100% { opacity: 0; transform: scale(1.35); }
+  }
+
+  [data-md-color-scheme="slate"] .architecture-explorer {
+    --explorer-ink: #e6eeea;
+    --explorer-muted: #b0c0b9;
+    --explorer-line: #344640;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-explorer__mode,
+  [data-md-color-scheme="slate"] .architecture-explorer__map-shell,
+  [data-md-color-scheme="slate"] .architecture-explorer__detail,
+  [data-md-color-scheme="slate"] .architecture-explorer__simulation {
+    border-color: #344640;
+    background: #18231f;
+    color: #e6eeea;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-explorer__mode[aria-pressed="true"] {
+    border-color: #0c7568;
+    background: #0c7568;
+    color: #fff;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-map {
+    border-color: #35453f;
+    background:
+      radial-gradient(ellipse at 56% 50%, rgba(48, 113, 99, 0.16), transparent 51%),
+      linear-gradient(145deg, #15211d, #192823);
+  }
+
+  [data-md-color-scheme="slate"] .architecture-map__topography {
+    opacity: 0.2;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-map__backend-boundary {
+    fill: rgba(74, 144, 127, 0.08);
+    stroke: rgba(142, 183, 169, 0.25);
+  }
+
+  [data-md-color-scheme="slate"] .architecture-map__backend-label {
+    fill: rgba(206, 228, 218, 0.65);
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node {
+    border-color: rgba(186, 214, 203, 0.22);
+    background: rgba(29, 44, 38, 0.97);
+    color: #e6eeea;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node.is-selected {
+    border-color: #ffa02e;
+    background: #382b1b;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node--core {
+    border-color: #43887a;
+    background: #075448;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node--core.is-selected {
+    background: #0c6658;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node small,
+  [data-md-color-scheme="slate"] .architecture-explorer__map-note,
+  [data-md-color-scheme="slate"] .legend-item,
+  [data-md-color-scheme="slate"] .architecture-explorer__mode-description,
+  [data-md-color-scheme="slate"] .architecture-explorer__simulation-heading p {
+    color: #b0c0b9;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node__icon {
+    background: rgba(116, 167, 149, 0.13);
+    color: #a9d1c1;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node--device .architecture-node__icon,
+  [data-md-color-scheme="slate"] .architecture-node--network .architecture-node__icon {
+    background: rgba(255, 160, 46, 0.13);
+    color: #ffc273;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node--core small {
+    color: #e5f0eb;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node--module {
+    border-color: rgba(255, 194, 115, 0.64);
+    background: rgba(50, 39, 25, 0.97);
+    color: #f4ead6;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-node--module small {
+    color: #dfcba8;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-explorer__simulation h3 {
+    color: #a9d1c1;
+  }
+
+  [data-md-color-scheme="slate"] .technology-tags li {
+    border-color: #344640;
+    background: #22322b;
+    color: #d5e4dc;
+  }
+
+  [data-md-color-scheme="slate"] .detail-field {
+    border-color: #344640;
+  }
+
+  [data-md-color-scheme="slate"] .detail-field h4,
+  [data-md-color-scheme="slate"] .architecture-explorer__simulation-status strong {
+    color: #a9d1c1;
+  }
+
+  [data-md-color-scheme="slate"] .architecture-explorer__detail-close,
+  [data-md-color-scheme="slate"] .simulation-button,
+  [data-md-color-scheme="slate"] .simulation-control {
+    border-color: #40574e;
+    background: #22322b;
+    color: #e6eeea;
+  }
+
+  [data-md-color-scheme="slate"] .simulation-button:hover,
+  [data-md-color-scheme="slate"] .simulation-control:not(:disabled):hover {
+    border-color: #ffa02e;
+    background: #382b1b;
+  }
+
+  @media (max-width: 900px) {
+    .architecture-explorer__layout {
+      grid-template-columns: 1fr;
+    }
+
+    .architecture-explorer__layout.is-detail-open {
+      grid-template-columns: 1fr;
+    }
+
+    .architecture-explorer__detail-content {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .architecture-explorer__detail-content > .architecture-explorer__detail-eyebrow,
+    .architecture-explorer__detail-content > h3,
+    .architecture-explorer__detail-content > .architecture-explorer__detail-responsibility {
+      grid-column: 1 / -1;
+    }
+
+    .architecture-explorer__detail-content > h3 {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .architecture-explorer__modes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .architecture-explorer__mode {
+      padding-inline: 0.5rem;
+      font-size: 0.72rem;
+    }
+
+    .architecture-explorer__map-shell {
+      padding: 0.55rem;
+    }
+
+    .architecture-explorer__map-legend {
+      gap: 0.35rem 0.65rem;
+    }
+
+    .legend-item {
+      font-size: 0.59rem;
+    }
+
+    .architecture-explorer__detail-content {
+      grid-template-columns: 1fr;
+    }
+
+    .architecture-explorer__detail-content > * {
+      grid-column: 1;
+    }
+
+    .architecture-explorer__simulation {
+      padding: 0.85rem;
+    }
+
+    .architecture-explorer__simulation-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 2.5rem 2.5rem 2.5rem;
+    }
+
+    .simulation-button {
+      min-width: 0;
+      padding-inline: 0.5rem;
+      font-size: 0.66rem;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    .simulation-button:first-child {
+      grid-column: 1 / 3;
+    }
+
+    .simulation-button:nth-child(2) {
+      grid-column: 3 / 6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .architecture-explorer *,
+    .architecture-explorer *::before,
+    .architecture-explorer *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .architecture-pulse {
+      display: none;
+    }
+
+    .architecture-node[data-node="gateway"].is-flow-active .architecture-node__icon::after {
+      animation: none;
+    }
+  }
+
+  /* Compact two-column explorer: map and controls remain visible together. */
+  .architecture-explorer {
+    margin: 0.65rem 0 1.25rem;
+  }
+
+  .architecture-explorer__layout,
+  .architecture-explorer__layout.is-detail-open {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem);
+    align-items: start;
+    gap: 0.75rem;
+  }
+
+  .architecture-explorer__rail {
+    display: grid;
+    min-width: 0;
+    gap: 0.6rem;
+  }
+
+  .architecture-explorer__toolbar,
+  .architecture-explorer__simulation {
+    margin: 0;
+    padding: 0.75rem;
+    gap: 0.5rem;
+    border: 1px solid var(--explorer-line);
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(0, 43, 38, 0.05);
+  }
+
+  .architecture-explorer__rail-heading h3 {
+    margin: 0.15rem 0 0;
+    color: var(--explorer-green);
+    font-size: 0.9rem;
+  }
+
+  .architecture-explorer__rail-eyebrow {
+    color: #ad5c00;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .architecture-explorer__modes {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .architecture-explorer__mode {
+    min-height: 2.1rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.6rem;
+    font-size: 0.71rem;
+    text-align: left;
+  }
+
+  .architecture-explorer__mode[aria-pressed="true"] {
+    box-shadow: inset 3px 0 #e6820e;
+  }
+
+  .architecture-explorer__mode-description {
+    min-height: 0;
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .architecture-explorer__map-shell {
+    padding: 0.55rem;
+  }
+
+  .architecture-map {
+    aspect-ratio: 1000 / 590;
+  }
+
+  .architecture-explorer__map-legend {
+    gap: 0.3rem 0.65rem;
+    padding: 0.1rem 0.2rem 0.35rem;
+  }
+
+  .legend-item,
+  .architecture-explorer__map-note {
+    font-size: 0.62rem;
+  }
+
+  .architecture-explorer__simulation-heading {
+    gap: 0.5rem;
+  }
+
+  .architecture-explorer__simulation-icon {
+    width: 1.65rem;
+    height: 1.65rem;
+    flex-basis: 1.65rem;
+  }
+
+  .architecture-explorer__simulation h3 {
+    font-size: 0.84rem;
+  }
+
+  .architecture-explorer__simulation-heading p {
+    font-size: 0.65rem;
+  }
+
+  .architecture-explorer__simulation-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .simulation-transport {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .simulation-button {
+    width: 100%;
+    min-height: 2.1rem;
+    justify-content: flex-start;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.67rem;
+    text-align: left;
+  }
+
+  .simulation-control {
+    width: 2.15rem;
+    min-height: 2.1rem;
+  }
+
+  .architecture-explorer__simulation-actions > [data-sim-play] {
+    grid-column: 1;
+  }
+
+  .architecture-explorer__simulation-status {
+    min-height: 0;
+    font-size: 0.69rem;
+    line-height: 1.4;
+  }
+
+  .architecture-explorer__simulation-status strong {
+    font-size: 0.7rem;
+  }
+
+  .architecture-explorer__detail {
+    padding: 0.75rem;
+  }
+
+  .architecture-explorer__detail-content {
+    gap: 0.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .architecture-explorer__detail-content > * {
+    grid-column: 1;
+  }
+
+  .architecture-explorer__detail-content > h3 {
+    margin: 0.2rem 0;
+    font-size: 1rem;
+  }
+
+  .architecture-explorer__detail-responsibility,
+  .detail-field p {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .detail-field {
+    gap: 0.25rem;
+    padding-top: 0.45rem;
+  }
+
+  .connection-list {
+    max-height: 6rem;
+    overflow-y: auto;
+  }
+
+  @media (max-width: 900px) {
+    .architecture-explorer__layout,
+    .architecture-explorer__layout.is-detail-open {
+      grid-template-columns: 1fr;
+    }
+
+    .architecture-explorer__rail {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .architecture-explorer__detail {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .architecture-explorer__rail {
+      grid-template-columns: 1fr;
+    }
+
+    .architecture-explorer__detail {
+      grid-column: auto;
+    }
+  }
+
+  .architecture-explorer__detail {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    width: min(34rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: min(80vh, 42rem);
+    margin: 0;
+    overflow: auto;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--explorer-line);
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--explorer-ink);
+    box-shadow: 0 24px 80px rgba(0, 25, 22, 0.3);
+  }
+
+  .architecture-explorer__detail:not([open]) {
+    display: none;
+  }
+
+  .architecture-explorer__detail::backdrop {
+    background: rgba(0, 24, 21, 0.58);
+    backdrop-filter: blur(3px);
+  }
+
+  .architecture-explorer__detail[open] {
+    position: fixed;
+    inset: 0;
+    width: min(34rem, calc(100vw - 2rem));
+    height: fit-content;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    transform: none;
+    animation: modal-fade-in 180ms ease both;
+  }
+
+  @keyframes modal-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  [data-md-color-scheme="slate"] .architecture-explorer__detail {
+    border-color: #40574e;
+    background: #18231f;
+    color: #e6eeea;
+  }
+</style>

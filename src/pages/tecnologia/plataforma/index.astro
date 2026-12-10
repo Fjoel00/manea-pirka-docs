@@ -1,0 +1,227 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import ArchitectureExplorer from "../../../components/ArchitectureExplorer.astro";
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<SiteLayout
+  title="Plataforma de Software"
+  description="Arquitectura interactiva de la plataforma backend y frontend de Manea-Pirka."
+>
+  <div class="page-intro">
+    <a class="breadcrumb" href={import.meta.env.BASE_URL}>Inicio <span aria-hidden="true">/</span> Tecnología</a>
+    <span class="section-eyebrow">Backend · Frontend · Tiempo real</span>
+    <h1>Plataforma de software</h1>
+    <p>La plataforma recibe y procesa datos de los dispositivos, aplica reglas de geocerca y permite consultar la operación desde la aplicación web.</p>
+  </div>
+
+  <section class="architecture-section" aria-labelledby="architecture-title">
+    <div class="section-heading">
+      <span class="section-eyebrow">Explorá la arquitectura</span>
+      <h2 id="architecture-title">Cómo se conectan los componentes</h2>
+      <p>Seleccioná un componente para enfocarlo y conocer su función. Podés regresar al diagrama para seguir explorando.</p>
+    </div>
+
+    <ArchitectureExplorer />
+  </section>
+
+  <section class="stack-section" aria-labelledby="stack-title">
+    <div class="section-heading">
+      <span class="section-eyebrow">Tecnologías principales</span>
+      <h2 id="stack-title">Resumen del stack</h2>
+      <p>El backend convierte la telemetría del campo en ubicaciones, alertas de geocerca e históricos para el mapa. La ingesta y el despacho de comandos funcionan por separado de la API que usa la aplicación web.</p>
+    </div>
+    <div class="stack-grid">
+      <article><span>01</span><h3>Red e integración</h3><p>ChirpStack y EMQX Cloud (MQTT)</p></article>
+      <article><span>02</span><h3>Backend / API</h3><p>Python, FastAPI, SQLAlchemy async</p></article>
+      <article><span>03</span><h3>Persistencia</h3><p>PostgreSQL + PostGIS</p></article>
+      <article><span>04</span><h3>Tiempo real</h3><p>Redis Pub/Sub y WebSocket</p></article>
+      <article><span>05</span><h3>Frontend</h3><p>React, TypeScript, Vite, Tailwind CSS y MapLibre</p></article>
+    </div>
+  </section>
+
+  <section class="subpages" aria-labelledby="subpages-title">
+    <div class="section-heading">
+      <span class="section-eyebrow">Más información</span>
+      <h2 id="subpages-title">Conocé la aplicación web</h2>
+    </div>
+    <div class="subpage-grid">
+      <a href={`${base}tecnologia/plataforma/frontend/`}><strong>Frontend y visualización</strong><small>Mapas, PWA y funcionalidades <b aria-hidden="true">→</b></small></a>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .page-intro {
+    max-width: 58rem;
+    padding: 2.4rem 0 0.7rem;
+  }
+
+  @media (min-width: 901px) {
+    .page-intro {
+      padding-top: 1.25rem;
+      padding-bottom: 0;
+    }
+
+    .breadcrumb {
+      margin-bottom: 0.75rem;
+    }
+
+    .page-intro p {
+      font-size: 0.92rem;
+    }
+
+    .architecture-section .section-heading {
+      margin: 1rem 0 0.6rem;
+    }
+
+    .architecture-section .section-heading p {
+      display: none;
+    }
+  }
+
+  .page-intro h1 {
+    margin: 0.4rem 0 0.7rem;
+  }
+
+  .page-intro p {
+    max-width: 48rem;
+    margin: 0;
+    color: #52606d;
+    font-size: 1.05rem;
+  }
+
+  .breadcrumb {
+    display: block;
+    margin-bottom: 1.7rem;
+    color: #52606d;
+    font-size: 0.78rem;
+    text-decoration: none;
+  }
+
+  .breadcrumb span {
+    padding-inline: 0.35rem;
+    color: #a0acaa;
+  }
+
+  .section-heading {
+    max-width: 52rem;
+    margin: 2.4rem 0 1rem;
+  }
+
+  .section-heading h2 {
+    margin: 0.3rem 0 0.5rem;
+  }
+
+  .section-heading p {
+    margin: 0;
+    color: var(--md-default-fg-color--light);
+  }
+
+  .section-eyebrow {
+    color: #ad5c00;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .stack-section {
+    margin-top: 3rem;
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 0.9rem;
+  }
+
+  .stack-grid article {
+    position: relative;
+    padding: 1.2rem 1.25rem;
+    border: 1px solid #dfe8e5;
+    border-radius: 1rem;
+    background: linear-gradient(145deg, #fff, #f8fbfa);
+  }
+
+  .stack-grid article > span {
+    color: #c56e0d;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .stack-grid h3 {
+    margin: 0.4rem 0 0.25rem;
+    font-size: 1rem;
+  }
+
+  .stack-grid p {
+    margin: 0;
+    color: #52606d;
+    font-size: 0.88rem;
+  }
+
+  :global([data-md-color-scheme="slate"]) .stack-grid article,
+  :global([data-md-color-scheme="slate"]) .subpage-grid a {
+    border-color: var(--manea-card-border);
+    background: color-mix(in srgb, var(--manea-card-bg) 65%, var(--manea-green-deep));
+  }
+
+  :global([data-md-color-scheme="slate"]) .stack-grid article > span,
+  :global([data-md-color-scheme="slate"]) .subpage-grid b {
+    color: var(--manea-amber);
+  }
+
+  :global([data-md-color-scheme="slate"]) .stack-grid h3,
+  :global([data-md-color-scheme="slate"]) .subpage-grid strong {
+    color: var(--md-default-fg-color);
+  }
+
+  :global([data-md-color-scheme="slate"]) .stack-grid p,
+  :global([data-md-color-scheme="slate"]) .subpage-grid small {
+    color: var(--md-default-fg-color--light);
+  }
+
+  .subpages {
+    margin-top: 3rem;
+  }
+
+  .subpage-grid {
+    max-width: 36rem;
+  }
+
+  .subpage-grid a {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid #dce5e2;
+    border-radius: 0.9rem;
+    background: #fff;
+    text-decoration: none;
+    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .subpage-grid a:hover {
+    transform: translateY(-2px);
+    border-color: #ffa02e;
+    box-shadow: 0 9px 22px rgba(0, 43, 38, 0.08);
+  }
+
+  .subpage-grid strong {
+    color: #173f38;
+  }
+
+  .subpage-grid small {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: #52606d;
+    font-size: 0.78rem;
+  }
+
+  .subpage-grid b {
+    color: #ad5c00;
+  }
+</style>

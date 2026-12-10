@@ -1,0 +1,738 @@
+---
+const {
+  title = "Manea-Pirka",
+  description = "Monitoreo ganadero inteligente para el campo real.",
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#00453d" />
+    <title>{title} · Manea-Pirka</title>
+    <link rel="icon" href={`${base}assets/logo-icon.svg`} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href={`${base}stylesheets/manea.css`} />
+  </head>
+  <body data-site-base={base}>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href={base} aria-label="Manea-Pirka, inicio">
+          <img src={`${base}assets/logo-icon.svg`} alt="" width="34" height="34" />
+          <span>Manea-Pirka</span>
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-navigation"
+          aria-label="Abrir menú"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-navigation" aria-label="Navegación principal">
+          <a href={base} aria-current={currentPath === "/" ? "page" : undefined}>Inicio</a>
+          <details class="site-nav__group">
+            <summary aria-current={currentPath.startsWith("/tecnologia/") ? "page" : undefined}>Tecnología</summary>
+            <div class="site-nav__submenu">
+              <a href={`${base}tecnologia/arquitectura/`}>Arquitectura</a>
+              <a href={`${base}tecnologia/resultados/`}>Resultados y métricas</a>
+              <a href={`${base}tecnologia/plataforma/`}>Plataforma</a>
+              <a href={`${base}tecnologia/plataforma/frontend/`}>Frontend</a>
+            </div>
+          </details>
+          <a href={`${base}proyecto/`} aria-current={currentPath === "/proyecto/" ? "page" : undefined}>Proyecto</a>
+          <a href={`${base}participar/`} aria-current={currentPath === "/participar/" ? "page" : undefined}>Participar</a>
+        </nav>
+        <div class="site-tools">
+          <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar tema">
+            <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.6 8.6 0 1 0 20.9 13Z"></path></svg>
+          </button>
+          <details class="site-search">
+            <summary aria-label="Abrir búsqueda" title="Buscar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+            </summary>
+            <div class="site-search__panel">
+              <label for="site-search-input">¿Qué estás buscando?</label>
+              <input id="site-search-input" type="search" autocomplete="off" placeholder="Buscar en Manea-Pirka">
+              <div class="site-search__results" id="site-search-results" aria-live="polite"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span>© 2026 Manea-Pirka</span>
+        <span>Monitoreo inteligente pensado para el campo real.</span>
+      </div>
+    </footer>
+    <script>
+      const base = document.body.dataset.siteBase || "/";
+      const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const navigation = document.querySelector<HTMLElement>("#site-navigation");
+      menuButton?.addEventListener("click", () => {
+        const expanded = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!expanded));
+        menuButton.setAttribute("aria-label", expanded ? "Abrir menú" : "Cerrar menú");
+        navigation?.classList.toggle("is-open", !expanded);
+      });
+
+      const themeButton = document.querySelector<HTMLButtonElement>(".theme-toggle");
+      const themePreference = localStorage.getItem("manea-theme");
+      const initialTheme = themePreference || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.mdColorScheme = initialTheme === "dark" ? "slate" : "default";
+      themeButton?.setAttribute("aria-label", initialTheme === "dark" ? "Activar modo claro" : "Activar modo oscuro");
+      themeButton?.addEventListener("click", () => {
+        const dark = document.documentElement.dataset.mdColorScheme !== "slate";
+        document.documentElement.dataset.mdColorScheme = dark ? "slate" : "default";
+        localStorage.setItem("manea-theme", dark ? "dark" : "light");
+        themeButton.setAttribute("aria-label", dark ? "Activar modo claro" : "Activar modo oscuro");
+      });
+
+      const searchablePages = [
+        { title: "Inicio", url: base, terms: "collar rodeo autonomía consumo campo objetivo" },
+        { title: "Arquitectura del sistema", url: `${base}tecnologia/arquitectura/`, terms: "capas telemetría uplink downlink gps gnss trama binaria ahorro energía" },
+        { title: "Resultados y métricas", url: `${base}tecnologia/resultados/`, terms: "autonomía cobertura RF PDR TTFF pruebas ensayos" },
+        { title: "Plataforma de software", url: `${base}tecnologia/plataforma/`, terms: "backend ingesta frontend FastAPI React mapa geocercas stack API Python MQTT PostgreSQL worker WebSocket eventos" },
+        { title: "Frontend y visualización", url: `${base}tecnologia/plataforma/frontend/`, terms: "PWA React TypeScript mapas MapLibre alertas animales rodeos" },
+        { title: "Estado del proyecto", url: `${base}proyecto/`, terms: "avance hoja ruta MVP hito piloto campo" },
+        { title: "Consultas y colaboración", url: `${base}participar/`, terms: "formulario productor colaboración técnica contacto" },
+      ];
+      const search = document.querySelector<HTMLDetailsElement>(".site-search");
+      const searchInput = document.querySelector<HTMLInputElement>("#site-search-input");
+      const searchResults = document.querySelector<HTMLElement>("#site-search-results");
+
+      function renderSearchResults() {
+        if (!searchInput || !searchResults) return;
+        const normalize = (value: string) =>
+          value.toLocaleLowerCase("es").normalize("NFD").replace(/\p{Diacritic}/gu, "");
+        const query = normalize(searchInput.value.trim()).split(/\s+/).filter(Boolean);
+        searchResults.replaceChildren();
+        if (query.length === 0) return;
+
+        const matches = searchablePages.filter((page) =>
+          query.every((term) => normalize(`${page.title} ${page.terms}`).includes(term)),
+        );
+        if (matches.length === 0) {
+          searchResults.textContent = "No encontramos páginas que coincidan.";
+          return;
+        }
+
+        const list = document.createElement("ul");
+        matches.forEach((page) => {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = page.url;
+          link.textContent = page.title;
+          item.append(link);
+          list.append(item);
+        });
+        searchResults.append(list);
+      }
+
+      searchInput?.addEventListener("input", renderSearchResults);
+      search?.addEventListener("toggle", () => {
+        if (search.open) searchInput?.focus();
+      });
+      searchInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && search?.open) {
+          search.open = false;
+          search.querySelector("summary")?.focus();
+        }
+      });
+
+      const revealTargets = document.querySelectorAll<HTMLElement>(
+        "main > section, .content-page > *",
+      );
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        revealTargets.forEach((element) => element.setAttribute("data-scroll-reveal", ""));
+        document.documentElement.classList.add("has-scroll-reveal");
+
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.setAttribute("data-scroll-visible", "");
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        );
+
+        revealTargets.forEach((element) => revealObserver.observe(element));
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --md-default-fg-color: #1f2933;
+    --md-default-fg-color--light: #52606d;
+    --md-accent-fg-color: #e6820e;
+    --manea-green: #00453d;
+    --manea-green-deep: #002b26;
+    --manea-amber: #ffa02e;
+    --manea-cream: #faf4dc;
+    --manea-card-bg: #fff;
+    --manea-card-border: rgba(0, 69, 61, 0.14);
+    --manea-track-bg: rgba(0, 69, 61, 0.11);
+    --manea-input-bg: #f8faf9;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background: #fff;
+    color: #1f2933;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  [data-md-color-scheme="slate"] {
+    color-scheme: dark;
+    --md-default-fg-color: #e6edf3;
+    --md-default-fg-color--light: #aab7c4;
+    --md-accent-fg-color: #ffa02e;
+    --manea-card-bg: #1e2329;
+    --manea-card-border: rgba(255, 160, 46, 0.22);
+    --manea-track-bg: rgba(255, 255, 255, 0.1);
+    --manea-input-bg: #161b22;
+  }
+
+  [data-md-color-scheme="slate"] body {
+    background: #111a18;
+    color: #e6edf3;
+  }
+
+  [data-md-color-scheme="slate"] h1,
+  [data-md-color-scheme="slate"] h2,
+  [data-md-color-scheme="slate"] h3,
+  [data-md-color-scheme="slate"] h4 {
+    color: #f3f7f5;
+  }
+
+  a {
+    color: var(--manea-green);
+  }
+
+  main {
+    width: min(100% - 2rem, 1440px);
+    margin-inline: auto;
+    min-height: 70vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #172b27;
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    margin-top: 2.8rem;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    letter-spacing: -0.025em;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 20;
+    top: 0.5rem;
+    left: 0.5rem;
+    transform: translateY(-150%);
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--manea-amber);
+    color: var(--manea-green-deep);
+    font-weight: 700;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .site-header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    background: rgba(0, 69, 61, 0.72);
+    color: var(--manea-cream);
+    box-shadow: 0 3px 18px rgba(0, 43, 38, 0.12);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    border-bottom: 1px solid rgba(250, 244, 220, 0.12);
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .manea-hero-banner {
+    margin-top: clamp(1.25rem, 3vw, 2.5rem) !important;
+  }
+
+  [data-scroll-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) scale(0.97);
+    transition:
+      opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  [data-scroll-reveal][data-scroll-visible] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    [data-scroll-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+  }
+
+  .site-header__inner {
+    display: flex;
+    width: min(100% - 2rem, 1440px);
+    min-height: 4.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-inline: auto;
+  }
+
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--manea-cream);
+    font-size: 1.08rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .site-nav {
+    display: flex;
+    margin-left: auto;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.8rem);
+  }
+
+  .site-nav a {
+    padding: 0.45rem 0;
+    color: rgba(250, 244, 220, 0.8);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"],
+  .site-nav__group > summary:hover,
+  .site-nav__group > summary[aria-current="page"] {
+    color: #fff;
+  }
+
+  .site-nav a[aria-current="page"],
+  .site-nav__group > summary[aria-current="page"] {
+    box-shadow: inset 0 -2px var(--manea-amber);
+  }
+
+  .site-nav__group {
+    position: relative;
+  }
+
+  .site-nav__group > summary {
+    padding: 0.45rem 0;
+    color: rgba(250, 244, 220, 0.8);
+    font-size: 0.9rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .site-nav__group > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-nav__group > summary::after {
+    display: inline-block;
+    margin-left: 0.4rem;
+    content: "⌄";
+    transition: transform 160ms ease;
+  }
+
+  .site-nav__group[open] > summary::after {
+    transform: rotate(180deg);
+  }
+
+  .site-nav__submenu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: -1rem;
+    display: grid;
+    min-width: 13rem;
+    padding: 0.45rem;
+    border: 1px solid rgba(250, 244, 220, 0.14);
+    border-radius: 0.8rem;
+    background: #00453d;
+    box-shadow: 0 12px 28px rgba(0, 43, 38, 0.24);
+  }
+
+  .site-nav__submenu a {
+    padding: 0.62rem 0.75rem;
+    border-radius: 0.45rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .site-nav__submenu a:hover {
+    background: rgba(250, 244, 220, 0.1);
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-content: center;
+    justify-items: center;
+    gap: 5px;
+    border: 1px solid rgba(250, 244, 220, 0.25);
+    border-radius: 0.65rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .site-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .theme-toggle,
+  .site-search > summary {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    place-items: center;
+    border: 0;
+    border-radius: 0.65rem;
+    background: transparent;
+    color: var(--manea-cream);
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+
+  .theme-toggle:hover,
+  .site-search > summary:hover {
+    background: rgba(250, 244, 220, 0.12);
+  }
+
+  .theme-toggle svg,
+  .site-search > summary svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .theme-toggle__moon {
+    display: none;
+  }
+
+  [data-md-color-scheme="slate"] .theme-toggle__sun {
+    display: none;
+  }
+
+  [data-md-color-scheme="slate"] .theme-toggle__moon {
+    display: block;
+  }
+
+  .site-search {
+    position: relative;
+  }
+
+  .site-search > summary {
+    list-style: none;
+  }
+
+  .site-search > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-search__panel {
+    position: absolute;
+    z-index: 12;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    width: min(24rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: 1px solid rgba(0, 69, 61, 0.16);
+    border-radius: 0.9rem;
+    background: #fff;
+    color: #1f2933;
+    box-shadow: 0 16px 40px rgba(0, 43, 38, 0.22);
+  }
+
+  .site-search__panel label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #173f38;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .site-search__panel input {
+    width: 100%;
+    min-height: 2.8rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #cbd8d4;
+    border-radius: 0.55rem;
+    font: inherit;
+  }
+
+  .site-search__results:empty {
+    display: none;
+  }
+
+  .site-search__results ul {
+    display: grid;
+    gap: 0.2rem;
+    max-height: min(50vh, 22rem);
+    margin: 0.65rem 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  .site-search__results a {
+    display: block;
+    padding: 0.55rem 0.65rem;
+    border-radius: 0.45rem;
+    color: #173f38;
+    font-size: 0.86rem;
+    text-decoration: none;
+  }
+
+  .site-search__results a:hover {
+    background: #eff5f2;
+  }
+
+  .site-search__results:not(:has(ul)) {
+    margin-top: 0.7rem;
+    color: #52606d;
+    font-size: 0.85rem;
+  }
+
+  [data-md-color-scheme="slate"] .site-search__panel {
+    border-color: #35423f;
+    background: #1e2925;
+    color: #e6edf3;
+  }
+
+  [data-md-color-scheme="slate"] .site-search__panel label,
+  [data-md-color-scheme="slate"] .site-search__results a {
+    color: #e6edf3;
+  }
+
+  [data-md-color-scheme="slate"] .site-search__panel input {
+    border-color: #50615c;
+    background: #111a18;
+    color: #e6edf3;
+  }
+
+  [data-md-color-scheme="slate"] .site-search__results a:hover {
+    background: #2a3934;
+  }
+
+  [data-md-color-scheme="slate"] .site-search__results:not(:has(ul)) {
+    color: #b8c5c0;
+  }
+
+  [data-md-color-scheme="slate"] .section-heading p,
+  [data-md-color-scheme="slate"] .page-intro p,
+  [data-md-color-scheme="slate"] .next-step p,
+  [data-md-color-scheme="slate"] .not-found p {
+    color: #b8c5c0;
+  }
+
+  [data-md-color-scheme="slate"] .next-step,
+  [data-md-color-scheme="slate"] .stack-grid article,
+  [data-md-color-scheme="slate"] .subpage-grid a {
+    border-color: #35423f;
+    background: linear-gradient(145deg, #1e2925, #17221f);
+  }
+
+  [data-md-color-scheme="slate"] .stack-grid h3,
+  [data-md-color-scheme="slate"] .subpage-grid strong {
+    color: #f3f7f5;
+  }
+
+  [data-md-color-scheme="slate"] .stack-grid p,
+  [data-md-color-scheme="slate"] .subpage-grid small {
+    color: #b8c5c0;
+  }
+
+  .menu-toggle span {
+    width: 1.15rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--manea-cream);
+  }
+
+  .site-footer {
+    margin-top: 4rem;
+    background: #002b26;
+    color: rgba(250, 244, 220, 0.76);
+    font-size: 0.82rem;
+  }
+
+  .site-footer__inner {
+    display: flex;
+    width: min(100% - 2rem, 1440px);
+    min-height: 5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 700px) {
+    .site-header__inner {
+      min-height: 3.8rem;
+      gap: 0.35rem;
+    }
+
+    .menu-toggle {
+      display: grid;
+      order: 1;
+    }
+
+    .site-nav {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: grid;
+      gap: 0;
+      padding: 0.45rem 1rem 0.8rem;
+      background: #00453d;
+      box-shadow: 0 10px 15px rgba(0, 43, 38, 0.15);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-0.5rem);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .site-tools {
+      margin-left: auto;
+      order: 0;
+    }
+
+    .site-nav.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .site-nav a {
+      padding: 0.75rem 0.35rem;
+    }
+
+    .site-nav__group {
+      border-bottom: 1px solid rgba(250, 244, 220, 0.12);
+    }
+
+    .site-nav__group > summary {
+      padding: 0.75rem 0.35rem;
+    }
+
+    .site-nav__submenu {
+      position: static;
+      min-width: 0;
+      padding: 0 0 0.5rem 0.75rem;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .site-nav__submenu a {
+      padding: 0.55rem 0.75rem;
+      white-space: normal;
+    }
+
+    .site-nav a[aria-current="page"],
+    .site-nav__group > summary[aria-current="page"] {
+      box-shadow: none;
+      color: #ffa02e;
+    }
+
+    .site-footer__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding-block: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

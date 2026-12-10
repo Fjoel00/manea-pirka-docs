@@ -9,7 +9,8 @@
   }
 
   function getThemeColors() {
-    const isDark = document.body.getAttribute("data-md-color-scheme") === "slate";
+    const themeRoot = document.body.closest("[data-md-color-scheme]");
+    const isDark = themeRoot?.getAttribute("data-md-color-scheme") === "slate";
     return {
       text: isDark ? "#e6edf3" : "#1f2933",
       grid: isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 69, 61, 0.1)",
@@ -23,10 +24,10 @@
   }
 
   function resolveDataUrl() {
-    // Soporta tanto /resultados/ como /sitio/resultados/ en GitHub Pages
+    // La página de resultados vive en /tecnologia/resultados/ (incluye subpaths de GitHub Pages).
     const path = window.location.pathname;
-    if (path.endsWith("/resultados/") || path.endsWith("/resultados/index.html")) {
-      return "../datos/resultados.json";
+    if (path.endsWith("/tecnologia/resultados/") || path.endsWith("/tecnologia/resultados/index.html")) {
+      return "../../datos/resultados.json";
     }
     return "datos/resultados.json";
   }
@@ -45,8 +46,6 @@
       return;
     }
 
-    destroyCharts();
-
     let data;
     try {
       const res = await fetch(resolveDataUrl());
@@ -57,6 +56,7 @@
       return;
     }
 
+    destroyCharts();
     const c = getThemeColors();
     Chart.defaults.color = c.text;
     Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
@@ -194,20 +194,16 @@
     }
   }
 
-  // Compatible con MkDocs Material (navegación instantánea y cambio de tema)
+  // Compatible con la carga de Astro y la navegación instantánea de MkDocs.
   if (typeof document$ !== "undefined") {
     document$.subscribe(renderResultsCharts);
   } else {
     document.addEventListener("DOMContentLoaded", renderResultsCharts);
   }
 
-  const observer = new MutationObserver(function (mutations) {
-    for (const m of mutations) {
-      if (m.attributeName === "data-md-color-scheme") {
-        renderResultsCharts();
-        break;
-      }
-    }
-  });
-  observer.observe(document.body, { attributes: true });
+  // Astro aplica el tema en <html>; MkDocs Material, en <body>.
+  const observer = new MutationObserver(renderResultsCharts);
+  const themeOptions = { attributeFilter: ["data-md-color-scheme"] };
+  observer.observe(document.documentElement, themeOptions);
+  observer.observe(document.body, themeOptions);
 })();

@@ -1,0 +1,209 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title="Monitoreo Ganadero Inteligente"
+  description="Manea-Pirka combina collares de ultra bajo consumo con visualización simple para localizar animales en campos extensos."
+>
+  <section class="manea-hero-banner" aria-labelledby="home-title">
+    <div class="manea-hero-banner__bg" role="img" aria-label="Ganado en pastizal abierto"></div>
+    <div class="manea-hero-banner__overlay"></div>
+    <div class="manea-hero-banner__content">
+      <img src={`${base}assets/logo-horizontal.svg`} alt="Manea-Pirka" class="manea-hero__logo" />
+      <span class="manea-hero__badge">Monitoreo Ganadero Inteligente</span>
+      <h1 id="home-title">Cuidá tu rodeo a la distancia, con autonomía pensada para el campo real</h1>
+      <p>
+        Manea-Pirka combina collares de ultra bajo consumo con visualización simple para localizar
+        tus animales en campos extensos, anticipar problemas y ahorrar tiempo en cada recorrida.
+      </p>
+      <div class="manea-hero__actions">
+        <a href={`${base}proyecto/`} class="manea-btn manea-btn--primary">Ver avance del proyecto</a>
+        <a href={`${base}participar/`} class="manea-btn manea-btn--outline">Consultas y MVP real</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="energy-title">
+    <div class="section-heading">
+      <span class="section-eyebrow">Diseñado para durar</span>
+      <h2 id="energy-title">Eficiencia energética y consumo</h2>
+      <p>El foco es lograr la máxima duración de batería posible para reducir retiros y recargas en el campo.</p>
+    </div>
+    <div class="manea-kpis">
+      <article class="manea-kpi">
+        <div class="manea-kpi__label">Consumo en reposo</div>
+        <div class="manea-kpi__value">&lt; 15 µA</div>
+        <div class="manea-kpi__desc">Cuando el animal descansa, el collar entra en reposo profundo para conservar energía.</div>
+      </article>
+      <article class="manea-kpi">
+        <div class="manea-kpi__label">Ahorro inteligente</div>
+        <div class="manea-kpi__value">Activación por movimiento</div>
+        <div class="manea-kpi__desc">Evita consumos innecesarios si el animal permanece en el mismo lugar.</div>
+      </article>
+      <article class="manea-kpi">
+        <div class="manea-kpi__label">Frecuencia adaptable</div>
+        <div class="manea-kpi__value">A medida del campo</div>
+        <div class="manea-kpi__desc">Permite priorizar autonomía o reportes más seguidos según la época y el manejo.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="objetivos" aria-labelledby="goals-title">
+    <div class="section-heading">
+      <span class="section-eyebrow">Tecnología con propósito</span>
+      <h2 id="goals-title">Nuestros objetivos</h2>
+    </div>
+    <div class="manea-cards">
+      <article class="manea-card">
+        <h3>Saber dónde está tu rodeo sin señal celular</h3>
+        <p>Brindar cobertura confiable en potreros grandes y zonas rurales alejadas donde el teléfono móvil no llega.</p>
+      </article>
+      <article class="manea-card">
+        <h3>Detectar fugas y problemas a tiempo</h3>
+        <p>Reducir pérdidas por alambrados rotos, animales extraviados o movimientos inusuales.</p>
+      </article>
+      <article class="manea-card">
+        <h3>Ahorrar horas y costos de recorrida</h3>
+        <p>Centralizar la ubicación del ganado en una pantalla clara para tomar decisiones más rápidas.</p>
+      </article>
+      <article class="manea-card">
+        <h3>Validar junto a productores reales</h3>
+        <p>Construir una herramienta práctica y resistente a partir de problemas reales del campo.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="showcase-title">
+    <div class="section-heading">
+      <span class="section-eyebrow">Del prototipo al campo</span>
+      <h2 id="showcase-title">Así se ve Manea-Pirka</h2>
+    </div>
+    <div class="manea-showcase-grid">
+      <article class="manea-photo-card manea-photo-card--product">
+        <img src={`${base}assets/collar-vista-1.jpeg`} alt="Prototipo del collar Manea-Pirka" loading="lazy" />
+        <div class="manea-photo-card__caption">
+          <strong>Diseño robusto para intemperie</strong>
+          Encapsulado compacto y correa reforzada pensados para acompañar al animal.
+        </div>
+      </article>
+      <article class="manea-photo-card">
+        <img src={`${base}assets/conectividad-rural.jpg`} alt="Cobertura inalámbrica en campos extensos" loading="lazy" />
+        <div class="manea-photo-card__caption">
+          <strong>Pensado para grandes extensiones</strong>
+          Cobertura rural abierta para conectar el rodeo desde kilómetros de distancia.
+        </div>
+      </article>
+      <article class="manea-photo-card">
+        <img src={`${base}assets/mvp-productor.jpg`} alt="Productor consultando información del ganado desde una tablet" loading="lazy" />
+        <div class="manea-photo-card__caption">
+          <strong>Información simple en tu mano</strong>
+          Seguimiento claro desde celular o tablet para decidir mejor en el campo.
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="explore-project" aria-labelledby="explore-title">
+    <div class="section-heading">
+      <span class="section-eyebrow">Conocé más</span>
+      <h2 id="explore-title">Explorá el proyecto</h2>
+      <p>Desde la tecnología que lo hace posible hasta las pruebas y la validación en el campo.</p>
+    </div>
+    <div class="explore-grid">
+      <a href={`${base}tecnologia/arquitectura/`}><span>01</span><strong>Arquitectura del sistema</strong><small>Flujos entre el collar, la red y la plataforma <b aria-hidden="true">→</b></small></a>
+      <a href={`${base}tecnologia/plataforma/`}><span>02</span><strong>Plataforma de software</strong><small>Backend, frontend y tiempo real <b aria-hidden="true">→</b></small></a>
+      <a href={`${base}tecnologia/resultados/`}><span>03</span><strong>Resultados y métricas</strong><small>Indicadores y datos de ensayos <b aria-hidden="true">→</b></small></a>
+      <a href={`${base}proyecto/`}><span>04</span><strong>Estado y hoja de ruta</strong><small>Avance y próximos hitos <b aria-hidden="true">→</b></small></a>
+      <a href={`${base}participar/`}><span>05</span><strong>Sumate a colaborar</strong><small>Productores y perfiles técnicos <b aria-hidden="true">→</b></small></a>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .section-heading {
+    max-width: 48rem;
+    margin: 3rem 0 1rem;
+  }
+
+  .section-heading h2 {
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .section-heading p {
+    max-width: 42rem;
+    margin: 0;
+    color: #52606d;
+  }
+
+  .section-eyebrow {
+    color: #ad5c00;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .explore-project {
+    margin: 3rem 0 1rem;
+  }
+
+  .explore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 0.85rem;
+  }
+
+  .explore-grid a {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid #dce5e2;
+    border-radius: 0.9rem;
+    background: linear-gradient(145deg, #fff, #f8fbfa);
+    text-decoration: none;
+    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .explore-grid a:hover {
+    transform: translateY(-2px);
+    border-color: #ffa02e;
+    box-shadow: 0 9px 22px rgba(0, 43, 38, 0.08);
+  }
+
+  .explore-grid a > span {
+    color: #ad5c00;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .explore-grid strong {
+    color: #173f38;
+  }
+
+  .explore-grid small {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: #52606d;
+    font-size: 0.78rem;
+  }
+
+  .explore-grid b {
+    color: #ad5c00;
+  }
+
+  [data-md-color-scheme="slate"] .explore-grid a {
+    border-color: #35423f;
+    background: linear-gradient(145deg, #1e2925, #17221f);
+  }
+
+  [data-md-color-scheme="slate"] .explore-grid strong {
+    color: #f3f7f5;
+  }
+
+  [data-md-color-scheme="slate"] .explore-grid small {
+    color: #b8c5c0;
+  }
+</style>

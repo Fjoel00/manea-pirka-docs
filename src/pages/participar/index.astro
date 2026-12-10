@@ -1,0 +1,16 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import MarkdownContent from "../../components/MarkdownContent.astro";
+import source from "../../../docs/participar/index.md?raw";
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<SiteLayout
+  title="Consultas y Colaboración"
+  description="Sumate a validar Manea-Pirka en el campo o colaborar con el desarrollo técnico."
+>
+  <MarkdownContent source={source} sourcePath="docs/participar/index.md" />
+  <script is:inline src={`${base}javascripts/colaborar.js`}></script>
+</SiteLayout>

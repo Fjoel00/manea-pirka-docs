@@ -39,15 +39,16 @@ theme:
 
 nav:
   - Inicio: index.md
-  - Arquitectura: arquitectura.md
-  - Resultados y Métricas: resultados.md
-  - Plataforma (Backend & Frontend):
-      - Resumen Tecnológico: plataforma/index.md
-      - Backend e Ingesta: plataforma/backend.md
-      - Frontend y Visualización: plataforma/frontend.md
-      - Infraestructura y Despliegue: plataforma/infraestructura.md
-  - Estado y Hoja de Ruta: estado-proyecto.md
-  - Consultas y Colaboración: colaborar.md
+  - Tecnología:
+      - Arquitectura: tecnologia/arquitectura.md
+      - Resultados y Métricas: tecnologia/resultados.md
+      - Plataforma (Backend & Frontend):
+          - Resumen Tecnológico: tecnologia/plataforma/index.md
+          - Frontend y Visualización: tecnologia/plataforma/frontend.md
+  - Proyecto:
+      - Estado y Hoja de Ruta: proyecto/index.md
+  - Participar:
+      - Consultas y Colaboración: participar/index.md
 
 markdown_extensions:
   - admonition
@@ -73,5 +74,6 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js
   - javascripts/charts.js
   - javascripts/colaborar.js
+  - javascripts/platform-diagram.js
 
 copyright: Copyright &copy; 2026 Manea-Pirka — Documentación Pública del Proyecto

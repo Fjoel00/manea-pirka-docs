@@ -8,3 +8,5 @@ Thumbs.db
 node_modules/
 dist/
 .astro/
+# Entrega de ingeniería privada; publicar solo los derivados web.
+/entrega-web-hardware/

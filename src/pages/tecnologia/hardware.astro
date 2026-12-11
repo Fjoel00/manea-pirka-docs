@@ -1,0 +1,20 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import HardwareHero from "../../components/hardware/HardwareHero.astro";
+import ExplodedViewer from "../../components/hardware/ExplodedViewer.astro";
+import PCBExplorer from "../../components/hardware/PCBExplorer.astro";
+import HardwareEngineering from "../../components/hardware/HardwareEngineering.astro";
+import "../../components/hardware/hardware.css";
+---
+
+<SiteLayout
+  title="Hardware de Pirka"
+  description="Explorá el despiece interactivo del collar Pirka, su placa electrónica y las decisiones de ingeniería detrás del monitoreo ganadero de Manea-Pirka."
+>
+  <div class="hardware-page">
+    <HardwareHero />
+    <ExplodedViewer />
+    <PCBExplorer />
+    <HardwareEngineering />
+  </div>
+</SiteLayout>

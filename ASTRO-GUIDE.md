@@ -26,3 +26,7 @@ npm run preview
 GitHub Pages se publica desde Astro mediante `.github/workflows/deploy-docs.yml`; el workflow configura `/manea-pirka-docs` como ruta base para el repositorio de GitHub Pages. Para alojarlo en un dominio raíz (por ejemplo, Vercel), Astro usa `/` por defecto.
 
 Los archivos Markdown fuente y `mkdocs.yml` permanecen disponibles. Los assets, datos, hoja de estilos y scripts que consume Astro están copiados en `public/`; si se actualizan en `docs/`, sincronizalos también antes de compilar.
+
+## Actualizar los renders de Hardware
+
+La página de Hardware de Astro usa los WebP de `public/assets/hardware/` y la geometría de `src/data/hardware-images.json`. Ambos se regeneran con `python3 scripts/prepare-hardware-assets.py` (requiere Pillow y la entrega de ingeniería local). Revisá los recortes, los indicadores y la supresión de leyendas de pines antes de publicar una revisión nueva. El build no necesita Python ni acceso a la entrega privada: no incorpores los PNG originales, las referencias internas ni los CAD al repositorio público.

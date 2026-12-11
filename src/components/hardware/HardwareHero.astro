@@ -1,0 +1,25 @@
+---
+import { hardwareBase, hardwareImages } from "../../data/hardware";
+const { width, height } = hardwareImages.assembled;
+---
+
+<header class="hw-hero">
+  <div class="hw-hero__copy">
+    <span class="hw-kicker">Manea–Pirka <span aria-hidden="true">/</span> Hardware</span>
+    <h1>Pirka: ingeniería diseñada para el campo.</h1>
+    <p>Hardware de desarrollo propio que combina posicionamiento satelital, procesamiento de bajo consumo y conectividad LoRaWAN.</p>
+    <a class="hw-button hw-button--primary" href="#despiece">Explorar el interior <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure class="hw-hero__visual">
+    <span class="hw-visual-tag" aria-hidden="true">FIG. 01 <span></span> PIRKA</span>
+    <img
+      src={`${hardwareBase}assembled.webp`}
+      {width}
+      {height}
+      fetchpriority="high"
+      decoding="async"
+      alt="Render del collar Pirka ensamblado, con carcasa oscura y linga ganadera"
+    />
+    <figcaption>Render de ingeniería · Carcasa MVP Rev 3</figcaption>
+  </figure>
+</header>

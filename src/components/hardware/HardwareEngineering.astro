@@ -1,0 +1,28 @@
+---
+import { designDecisions, technicalSpecs } from "../../data/hardware";
+---
+
+<section class="hw-section hw-editorial" aria-labelledby="hardware-engineering-title">
+  <div class="hw-heading">
+    <span class="hw-kicker">03 / Decisiones de ingeniería</span>
+    <h2 id="hardware-engineering-title">Diseñar para el campo</h2>
+    <p>En el collar, medir, comunicar y ahorrar energía son decisiones que van juntas.</p>
+  </div>
+  <ol class="hw-decisions">
+    {designDecisions.map(({ name, copy }, i) => (
+      <li><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><div><h3>{name}</h3><p>{copy}</p></div></li>
+    ))}
+  </ol>
+</section>
+
+<section class="hw-section hw-spec-section" aria-labelledby="hardware-specs-title">
+  <div class="hw-heading">
+    <span class="hw-kicker">04 / Ficha técnica</span>
+    <h2 id="hardware-specs-title">Especificaciones</h2>
+    <p>Manea–Pirka Node v2.0 y carcasa MVP Rev 3.</p>
+    <div class="hw-validation"><strong>En validación</strong><p>Las imágenes son renders de ingeniería. El ensamble físico de estas revisiones y la validación de autonomía y entrega de paquetes con un rodeo real están pendientes o en curso.</p></div>
+  </div>
+  <dl class="hw-specs">
+    {technicalSpecs.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+</section>

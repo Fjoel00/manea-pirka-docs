@@ -1,0 +1,122 @@
+---
+import { hardwareBase, hardwareImages, hardwareParts, hardwareChapters, scene } from "../../data/hardware";
+const closed = hardwareImages.assembled;
+const ref = hardwareImages.reference;
+const xPercent = (x: number) => (x - scene.x) / scene.width * 100;
+const yPercent = (y: number) => (y - scene.y) / scene.height * 100;
+const number = (value: number) => String(value).padStart(2, "0");
+const zoom = 1.07;
+const cx = scene.x + scene.width / 2;
+const cy = scene.y + scene.height / 2;
+const closedCx = closed.x + closed.width / 2;
+const closedCy = closed.y + closed.height / 2;
+---
+
+<section class="hw-section" id="despiece" aria-labelledby="despiece-title" data-exploded-viewer>
+  <div class="hw-heading">
+    <span class="hw-kicker">01 / Ensamble mecánico</span>
+    <h2 id="despiece-title">El interior de Pirka</h2>
+    <p>Separá el collar en ocho piezas y seguí el recorrido desde la carcasa hasta la electrónica.</p>
+  </div>
+  <div class="hw-track" data-hardware-track>
+    <div class="hw-dock" data-hardware-dock>
+      <div class="hw-story">
+        <p class="hw-meter-label"><span data-chapter-index>01</span> / {number(hardwareChapters.length)}</p>
+        <h3 data-chapter-title>{hardwareChapters[0].title}</h3>
+        <p data-chapter-copy>{hardwareChapters[0].copy}</p>
+        <ol class="hw-chapters" aria-label="Etapas del despiece">
+          {hardwareChapters.map((chapter, i) => (
+            <li data-chapter-step={i} aria-current={i === 0 ? "step" : undefined}><span aria-hidden="true"></span>{chapter.title}</li>
+          ))}
+        </ol>
+        <p class="hw-story__hint" data-scroll-hint>Desplazate para abrir el collar o usá los controles.</p>
+      </div>
+
+      <div class="hw-view">
+        <div class="hw-stage">
+          <span class="hw-visual-tag" aria-hidden="true">FIG. 02 <span></span> ENSAMBLE</span>
+          <div class="hw-scene" style={`--scene-ratio:${scene.width} / ${scene.height}`}>
+            <svg viewBox={`${scene.x} ${scene.y} ${scene.width} ${scene.height}`} role="img" aria-labelledby="hw-scene-title">
+              <title id="hw-scene-title">Vista del collar Pirka que se separa en sus componentes reales</title>
+              <g data-camera data-zoom={zoom} data-cx={cx} data-cy={cy} data-closed-cx={closedCx} data-closed-cy={closedCy} transform={`translate(${cx - closedCx * zoom} ${cy - closedCy * zoom}) scale(${zoom})`}>
+                <g data-layer-stack opacity="0" visibility="hidden">
+                  {hardwareParts.map((part) => (
+                    <g data-part-layer={part.id} data-dx={part.dx} data-dy={part.dy} data-start={part.motion[0]} data-end={part.motion[1]}>
+                      <image x={part.x} y={part.y} width={part.width} height={part.height} data-src={`${hardwareBase}${part.id}.webp`}></image>
+                    </g>
+                  ))}
+                </g>
+                <image data-assembled href={`${hardwareBase}assembled.webp`} x={closed.x} y={closed.y} width={closed.width} height={closed.height}></image>
+              </g>
+              <g class="hw-leaders" data-hotspot-lines visibility="hidden" aria-hidden="true">
+                {hardwareParts.map((part) => (
+                  <line data-part-line={part.id} x1={part.anchor[0]} x2={part.side === "left" ? 439 : 1481} y1={part.anchor[1]} y2={part.anchor[1]} />
+                ))}
+              </g>
+            </svg>
+            <div class="hw-points" data-exploded-points hidden>
+              {hardwareParts.map((part) => (
+                <button
+                  type="button"
+                  class:list={["hw-point", part.side === "right" && "hw-point--right"]}
+                  style={`--spot-x:${xPercent(part.side === "left" ? 439 : 1481)}%;--spot-y:${yPercent(part.anchor[1])}%`}
+                  data-select-part={part.id}
+                  aria-label={`Explorar ${part.name.toLocaleLowerCase("es")}`}
+                  aria-pressed="false"
+                  aria-controls="hardware-part-detail"
+                ><span aria-hidden="true">{number(part.z)}</span><span class="hw-point__tip" aria-hidden="true">{part.name}</span></button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="hw-controls" data-exploded-controls hidden>
+          <div class="hw-actions" role="group" aria-label="Vista del ensamble">
+            <button class="hw-button" type="button" data-hardware-action="closed">Ensamblar</button>
+            <button class="hw-button hw-button--primary" type="button" data-hardware-action="open">Despiece</button>
+            <button class="hw-button hw-button--quiet" type="button" data-hardware-action="reset">Reiniciar</button>
+          </div>
+          <label class="hw-range"><span>Separación de piezas</span><input aria-label="Separación de piezas" type="range" min="0" max="100" value="0" data-hardware-range /><output data-hardware-percent aria-hidden="true">0%</output></label>
+          <p class="hw-board-status" role="status" data-exploded-status hidden></p>
+        </div>
+        <noscript>
+          <figure class="hw-static">
+            <img src={`${hardwareBase}exploded-reference.webp`} width={ref.width} height={ref.height} loading="lazy" decoding="async" alt="Carcasa, fijaciones, junta, electrónica, batería y linga de Pirka en despiece" />
+            <figcaption>Vista explosionada de referencia. Activá JavaScript para explorar las piezas.</figcaption>
+          </figure>
+        </noscript>
+      </div>
+
+      <aside class="hw-inspector" aria-label="Componentes del collar" data-inspector hidden>
+        <div id="hardware-part-detail" class="hw-inspector__detail">
+          <div class="hw-inspector__top">
+            <span class="hw-kicker">Componentes</span>
+            <button class="hw-button hw-button--quiet hw-close" type="button" aria-label="Cerrar detalle de la pieza" data-close-part hidden>×</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div data-part-intro>
+              <h3>¿Qué hay adentro?</h3>
+              <p>Elegí una pieza para ver dónde va y qué función cumple.</p>
+            </div>
+            {hardwareParts.map((part) => (
+              <div data-part-detail={part.id} hidden>
+                <h3>{part.name}</h3>
+                <p>{part.detail}</p>
+                <p class="hw-part-relation">{part.relation}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <ul class="hw-part-list">
+          {hardwareParts.toReversed().map((part) => (
+            <li><button type="button" data-select-part={part.id} aria-controls="hardware-part-detail" aria-pressed="false"><span>{number(part.z)}</span>{part.name}</button></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initExplodedViewers } from "../../scripts/hardware-explorer";
+  initExplodedViewers();
+</script>

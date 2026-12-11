@@ -1,0 +1,76 @@
+---
+import { hardwareBase, pcbViews } from "../../data/hardware";
+const first = pcbViews[0];
+---
+
+<section class="hw-section" id="placa" aria-labelledby="placa-title" data-pcb-viewer>
+  <div class="hw-heading">
+    <span class="hw-kicker">02 / Electrónica propia</span>
+    <h2 id="placa-title">La placa, de cerca</h2>
+    <p>Explorá las dos caras de la Manea–Pirka Node v2.0 y el volumen real de sus componentes en perspectiva.</p>
+  </div>
+  <div class="hw-pcb" data-pcb-interactive hidden>
+    <div class="hw-pcb__stage">
+      <div class="hw-view-tabs" role="tablist" aria-label="Vistas de la placa electrónica">
+        {pcbViews.map((view, i) => (
+          <button class="hw-button" id={`pcb-tab-${view.id}`} type="button" role="tab" data-pcb-tab={view.id} aria-selected={i === 0} aria-controls={`pcb-panel-${view.id}`} tabindex={i === 0 ? 0 : -1}>{view.name}</button>
+        ))}
+      </div>
+      <div class="hw-board-frame">
+        {pcbViews.map((view, i) => (
+          <div class="hw-board-pane" id={`pcb-panel-${view.id}`} role="tabpanel" aria-labelledby={`pcb-tab-${view.id}`} data-pcb-panel={view.id} tabindex={view.hotspots.length ? undefined : 0} hidden={i !== 0}>
+            <div class="hw-board" style={`--board-ratio:${view.width} / ${view.height}`}>
+              <img data-pcb-image data-src={`${hardwareBase}pcb-${view.id}.webp`} width={view.width} height={view.height} alt={`Placa Manea-Pirka Node v2.0 · ${view.name.toLocaleLowerCase("es")}`} />
+              <div class="hw-points" data-pcb-points hidden>
+                {view.hotspots.map((spot, j) => (
+                  <button class:list={["hw-point", spot.x > 60 && "hw-point--right"]} type="button" data-select-pcb={spot.id} style={`--spot-x:${spot.x}%;--spot-y:${spot.y}%`} aria-pressed="false" aria-controls="hardware-pcb-detail" aria-label={spot.name}>
+                    <span aria-hidden="true">{j + 1}</span><span class="hw-point__tip" aria-hidden="true">{spot.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+        <p class="hw-board-status" data-pcb-image-status role="status" hidden></p>
+      </div>
+    </div>
+    <aside class="hw-inspector hw-inspector--pcb" aria-label="Detalle de la placa">
+      <div id="hardware-pcb-detail" class="hw-inspector__detail">
+        <div class="hw-inspector__top">
+          <span class="hw-kicker">Lectura de placa</span>
+          <button class="hw-button hw-button--quiet hw-close" type="button" aria-label="Cerrar detalle de la placa" data-close-pcb hidden>×</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div data-pcb-intro>
+            <h3 data-pcb-intro-title>Explorá la electrónica</h3>
+            <p data-pcb-intro-copy>Elegí un indicador del render o un componente de la lista.</p>
+          </div>
+          {pcbViews.flatMap((view) => view.hotspots).map((spot) => (
+            <div data-pcb-detail={spot.id} hidden>
+              <h3>{spot.name}</h3>
+              <p>{spot.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      {pcbViews.filter((view) => view.hotspots.length).map((view, i) => (
+        <ul class="hw-part-list" data-pcb-list={view.id} hidden={i !== 0}>
+          {view.hotspots.map((spot, j) => (
+            <li><button type="button" data-select-pcb={spot.id} aria-controls="hardware-pcb-detail" aria-pressed="false"><span>{j + 1}</span>{spot.name}</button></li>
+          ))}
+        </ul>
+      ))}
+    </aside>
+  </div>
+  <noscript>
+    <figure class="hw-static">
+      <img src={`${hardwareBase}pcb-${first.id}.webp`} width={first.width} height={first.height} loading="lazy" decoding="async" alt="Frente de la placa Manea-Pirka Node v2.0" />
+      <figcaption>Frente de la placa. Activá JavaScript para cambiar de vista y explorar los componentes.</figcaption>
+    </figure>
+  </noscript>
+</section>
+
+<script>
+  import { initPcbExplorers } from "../../scripts/hardware-explorer";
+  initPcbExplorers();
+</script>

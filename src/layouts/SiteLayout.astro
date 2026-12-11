@@ -46,7 +46,7 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
           <details class="site-nav__group">
             <summary aria-current={currentPath.startsWith("/tecnologia/") ? "page" : undefined}>Tecnología</summary>
             <div class="site-nav__submenu">
-              <a href={`${base}tecnologia/arquitectura/`}>Arquitectura</a>
+              <a href={`${base}tecnologia/arquitectura/`} aria-current={currentPath === "/tecnologia/arquitectura/" ? "page" : undefined}>Cómo funciona</a>
               <a href={`${base}tecnologia/hardware/`} aria-current={currentPath === "/tecnologia/hardware/" ? "page" : undefined}>Hardware</a>
               <a href={`${base}tecnologia/resultados/`}>Resultados y métricas</a>
               <a href={`${base}tecnologia/plataforma/`}>Plataforma</a>
@@ -108,7 +108,7 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
 
       const searchablePages = [
         { title: "Inicio", url: base, terms: "collar rodeo autonomía consumo campo objetivo" },
-        { title: "Arquitectura del sistema", url: `${base}tecnologia/arquitectura/`, terms: "capas telemetría uplink downlink gps gnss trama binaria ahorro energía" },
+        { title: "Cómo funciona", url: `${base}tecnologia/arquitectura/`, terms: "del collar al mapa arquitectura del sistema telemetría lorawan gateway gps gnss ahorro energía" },
         { title: "Hardware de Pirka", url: `${base}tecnologia/hardware/`, terms: "collar despiece vista explosionada pcb placa carcasa batería lora gnss stm32 electrónica" },
         { title: "Resultados y métricas", url: `${base}tecnologia/resultados/`, terms: "autonomía cobertura RF PDR TTFF pruebas ensayos" },
         { title: "Plataforma de software", url: `${base}tecnologia/plataforma/`, terms: "backend ingesta frontend FastAPI React mapa geocercas stack API Python MQTT PostgreSQL worker WebSocket eventos" },

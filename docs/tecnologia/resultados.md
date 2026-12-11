@@ -7,7 +7,7 @@
 
 | Parámetro | Valor / Objetivo | Observación |
 | :--- | :--- | :--- |
-| **Tamaño de trama de telemetría** | `15 bytes`* | Especificación de dispositivo documentada en la sección de arquitectura |
+| **Tamaño de trama de telemetría** | `15 bytes`* | Especificación del formato de reporte del dispositivo |
 | **Tamaño de comando downlink** | `7 bytes`* | Especificación de configuración del dispositivo |
 | **Confirmación de comando (ACK)** | `5 bytes`* | Especificación de confirmación del dispositivo |
 | **Consumo en reposo profundo** | `< 15 µA`* | Objetivo indicado para el hardware; requiere medición publicada |

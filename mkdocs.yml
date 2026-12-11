@@ -40,7 +40,7 @@ theme:
 nav:
   - Inicio: index.md
   - Tecnología:
-      - Arquitectura: tecnologia/arquitectura.md
+      - Cómo funciona: tecnologia/arquitectura.md
       - Resultados y Métricas: tecnologia/resultados.md
       - Plataforma (Backend & Frontend):
           - Resumen Tecnológico: tecnologia/plataforma/index.md

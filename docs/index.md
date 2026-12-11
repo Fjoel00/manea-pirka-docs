@@ -105,5 +105,5 @@ El foco principal del collar es lograr la **máxima duración de batería posibl
 
 - **¿Querés ver qué tanto avanzamos?** Visitá [Estado y Hoja de Ruta](proyecto/index.md).
 - **¿Querés ver los gráficos y pruebas obtenidas?** Entrá a [Resultados y Métricas](tecnologia/resultados.md).
-- **¿Buscás el detalle técnico o la plataforma web?** Mirá [Arquitectura](tecnologia/arquitectura.md) y [Plataforma (Backend & Frontend)](tecnologia/plataforma/index.md).
+- **¿Querés conocer la tecnología?** Mirá [Cómo funciona](tecnologia/arquitectura.md) y [Plataforma (Backend & Frontend)](tecnologia/plataforma/index.md).
 - **¿Tenés campo para probar el MVP o querés aportar desde lo técnico?** Completá el formulario en [Consultas y Colaboración](participar/index.md).

@@ -2,115 +2,227 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import MarkdownContent from "../../components/MarkdownContent.astro";
 import source from "../../../docs/tecnologia/arquitectura.md?raw";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const related = [
+  { label: "Hardware", route: "hardware", description: "Explorá el interior del collar y su placa electrónica." },
+  { label: "Plataforma", route: "plataforma", description: "Seguí el procesamiento del reporte en el diagrama interactivo." },
+  { label: "Resultados y métricas", route: "resultados", description: "Consultá los indicadores y qué falta validar en campo." },
+];
 ---
 
-<SiteLayout title="Arquitectura del Sistema" description="Cómo el collar Pirka ahorra energía en el campo y transmite sus reportes al gateway.">
-  <div class="device-architecture">
+<SiteLayout
+  title="Del collar al mapa"
+  description="Del collar Pirka al mapa: cómo viajan los reportes por LoRaWAN y cuándo el dispositivo busca una nueva ubicación."
+>
+  <div class="system-page">
     <MarkdownContent source={source} sourcePath="docs/tecnologia/arquitectura.md" />
+    <nav class="system-related" aria-labelledby="system-related-title">
+      <h2 id="system-related-title">Seguí explorando</h2>
+      <ul role="list">
+        {related.map(({ label, route, description }) => (
+          <li><a href={`${base}tecnologia/${route}/`}><strong>{label}</strong><small>{description}</small><span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </SiteLayout>
 
 <style is:global>
-  .device-architecture {
-    --device-surface: var(--manea-card-bg);
-    --device-accent: #945000;
-    --device-teal: #087267;
+  .system-page {
+    --system-ink: var(--manea-green-deep);
+    --system-muted: var(--md-default-fg-color--light);
+    --system-paper: #faf8ef;
+    --system-panel: #fffefa;
+    --system-accent: #8b4600;
+    --system-line: var(--manea-card-border);
+    --system-mono: "JetBrains Mono", monospace;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-bottom: clamp(2.5rem, 6vw, 6rem);
   }
 
-  [data-md-color-scheme="slate"] .device-architecture {
-    --device-surface: color-mix(in srgb, var(--manea-card-bg) 65%, var(--manea-green-deep));
-    --device-accent: var(--manea-amber);
-    --device-teal: #7bd5c2;
+  [data-md-color-scheme="slate"] .system-page {
+    --system-ink: #f3f7f5;
+    --system-paper: #1b2924;
+    --system-panel: #15231e;
+    --system-accent: var(--manea-amber);
   }
 
-  .device-architecture :is(
-    .manea-arch-overview__eyebrow,
-    .manea-arch-overview__number,
-    .manea-arch-overview__uplink,
-    .manea-cycle-connector,
-    .manea-branch--gnss .manea-branch__tag
-  ) {
-    color: var(--device-accent);
+  .system-page .content-page { max-width: none; padding: clamp(.95rem, 3vw, 2.25rem) 0 0; }
+  .system-page :is(.content-page, .system-related) :is(h1, h2, h3) { color: var(--system-ink); margin: 0; }
+  .system-page h2 { font-size: clamp(1.45rem, 3.2vw, 2.65rem); }
+  .system-page h3 { font-size: clamp(1rem, 1.6vw, 1.27rem); }
+  .system-page p { margin: 0; color: var(--system-muted); }
+  .system-page .system-kicker, .system-route__index, .system-route__hop, .system-cycle__index {
+    font: 600 .72rem/1.45 var(--system-mono);
+    letter-spacing: .075em;
+    text-transform: uppercase;
   }
-
-  .device-architecture :is(.manea-arch-overview__downlink, .manea-branch--eco .manea-branch__tag) {
-    color: var(--device-teal);
+  .system-page .system-kicker { display: block; margin-bottom: .55rem; color: var(--system-accent); }
+  .system-page .system-intro {
+    margin: 0 0 clamp(1.25rem, 3vw, 2.5rem);
+    padding: clamp(1.35rem, 4.6vw, 3.55rem);
+    border: 1px solid var(--system-line);
+    border-radius: 1.4rem;
+    background: var(--system-paper);
   }
+  .system-page .system-intro h1 {
+    max-width: 14ch;
+    margin: .5rem 0 .85rem;
+    font-size: clamp(2.55rem, 7vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -.062em;
+  }
+  .system-page .system-intro p { max-width: 53ch; font-size: clamp(1rem, 1.55vw, 1.2rem); }
 
-  .device-architecture .manea-arch-overview__lane {
+  .system-page .system-flow {
+    padding: clamp(1rem, 3.5vw, 2.75rem);
+    overflow: hidden;
+    border: 1px solid rgb(255 160 46 / .32);
+    border-radius: 1.4rem;
+    background:
+      radial-gradient(circle at center, rgb(225 246 230 / .14) .7px, transparent .9px) 0 0 / 19px 19px,
+      radial-gradient(ellipse at top left, #125147, #092c27 75%);
+  }
+  .system-page .system-flow :is(.system-kicker, .system-route__index, .system-route__hop) { color: #ffbc65; }
+  .system-page .system-flow :is(h2, h3, strong) { color: #fff8e8; }
+  .system-page .system-flow p { color: #d2e4da; }
+  .system-route {
     display: grid;
-    grid-template-columns: minmax(13rem, max-content) minmax(0, 1fr);
-    align-items: center;
-    gap: 0.65rem;
-    font-size: 0.78rem;
-    font-weight: 750;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .92fr);
+    gap: .55rem;
+    margin: clamp(1.15rem, 2.6vw, 2rem) 0 1.15rem;
+    padding: 0;
+    list-style: none;
   }
-
-  .device-architecture .manea-arch-overview + p {
-    margin: -0.5rem 0 0;
+  .system-route > li { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(4.4rem, .6fr); gap: .5rem; align-items: start; }
+  .system-route > li:last-child { grid-template-columns: minmax(0, 1fr); }
+  .system-route__index {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    margin: 0 0 .5rem;
+    border: 1px solid rgb(255 188 101 / .55);
+    border-radius: .55rem;
+    background: #143e35;
   }
+  .system-page .system-route p { max-width: 35ch; margin-top: .35rem; font-size: .88rem; line-height: 1.5; }
+  .system-route__hop { display: grid; gap: .32rem; padding-top: .1rem; }
+  .system-route__hop span { position: relative; height: 1px; margin-right: 3px; background: currentColor; }
+  .system-route__hop span::after {
+    position: absolute;
+    top: -3px;
+    right: 0;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .system-page .system-flow__note { padding-top: .85rem; border-top: 1px solid rgb(210 228 218 / .32); font-size: .88rem; }
 
-  .device-architecture .manea-arch-overview + p a {
-    display: inline-block;
-    padding: 0.45rem 0.85rem;
-    border: 1px solid var(--manea-card-border);
-    border-radius: 999px;
-    background: var(--manea-green);
-    color: var(--manea-cream);
-    font-size: 0.85rem;
-    font-weight: 750;
+  .system-cycle {
+    display: grid;
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: clamp(1.1rem, 5vw, 4.5rem);
+    margin-top: clamp(1.9rem, 6.5vw, 5.65rem);
+  }
+  .system-cycle__heading { padding: clamp(.15rem, 1.5vw, 1.25rem) 0; }
+  .system-page .system-cycle__heading p { margin-top: .8rem; max-width: 42ch; }
+  .system-cycle__visual {
+    padding: clamp(1rem, 3vw, 2.2rem);
+    border: 1px solid var(--system-line);
+    border-radius: 1.4rem;
+    background: var(--system-paper);
+  }
+  .system-cycle__timeline { position: relative; list-style: none; padding: 0; margin: 0; }
+  .system-cycle__timeline::before {
+    position: absolute;
+    inset: .5rem auto .5rem 1rem;
+    width: 1px;
+    background: var(--system-line);
+    content: "";
+  }
+  .system-cycle__timeline > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: start;
+    gap: .7rem;
+  }
+  .system-cycle__timeline > li + li { margin-top: 1.2rem; }
+  .system-cycle__index {
+    display: grid;
+    place-items: center;
+    height: 2rem;
+    border: 1px solid var(--system-line);
+    border-radius: 50%;
+    background: var(--system-panel);
+    color: var(--system-accent);
+  }
+  .system-cycle__decision .system-cycle__index { border-color: var(--system-accent); }
+  .system-page .system-cycle__timeline h3 { margin-top: .27rem; }
+  .system-page .system-cycle__timeline p { margin-top: .28rem; font-size: .86rem; line-height: 1.5; }
+  .system-branches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin: .8rem 0 .1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .system-branches li { padding: .7rem; border: 1px solid var(--system-line); border-radius: .65rem; background: var(--system-panel); }
+  .system-page .system-branches .system-kicker { margin-bottom: .2rem; }
+  .system-branches strong { display: block; font-size: .88rem; line-height: 1.35; color: var(--system-ink); }
+
+  .system-related {
+    margin-top: clamp(2rem, 6vw, 5rem);
+    padding-top: clamp(1.15rem, 3.5vw, 2rem);
+    border-top: 1px solid var(--system-line);
+  }
+  .system-page .system-related h2 { font-size: clamp(1.3rem, 2.25vw, 1.9rem); }
+  .system-related ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+  .system-related a {
+    display: grid;
+    height: 100%;
+    min-height: 44px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .1rem .45rem;
+    padding: .8rem 1rem;
+    border: 1px solid var(--system-line);
+    border-radius: .75rem;
+    background: var(--system-panel);
+    color: var(--system-ink);
     text-decoration: none;
   }
+  .system-related a small { grid-area: 2 / 1; color: var(--system-muted); line-height: 1.45; }
+  .system-related a span { grid-area: 1 / 2; color: var(--system-accent); }
+  .system-related a:hover { border-color: var(--system-accent); }
+  .system-related a:focus-visible { outline: 2px solid var(--system-accent); outline-offset: 3px; }
 
-  .device-architecture .manea-arch-overview + p a:hover {
-    border-color: var(--device-accent);
+  @media (max-width: 785px) {
+    .system-cycle { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+    .system-related a { padding-inline: .65rem; }
   }
 
-  .device-architecture .manea-arch-overview + p a:focus-visible {
-    outline: 2px solid var(--device-accent);
-    outline-offset: 3px;
+  @media (max-width: 615px) {
+    .system-route, .system-related ul { grid-template-columns: minmax(0, 1fr); }
+    .system-route { gap: .5rem; }
+    .system-route > li, .system-route > li:last-child { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+    .system-route > li > div { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: .6rem; align-items: center; }
+    .system-route__index { grid-row: 1 / 3; margin: 0; align-self: start; }
+    .system-page .system-route p { grid-column: 2; margin-top: .2rem; }
+    .system-route__hop { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: .65rem; padding: .2rem 0 .3rem .96rem; }
+    .system-route__hop span { width: 1px; height: 1.25rem; margin-right: 0; }
+    .system-route__hop span::after { inset: auto auto 0 -3px; transform: rotate(135deg); }
+    .system-related a { padding-inline: .85rem; }
   }
 
-  .device-architecture :is(.manea-cycle-step, .manea-branch, .manea-device-card) {
-    background: var(--device-surface);
-  }
-
-  .device-architecture .manea-cycle-copy {
-    display: block;
-    margin-top: 0.15rem;
-  }
-
-  .device-architecture :is(.manea-cycle-copy, .manea-branch p, .manea-device-card p) {
-    color: var(--md-default-fg-color--light);
-    font-size: 0.88rem;
-  }
-
-  .device-architecture :is(.manea-branch, .manea-device-card) h3 {
-    margin: 0 0 0.4rem;
-    font-size: 1rem;
-  }
-
-  .device-architecture :is(.manea-branch, .manea-device-card) p {
-    margin: 0;
-  }
-
-  .device-architecture .manea-device-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: 0.8rem;
-    margin: 1rem 0 1.6rem;
-  }
-
-  .device-architecture .manea-device-card {
-    padding: 1rem 1.1rem;
-    border: 1px solid var(--manea-card-border);
-    border-radius: 0.9rem;
-  }
-
-  @media (max-width: 560px) {
-    .device-architecture .manea-arch-overview__lane {
-      grid-template-columns: 1fr;
-      gap: 0.15rem;
-    }
+  @media (max-width: 450px) {
+    .system-branches { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

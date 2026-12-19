@@ -44,8 +44,7 @@
 .manea-progress-hero *,
 .manea-roadmap-list *,
 .manea-form-shell,
-.manea-form-shell *,
-.manea-chart-grid * {
+.manea-form-shell * {
   box-sizing: border-box;
 }
 
@@ -796,7 +795,6 @@ body:has(.manea-hero-banner) .md-content__inner {
 .manea-hero-banner__bg {
   position: absolute;
   inset: 0;
-  background-image: url("../assets/hero-campo.jpg");
   background-position: 28% center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -987,7 +985,8 @@ body:has(.manea-hero-banner) .md-content__inner {
 
 .manea-photo-card img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: clamp(12rem, 22vw, 17rem);
+  aspect-ratio: auto;
   object-fit: cover;
   display: block;
 }
@@ -1004,8 +1003,10 @@ body:has(.manea-hero-banner) .md-content__inner {
 
 .manea-photo-card--product img {
   object-fit: contain;
-  background: #ffffff;
-  padding: 0.6rem;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 160, 46, 0.18), transparent 68%),
+    linear-gradient(145deg, #e8eadf, #cbd7cb);
+  padding: 1rem;
 }
 
 .manea-photo-card__caption {
@@ -1322,43 +1323,6 @@ body:has(.manea-hero-banner) .md-content__inner {
 }
 
 /* =========================================================
-   Chart Containers
-   ========================================================= */
-.manea-chart-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 1.15rem;
-  margin: 1.25rem 0 2rem 0;
-}
-
-.manea-chart-card {
-  background: var(--manea-card-bg);
-  border: 1px solid var(--manea-card-border);
-  border-radius: 12px;
-  padding: 1.1rem 1.15rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-  min-width: 0;
-}
-
-.manea-chart-card h3 {
-  margin: 0 0 0.35rem 0 !important;
-  font-size: 0.98rem !important;
-  color: var(--md-default-fg-color);
-}
-
-.manea-chart-card p {
-  font-size: 0.82rem;
-  color: var(--md-default-fg-color--light);
-  margin: 0 0 0.85rem 0;
-}
-
-.manea-chart-wrap {
-  position: relative;
-  height: 270px;
-  width: 100%;
-}
-
-/* =========================================================
    Adaptación Tablet & Mobile (<= 780px y <= 520px)
    ========================================================= */
 @media (max-width: 780px) {
@@ -1432,14 +1396,6 @@ body:has(.manea-hero-banner) .md-content__inner {
   .manea-hero__actions .manea-btn,
   .manea-form-actions .manea-btn {
     width: 100%;
-  }
-
-  .manea-chart-card {
-    padding: 0.95rem 0.85rem;
-  }
-
-  .manea-chart-wrap {
-    height: 235px;
   }
 
   .manea-chip {

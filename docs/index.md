@@ -75,28 +75,28 @@ El foco principal del collar es lograr la **máxima duración de batería posibl
   </div>
 </div>
 
-## Así se ve Manea-Pirka
+## Así se ve Manea
 
 <div class="manea-showcase-grid">
   <div class="manea-photo-card manea-photo-card--product">
-    <img src="assets/collar-vista-1.jpeg" alt="Prototipo del collar Manea-Pirka vista principal">
+    <img src="assets/prototipo-wisblock.webp" alt="Prototipo abierto del collar Pirka con su módulo WisBlock y componentes electrónicos" width="1000" height="620" loading="lazy">
     <div class="manea-photo-card__caption">
-      <strong>Diseño robusto para intemperie</strong>
-      Encapsulado compacto y correa reforzada pensados para acompañar al animal sin incomodarlo.
+      <strong>El prototipo electrónico de Pirka</strong>
+      Módulo WisBlock y componentes del collar en desarrollo.
     </div>
   </div>
   <div class="manea-photo-card">
-    <img src="assets/conectividad-rural.jpg" alt="Cobertura inalámbrica en campos extensos">
+    <img src="assets/conectividad-rural.jpg" alt="Paisaje de campo abierto">
     <div class="manea-photo-card__caption">
-      <strong>Pensado para grandes extensiones</strong>
-      Cobertura rural abierta diseñada para conectar el rodeo desde kilómetros de distancia.
+      <strong>Conectividad en el campo</strong>
+      El collar y el gateway se comunican por radio.
     </div>
   </div>
   <div class="manea-photo-card">
-    <img src="assets/mvp-productor.jpg" alt="Productor viendo la ubicación de su ganado en una tablet">
+    <img src="assets/mapa-permanencia-rodeo.webp" alt="Mapa de calor con la permanencia y los recorridos del rodeo en el campo" width="1200" height="718" loading="lazy">
     <div class="manea-photo-card__caption">
-      <strong>Información simple en tu mano</strong>
-      Seguimiento claro desde celular o tablet para tomar mejores decisiones en el campo.
+      <strong>Permanencia del rodeo</strong>
+      Visualizá en el mapa los movimientos y las zonas más visitadas.
     </div>
   </div>
 </div>
@@ -104,6 +104,5 @@ El foco principal del collar es lograr la **máxima duración de batería posibl
 ## Explorá el Proyecto
 
 - **¿Querés ver qué tanto avanzamos?** Visitá [Estado y Hoja de Ruta](proyecto/index.md).
-- **¿Querés ver los gráficos y pruebas obtenidas?** Entrá a [Resultados y Métricas](tecnologia/resultados.md).
 - **¿Querés conocer la tecnología?** Mirá [Cómo funciona](tecnologia/arquitectura.md) y [Plataforma (Backend & Frontend)](tecnologia/plataforma/index.md).
 - **¿Tenés campo para probar el MVP o querés aportar desde lo técnico?** Completá el formulario en [Consultas y Colaboración](participar/index.md).

@@ -20,9 +20,6 @@ La sección técnica vive en `docs/tecnologia/plataforma/`, donde ya hay plantil
    ![Mapa en vivo de Manea-Pirka](../assets/panel-mapa.png)
    ```
 
-### Si querés actualizar resultados o métricas
-- Editá `docs/datos/resultados.json` y los gráficos de la sección **Tecnología → Resultados y Métricas** se actualizan solos.
-
 ## Regla de confidencialidad
 No incluir referencias específicas a chips, módulos electrónicos, mapeo de pines, esquemáticos ni credenciales/claves privadas.
 Documentar las funciones de la plataforma sin publicar rutas de la API ni detalles de implementación de seguridad.

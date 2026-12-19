@@ -7,13 +7,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const related = [
   { label: "Hardware", route: "hardware", description: "Explorá el interior del collar y su placa electrónica." },
   { label: "Plataforma", route: "plataforma", description: "Seguí el procesamiento del reporte en el diagrama interactivo." },
-  { label: "Resultados y métricas", route: "resultados", description: "Consultá los indicadores y qué falta validar en campo." },
 ];
 ---
 
 <SiteLayout
-  title="Del collar al mapa"
-  description="Del collar Pirka al mapa: cómo viajan los reportes por LoRaWAN y cuándo el dispositivo busca una nueva ubicación."
+  title="Dos tramos, un mismo reporte"
+  description="Cómo viajan los reportes del collar Pirka por LoRaWAN e Internet y cuándo el collar busca una nueva ubicación."
 >
   <div class="system-page">
     <MarkdownContent source={source} sourcePath="docs/tecnologia/arquitectura.md" />
@@ -52,7 +51,7 @@ const related = [
   .system-page .content-page { max-width: none; padding: clamp(.95rem, 3vw, 2.25rem) 0 0; }
   .system-page :is(.content-page, .system-related) :is(h1, h2, h3) { color: var(--system-ink); margin: 0; }
   .system-page h2 { font-size: clamp(1.45rem, 3.2vw, 2.65rem); }
-  .system-page h3 { font-size: clamp(1rem, 1.6vw, 1.27rem); }
+  .system-page :is(h3, .system-route h2) { font-size: clamp(1rem, 1.6vw, 1.27rem); }
   .system-page p { margin: 0; color: var(--system-muted); }
   .system-page .system-kicker, .system-route__index, .system-route__hop, .system-cycle__index {
     font: 600 .72rem/1.45 var(--system-mono);
@@ -60,22 +59,6 @@ const related = [
     text-transform: uppercase;
   }
   .system-page .system-kicker { display: block; margin-bottom: .55rem; color: var(--system-accent); }
-  .system-page .system-intro {
-    margin: 0 0 clamp(1.25rem, 3vw, 2.5rem);
-    padding: clamp(1.35rem, 4.6vw, 3.55rem);
-    border: 1px solid var(--system-line);
-    border-radius: 1.4rem;
-    background: var(--system-paper);
-  }
-  .system-page .system-intro h1 {
-    max-width: 14ch;
-    margin: .5rem 0 .85rem;
-    font-size: clamp(2.55rem, 7vw, 5.5rem);
-    line-height: 1;
-    letter-spacing: -.062em;
-  }
-  .system-page .system-intro p { max-width: 53ch; font-size: clamp(1rem, 1.55vw, 1.2rem); }
-
   .system-page .system-flow {
     padding: clamp(1rem, 3.5vw, 2.75rem);
     overflow: hidden;
@@ -86,7 +69,8 @@ const related = [
       radial-gradient(ellipse at top left, #125147, #092c27 75%);
   }
   .system-page .system-flow :is(.system-kicker, .system-route__index, .system-route__hop) { color: #ffbc65; }
-  .system-page .system-flow :is(h2, h3, strong) { color: #fff8e8; }
+  .system-page .system-flow :is(h1, h2, strong) { color: #fff8e8; }
+  .system-page .system-flow h1 { font-size: clamp(1.85rem, 4.3vw, 3.65rem); line-height: 1.08; text-wrap: balance; }
   .system-page .system-flow p { color: #d2e4da; }
   .system-route {
     display: grid;
@@ -185,7 +169,7 @@ const related = [
     border-top: 1px solid var(--system-line);
   }
   .system-page .system-related h2 { font-size: clamp(1.3rem, 2.25vw, 1.9rem); }
-  .system-related ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+  .system-related ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding: 0; margin: 1rem 0 0; list-style: none; }
   .system-related a {
     display: grid;
     height: 100%;

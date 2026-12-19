@@ -87,22 +87,22 @@
   },
   "pcb": {
     "front": {
-      "x": 309,
-      "y": 509,
-      "width": 1302,
-      "height": 902
+      "x": 36,
+      "y": 36,
+      "width": 1061,
+      "height": 735
     },
     "back": {
-      "x": 309,
-      "y": 509,
-      "width": 1302,
-      "height": 902
+      "x": 0,
+      "y": 0,
+      "width": 1669,
+      "height": 1197
     },
     "perspective": {
-      "x": 251,
-      "y": 542,
-      "width": 1511,
-      "height": 1059
+      "x": 36,
+      "y": 36,
+      "width": 1245,
+      "height": 897
     }
   }
 }

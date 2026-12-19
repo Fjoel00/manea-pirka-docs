@@ -35,8 +35,8 @@ const partCopy: Record<PartId, PartCopy> = {
   },
   pcb: {
     name: "Placa electrónica",
-    detail: "La PCB Manea-Pirka Node v2.0 integra procesamiento, radio, posicionamiento, detección de movimiento y alimentación.",
-    relation: "Conecta la batería y las dos antenas internas. Más abajo podés explorar ambas caras de la placa.",
+    detail: "La PCB propia de Pirka v1.0 reúne procesamiento, radio, posicionamiento, detección de movimiento y alimentación.",
+    relation: "Conecta la batería y las antenas internas. Más abajo podés explorar el frente, el dorso y la perspectiva de la placa.",
     motion: [0.25, 0.9], anchor: [806, 752], side: "left",
   },
   antenna: {
@@ -85,24 +85,24 @@ type PcbHotspot = {
   y: number;
 };
 
-// Anclas comprobadas contra los renders anotados. Coordenadas del lienzo original.
+// Anclas normalizadas sobre las vistas públicas de PCB.
 const pcbHotspots: Record<PcbViewId, PcbHotspot[]> = {
   front: [
-    { id: "mcu", name: "Procesamiento y radio", detail: "El módulo RAK3172 integra el STM32WLE5 y el transceptor LoRaWAN. Ejecuta la lógica del nodo y transmite sus reportes.", x: 0.2823, y: 0.4594 },
-    { id: "gnss", name: "Receptor GNSS", detail: "El Quectel L76K obtiene las coordenadas satelitales y se alimenta bajo demanda.", x: 0.626, y: 0.4375 },
-    { id: "accel", name: "Acelerómetro", detail: "El LIS3DH de tres ejes detecta movimiento. Esa información permite decidir si hace falta encender el GNSS.", x: 0.4676, y: 0.4659 },
-    { id: "rf", name: "Conexión de antena GNSS", detail: "El conector coaxial comunica el receptor con el parche cerámico alojado en la carcasa.", x: 1531 / 1920, y: 906 / 1920 },
-    { id: "buck", name: "Regulación de alimentación", detail: "El convertidor TPS62840 regula la energía de la celda a 3,3 V para alimentar la electrónica.", x: 0.5721, y: 0.6734 },
-    { id: "power", name: "Alimentación del GNSS", detail: "El interruptor de carga TPS22917 desconecta el receptor cuando no se necesita una posición.", x: 0.6993, y: 0.6254 },
-    { id: "cell", name: "Entrada de batería", detail: "Conecta la celda 18650 con la etapa de protección y alimentación de la placa.", x: 0.2844, y: 0.6781 },
-    { id: "programming", name: "Interfaz de programación", detail: "Interfaz interna para programar la placa durante el desarrollo y las pruebas de banco.", x: 0.4531, y: 0.3134 },
-    { id: "diagnostic", name: "Interfaz de diagnóstico", detail: "Interfaz interna destinada al diagnóstico durante las pruebas de laboratorio.", x: 0.599, y: 0.3134 },
+    { id: "mcu", name: "Procesamiento y radio", detail: "Coordina la lógica del collar y la comunicación LoRaWAN con el gateway.", x: 0.167, y: 0.427 },
+    { id: "gnss", name: "Receptor GNSS", detail: "Obtiene la posición satelital cuando el firmware solicita una nueva ubicación.", x: 0.81, y: 0.42 },
+    { id: "accel", name: "Acelerómetro", detail: "Detecta movimiento y ayuda a decidir cuándo hace falta adquirir una nueva posición.", x: 0.44, y: 0.43 },
+    { id: "rf", name: "Conexión de antena GNSS", detail: "Conector para la antena GNSS alojada dentro de la carcasa.", x: 0.94, y: 0.41 },
+    { id: "buck", name: "Regulación de 3,3 V", detail: "Adapta la energía de la batería para alimentar la electrónica del collar.", x: 0.73, y: 0.85 },
+    { id: "power", name: "Interruptor de carga GNSS", detail: "Permite desconectar la alimentación del receptor cuando no se necesita una posición.", x: 0.88, y: 0.84 },
+    { id: "cell", name: "Entrada de batería", detail: "Conecta la celda con las etapas de protección y alimentación de la placa.", x: 0.17, y: 0.86 },
+    { id: "programming", name: "Interfaz de programación", detail: "Conexión de servicio para programar la placa durante el desarrollo.", x: 0.42, y: 0.10 },
+    { id: "diagnostic", name: "Interfaz de diagnóstico", detail: "Conexión para diagnóstico y pruebas de banco.", x: 0.66, y: 0.10 },
   ],
   back: [
-    { id: "back-diagnostic", name: "Diagnóstico de banco", detail: "La cara posterior muestra el reverso del conector interno de diagnóstico.", x: 0.401, y: 0.3134 },
-    { id: "back-programming", name: "Programación de banco", detail: "En el dorso se distinguen las soldaduras del conector de programación.", x: 0.5469, y: 0.3134 },
-    { id: "back-tests", name: "Puntos de prueba", detail: "La matriz de puntos facilita la verificación de la placa en laboratorio.", x: 0.6562, y: 0.4599 },
-    { id: "back-revision", name: "Identificación de la placa", detail: "La serigrafía identifica la revisión Manea-Pirka Node v2.0, con PCB de cuatro capas.", x: 0.3177, y: 0.5365 },
+    { id: "back-diagnostic", name: "Puntos de diagnóstico", detail: "Puntos de acceso para comprobar señales durante las pruebas de banco.", x: 0.67, y: 0.52 },
+    { id: "back-programming", name: "Conexiones de programación", detail: "Pads de servicio para programar y revisar la placa durante el desarrollo.", x: 0.47, y: 0.13 },
+    { id: "back-tests", name: "Pistas y conexiones", detail: "El trazado conecta las distintas etapas funcionales de la placa.", x: 0.68, y: 0.73 },
+    { id: "back-revision", name: "Identidad Manea", detail: "La marca Manea identifica la placa propia diseñada para el collar Pirka v1.0.", x: 0.43, y: 0.28 },
   ],
   perspective: [],
 };
@@ -117,28 +117,8 @@ export const pcbViews = (Object.keys(pcbNames) as PcbViewId[]).map((id) => {
     name: pcbNames[id],
     hotspots: pcbHotspots[id].map((spot) => ({
       ...spot,
-      x: (spot.x * 1920 - bounds.x) / bounds.width * 100,
-      y: (spot.y * 1920 - bounds.y) / bounds.height * 100,
+      x: spot.x * 100,
+      y: spot.y * 100,
     })),
   };
 });
-
-export const designDecisions = [
-  { name: "Procesamiento integrado", copy: "El microcontrolador y la radio comparten módulo. El nodo puede coordinar sensores, adquisición de posición y envío de reportes desde la misma placa." },
-  { name: "Posicionamiento a demanda", copy: "El receptor GNSS se enciende cuando se necesita una posición. La búsqueda puede terminar cuando la geometría de los satélites cumple el criterio configurado (HDOP)." },
-  { name: "Conectividad rural", copy: "El collar usa LoRaWAN para llegar a un gateway sin depender de señal celular propia. La cobertura y la entrega de paquetes se siguen validando en campo." },
-  { name: "Gestión energética", copy: "La regulación de bajo consumo, el reposo STOP2 y el corte de alimentación del GNSS reducen el tiempo que la electrónica permanece activa. Esto no equivale a una autonomía medida." },
-  { name: "Detección de movimiento", copy: "El acelerómetro de tres ejes aporta contexto al seguimiento. Si no detecta movimiento, el firmware puede omitir una adquisición GNSS." },
-  { name: "Integración mecánica", copy: "La carcasa reúne la batería, la placa y dos antenas internas. La cuna inclinada del GNSS y las guías de la linga forman parte de la geometría de la base." },
-];
-
-export const technicalSpecs = [
-  ["Procesamiento", "RAK3172 con STM32WLE5CCU6 · ARM Cortex-M4, 48 MHz"],
-  ["Comunicación", "LoRaWAN AU915 · antena interna dedicada"],
-  ["Posicionamiento", "Quectel L76K multiconstelación · parche cerámico de 25 × 25 × 6,5 mm a 45°"],
-  ["Sensor", "ST LIS3DHTR · acelerómetro de 3 ejes"],
-  ["Alimentación", "Li-ion 18650 · regulación a 3,3 V"],
-  ["PCB v2.0", "65,1 × 45,1 × 1,6 mm · 4 capas · acabado ENIG · impedancia controlada de 50 Ω"],
-  ["Carcasa MVP Rev 3", "117,7 × 81,8 × 33,0 mm · 154,7 mm de largo con aletas"],
-  ["Cierre y montaje", "Junta perimetral Ø 2 mm · 6 tornillos M3 · linga de 50 mm"],
-];

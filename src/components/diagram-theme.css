@@ -1,0 +1,29 @@
+.diagram-theme {
+  --diagram-ink: #173d35;
+  --diagram-muted: #526760;
+  --diagram-line: #d7e3dc;
+  --diagram-paper: #fffefa;
+  --diagram-soft: #f3f6ed;
+  --diagram-hover: #e7ede2;
+  --diagram-accent: #a45a08;
+  --diagram-amber: #ffa02e;
+  --diagram-green: #075448;
+  --diagram-icon: #075448;
+  --diagram-mono: "JetBrains Mono", monospace;
+  --diagram-dots: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--diagram-muted) 24%, transparent) 1px, transparent 1.3px) 0 0 / 17px 17px;
+  --diagram-panel-shadow: 0 6px 18px rgb(0 35 27 / .04);
+  --diagram-node-shadow: 0 3px 10px rgb(0 35 27 / .07);
+  --diagram-highlight: 0 0 0 2px rgb(255 160 46 / .2), 0 7px 18px rgb(0 35 27 / .12);
+}
+
+[data-md-color-scheme="slate"] .diagram-theme {
+  --diagram-ink: #edf4ef;
+  --diagram-muted: #b5c5bd;
+  --diagram-line: #354b42;
+  --diagram-paper: #17251f;
+  --diagram-soft: #202f28;
+  --diagram-hover: #2c4036;
+  --diagram-accent: #ffc273;
+  --diagram-green: #0b5b4e;
+  --diagram-icon: #9cdbca;
+}

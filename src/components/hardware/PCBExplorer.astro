@@ -7,7 +7,7 @@ const first = pcbViews[0];
   <div class="hw-heading">
     <span class="hw-kicker">02 / Electrónica propia</span>
     <h2 id="placa-title">La placa, de cerca</h2>
-    <p>Explorá las dos caras de la Manea–Pirka Node v2.0 y el volumen real de sus componentes en perspectiva.</p>
+    <p>Explorá el frente, el dorso y el volumen de la PCB propia diseñada para el collar Pirka v1.0.</p>
   </div>
   <div class="hw-pcb" data-pcb-interactive hidden>
     <div class="hw-pcb__stage">
@@ -20,7 +20,7 @@ const first = pcbViews[0];
         {pcbViews.map((view, i) => (
           <div class="hw-board-pane" id={`pcb-panel-${view.id}`} role="tabpanel" aria-labelledby={`pcb-tab-${view.id}`} data-pcb-panel={view.id} tabindex={view.hotspots.length ? undefined : 0} hidden={i !== 0}>
             <div class="hw-board" style={`--board-ratio:${view.width} / ${view.height}`}>
-              <img data-pcb-image data-src={`${hardwareBase}pcb-${view.id}.webp`} width={view.width} height={view.height} alt={`Placa Manea-Pirka Node v2.0 · ${view.name.toLocaleLowerCase("es")}`} />
+              <img data-pcb-image data-src={`${hardwareBase}pcb-${view.id}.webp`} width={view.width} height={view.height} alt={`PCB Pirka v1.0 · vista ${view.name.toLocaleLowerCase("es")}`} />
               <div class="hw-points" data-pcb-points hidden>
                 {view.hotspots.map((spot, j) => (
                   <button class:list={["hw-point", spot.x > 60 && "hw-point--right"]} type="button" data-select-pcb={spot.id} style={`--spot-x:${spot.x}%;--spot-y:${spot.y}%`} aria-pressed="false" aria-controls="hardware-pcb-detail" aria-label={spot.name}>
@@ -64,7 +64,7 @@ const first = pcbViews[0];
   </div>
   <noscript>
     <figure class="hw-static">
-      <img src={`${hardwareBase}pcb-${first.id}.webp`} width={first.width} height={first.height} loading="lazy" decoding="async" alt="Frente de la placa Manea-Pirka Node v2.0" />
+      <img src={`${hardwareBase}pcb-${first.id}.webp`} width={first.width} height={first.height} loading="lazy" decoding="async" alt="Frente de la PCB Pirka v1.0" />
       <figcaption>Frente de la placa. Activá JavaScript para cambiar de vista y explorar los componentes.</figcaption>
     </figure>
   </noscript>

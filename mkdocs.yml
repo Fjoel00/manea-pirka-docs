@@ -41,7 +41,6 @@ nav:
   - Inicio: index.md
   - Tecnología:
       - Cómo funciona: tecnologia/arquitectura.md
-      - Resultados y Métricas: tecnologia/resultados.md
       - Plataforma (Backend & Frontend):
           - Resumen Tecnológico: tecnologia/plataforma/index.md
           - Frontend y Visualización: tecnologia/plataforma/frontend.md
@@ -71,8 +70,6 @@ extra_css:
   - stylesheets/manea.css
 
 extra_javascript:
-  - https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js
-  - javascripts/charts.js
   - javascripts/colaborar.js
   - javascripts/platform-diagram.js
 

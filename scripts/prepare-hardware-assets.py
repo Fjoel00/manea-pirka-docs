@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,40 +11,16 @@ SOURCE = ROOT / "entrega-web-hardware"
 OUTPUT = ROOT / "public/assets/hardware"
 MANIFEST = ROOT / "src/data/hardware-images.json"
 PARTS = json.loads((SOURCE / "references/parts.json").read_text(encoding="utf-8"))
+PCB_SOURCES = {
+    "front": SOURCE / "pcb/05-pcb-3d-frente.png",
+    "back": SOURCE / "pcb/05-pcb-layout-kicad.png",
+    "perspective": SOURCE / "pcb/05-pcb-3d-isometrica.png",
+}
 
 
-def redact_pcb(image, view):
-    """Quita leyendas de pines/señales, conservando la geometría del render."""
-    zones = {
-        "front": [((731, 538, 983, 563), (719, 552)), ((1059, 538, 1252, 563), (1043, 552))],
-        "back": [
-            ((667, 632, 866, 657), (650, 645)),
-            ((936, 632, 1192, 657), (932, 649)),
-        ],
-    }
-    for box, sample in zones.get(view, []):
-        # La serigrafía clara, incluidas sus aristas antialias, se reemplaza en
-        # el bitmap final. Los pads y las pistas no se cubren con un overlay web.
-        area = image.crop(box)
-        mask = Image.new("L", area.size)
-        mask.putdata([255 if min(r, g, b) >= 105 and a else 0 for r, g, b, a in area.getdata()])
-        mask = mask.filter(ImageFilter.MaxFilter(5))
-        image.paste(Image.new("RGBA", area.size, image.getpixel(sample)), box[:2], mask)
-    if view == "back":
-        # Estas leyendas se imprimen sobre pistas: cubrir rectángulos completos
-        # evita que queden siluetas legibles con un color distinto al de la placa.
-        substrate = image.getpixel((670, 1110))
-        for x in range(1050, 1471, 70):
-            image.paste(substrate, (x - 14, 678, x + 15, 800))
-        for x in range(980, 1471, 70):
-            image.paste(substrate, (x - 15, 839, x + 16, 928))
-    return image
-
-
-def export(folder, stem, quality, view=None, max_width=None):
-    image = Image.open(SOURCE / folder / f"{stem}.png").convert("RGBA")
-    if view:
-        image = redact_pcb(image, view)
+def export(folder, stem, quality, max_width=None, source_path=None):
+    path = source_path or SOURCE / folder / f"{stem}.png"
+    image = Image.open(path).convert("RGBA")
     x0, y0, x1, y1 = image.getchannel("A").getbbox()
     cropped = image.crop((x0, y0, x1, y1))
     if max_width and cropped.width > max_width:
@@ -70,7 +46,7 @@ def main():
             "dy": part["explodedOffset"]["y"],
         }
     for view in ("front", "back", "perspective"):
-        manifest["pcb"][view] = export("pcb", f"pcb-{view}", 95, view)
+        manifest["pcb"][view] = export("pcb", f"pcb-{view}", 95, source_path=PCB_SOURCES[view])
     MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 

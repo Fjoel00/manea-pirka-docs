@@ -1,0 +1,138 @@
+---
+import {
+  firmwareEdges,
+  firmwareIcons,
+  firmwareModes,
+  firmwareSimulations,
+  type FirmwareNodeId,
+} from "../data/firmware";
+import "./diagram-theme.css";
+import "./firmware-explorer.css";
+
+const nodes: {
+  id: FirmwareNodeId;
+  title: string;
+  subtitle: string;
+  badge: string;
+  tags: string[];
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  group: "input" | "control" | "output";
+}[] = [
+  { id: "accelerometer", title: "Acelerómetro", subtitle: "Detecta pastoreo y fuga", badge: "I2C2", tags: [], x: 25, y: 62, width: 230, height: 88, group: "input" },
+  { id: "gnss", title: "GNSS", subtitle: "Posición · corte HDOP", badge: "UART1", tags: [], x: 25, y: 184, width: 230, height: 88, group: "input" },
+  { id: "battery", title: "Monitoreo de batería", subtitle: "Tensión y baja carga", badge: "ADC", tags: [], x: 25, y: 306, width: 230, height: 94, group: "input" },
+  { id: "scheduler", title: "Planificador + STOP2", subtitle: "Coordina el reposo y los eventos.", badge: "Por eventos", tags: ["Reposo STOP2", "Bypass inercial", "Reloj RTC", "Watchdog 30 s"], x: 334, y: 47, width: 330, height: 110, group: "control" },
+  { id: "telemetry", title: "Telemetría y comandos", subtitle: "Tramas de posición, intervalo y confirmación.", badge: "", tags: ["Uplink · fPort 10 · 16 B", "Downlink · fPort 10 · 7 B", "ACK · fPort 20 · 5 B"], x: 334, y: 181, width: 330, height: 122, group: "control" },
+  { id: "memory", title: "Memoria Flash NVM", subtitle: "Guarda el intervalo y la sesión LoRaWAN.", badge: "CRC32", tags: [], x: 334, y: 332, width: 330, height: 90, group: "control" },
+  { id: "lorawan", title: "Stack LoRaWAN", subtitle: "Radio de largo alcance.", badge: "Sub-GHz", tags: ["Banda AU915", "OTAA / sesión fija", "Ventanas RX1 / RX2", "+22 dBm"], x: 746, y: 124, width: 229, height: 151, group: "output" },
+  { id: "gateway", title: "Gateway / Plataforma", subtitle: "Enlace RF rural", badge: "", tags: [], x: 746, y: 328, width: 229, height: 68, group: "output" },
+];
+
+const place = ({ x, y, width, height }: (typeof nodes)[number]) =>
+  `--node-x:${x / 10}%;--node-y:${y / 448 * 100}%;--node-w:${width / 10}%;--node-h:${height / 448 * 100}%;`;
+const groups = [
+  { id: "input", label: "01 · Entradas" },
+  { id: "control", label: "02 · Control, datos y memoria" },
+  { id: "output", label: "03 · Salida RF" },
+] as const;
+const nodeTitles = new Map(nodes.map(({ id, title }) => [id, title]));
+---
+
+<div class="fw-explorer diagram-theme" data-firmware-explorer data-mode="overview">
+  <aside class="fw-rail" aria-label="Exploración y simulaciones del firmware">
+    <section class="fw-panel fw-modes" aria-labelledby="fw-modes-title">
+      <span class="fw-eyebrow">Explorá el firmware</span>
+      <h2 id="fw-modes-title">Modos de operación</h2>
+      <div class="fw-mode-list" role="group" aria-label="Modos de operación">
+        {firmwareModes.map((mode, index) => (
+          <button type="button" class="fw-mode" data-fw-mode={mode.id} aria-controls="fw-canvas" aria-pressed={index === 0 ? "true" : "false"}>
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{mode.label}
+          </button>
+        ))}
+      </div>
+      <p class="fw-mode-description" data-fw-mode-description aria-live="polite">{firmwareModes[0].description}</p>
+    </section>
+
+    <section class="fw-panel fw-simulations" aria-labelledby="fw-simulations-title">
+      <span class="fw-eyebrow">Recorrido ilustrativo</span>
+      <h2 id="fw-simulations-title">Simulaciones paso a paso</h2>
+      <div class="fw-simulation-picker" role="group" aria-label="Secuencias disponibles">
+        {firmwareSimulations.map((simulation) => (
+          <button type="button" class="fw-simulation-choice" data-fw-simulation={simulation.id} aria-pressed="false">
+            {simulation.title}
+          </button>
+        ))}
+      </div>
+      <div class="fw-transport" role="group" aria-label="Controles de simulación">
+        <button type="button" data-fw-prev disabled aria-label="Paso anterior"><span aria-hidden="true">‹</span></button>
+        <button type="button" data-fw-play disabled>Reproducir</button>
+        <button type="button" data-fw-next disabled aria-label="Paso siguiente"><span aria-hidden="true">›</span></button>
+        <button type="button" data-fw-reset disabled aria-label="Reiniciar simulación"><span aria-hidden="true">↺</span></button>
+      </div>
+      <div class="fw-simulation-status" data-fw-status role="status" aria-live="polite" aria-atomic="true">
+        Elegí una secuencia para recorrer sus pasos.
+      </div>
+      <p class="fw-simulation-note">No se envían datos ni comandos reales.</p>
+    </section>
+  </aside>
+
+  <section class="fw-diagram" aria-labelledby="fw-diagram-title">
+    <h2 id="fw-diagram-title" class="fw-diagram__title">Firmware del collar · Arquitectura por eventos</h2>
+    <div class="fw-diagram__canvas" id="fw-canvas">
+      <svg class="fw-diagram__links" viewBox="0 0 1000 448" preserveAspectRatio="none" aria-hidden="true" data-fw-svg>
+        <defs>
+          <marker id="fw-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" />
+          </marker>
+        </defs>
+        {firmwareEdges.map((edge) => (
+          <path
+            data-fw-edge={edge.id}
+            d={edge.path}
+            marker-end="url(#fw-arrow)"
+            marker-start={edge.direction === "both" ? "url(#fw-arrow)" : undefined}
+          ><title>{edge.title}</title></path>
+        ))}
+      </svg>
+
+      {groups.map((group) => (
+        <div class:list={["fw-diagram__group", `fw-diagram__group--${group.id}`]}>
+          <h3 class="fw-diagram__column">{group.label}</h3>
+          {nodes.filter((node) => node.group === group.id).map((node) => (
+            <article class:list={["fw-node", `fw-node--${node.group}`, `fw-node--${node.id}`]} data-fw-node={node.id} style={place(node)}>
+              <span class="fw-node__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={firmwareIcons[node.id]} />
+                </svg>
+              </span>
+              <div class="fw-node__copy">
+                <h4>{node.title}</h4>
+                <p>{node.subtitle}</p>
+              </div>
+              {(node.badge || node.tags.length > 0) && (
+                <div class="fw-node__tags">
+                  {node.badge && <span class="fw-node__badge">{node.badge}</span>}
+                  {node.tags.map((tag) => <span>{tag}</span>)}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      ))}
+    </div>
+    <p class="fw-diagram__caption">Las flechas muestran eventos, datos y comandos. Los bloques resaltados indican qué participa en el recorrido.</p>
+    <ul class="fw-diagram__connections" aria-label="Conexiones del diagrama">
+      {firmwareEdges.map((edge) => (
+        <li>{nodeTitles.get(edge.from)} {edge.direction === "both" ? "y" : "hacia"} {nodeTitles.get(edge.to)}: {edge.title}.</li>
+      ))}
+    </ul>
+  </section>
+</div>
+
+<script>
+  import { initializeFirmwareExplorer } from "../scripts/firmware-explorer";
+  initializeFirmwareExplorer();
+</script>

@@ -1,6 +1,6 @@
 ---
 const {
-  title = "Manea-Pirka",
+  title = "Manea",
   description = "Monitoreo ganadero inteligente para el campo real.",
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -14,7 +14,7 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#00453d" />
-    <title>{title} · Manea-Pirka</title>
+    <title>{title} · Manea</title>
     <link rel="icon" href={`${base}assets/logo-icon.svg`} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,9 +28,9 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="site-brand" href={base} aria-label="Manea-Pirka, inicio">
+        <a class="site-brand" href={base} aria-label="Manea, inicio">
           <img src={`${base}assets/logo-icon.svg`} alt="" width="34" height="34" />
-          <span>Manea-Pirka</span>
+          <span>Manea</span>
         </a>
         <button
           class="menu-toggle"
@@ -48,9 +48,8 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
             <div class="site-nav__submenu">
               <a href={`${base}tecnologia/arquitectura/`} aria-current={currentPath === "/tecnologia/arquitectura/" ? "page" : undefined}>Cómo funciona</a>
               <a href={`${base}tecnologia/hardware/`} aria-current={currentPath === "/tecnologia/hardware/" ? "page" : undefined}>Hardware</a>
-              <a href={`${base}tecnologia/resultados/`}>Resultados y métricas</a>
-              <a href={`${base}tecnologia/plataforma/`}>Plataforma</a>
-              <a href={`${base}tecnologia/plataforma/frontend/`}>Frontend</a>
+              <a href={`${base}tecnologia/firmware/`} aria-current={currentPath === "/tecnologia/firmware/" ? "page" : undefined}>Firmware</a>
+              <a href={`${base}tecnologia/plataforma/`} aria-current={currentPath === "/tecnologia/plataforma/" ? "page" : undefined}>Plataforma</a>
             </div>
           </details>
           <a href={`${base}proyecto/`} aria-current={currentPath === "/proyecto/" ? "page" : undefined}>Proyecto</a>
@@ -79,7 +78,7 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
     </main>
     <footer class="site-footer">
       <div class="site-footer__inner">
-        <span>© 2026 Manea-Pirka</span>
+        <span>© 2026 Manea</span>
         <span>Monitoreo inteligente pensado para el campo real.</span>
       </div>
     </footer>
@@ -110,9 +109,9 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
         { title: "Inicio", url: base, terms: "collar rodeo autonomía consumo campo objetivo" },
         { title: "Cómo funciona", url: `${base}tecnologia/arquitectura/`, terms: "del collar al mapa arquitectura del sistema telemetría lorawan gateway gps gnss ahorro energía" },
         { title: "Hardware de Pirka", url: `${base}tecnologia/hardware/`, terms: "collar despiece vista explosionada pcb placa carcasa batería lora gnss stm32 electrónica" },
-        { title: "Resultados y métricas", url: `${base}tecnologia/resultados/`, terms: "autonomía cobertura RF PDR TTFF pruebas ensayos" },
+        { title: "Firmware del collar Pirka", url: `${base}tecnologia/firmware/`, terms: "firmware embebido eventos STOP2 reposo consumo bateria bypass inercial acelerometro gnss posicion HDOP telemetria lorawan uplink downlink fPort RTC CRC32 memoria flash simulacion" },
         { title: "Plataforma de software", url: `${base}tecnologia/plataforma/`, terms: "backend ingesta frontend FastAPI React mapa geocercas stack API Python MQTT PostgreSQL worker WebSocket eventos" },
-        { title: "Frontend y visualización", url: `${base}tecnologia/plataforma/frontend/`, terms: "PWA React TypeScript mapas MapLibre alertas animales rodeos" },
+        { title: "Aplicación web de Manea", url: `${base}tecnologia/plataforma/#aplicacion-web`, terms: "frontend PWA React TypeScript mapas de calor tiempo real MapLibre geocercas alertas animales rodeos collares administración" },
         { title: "Estado del proyecto", url: `${base}proyecto/`, terms: "avance hoja ruta MVP hito piloto campo" },
         { title: "Consultas y colaboración", url: `${base}participar/`, terms: "formulario productor colaboración técnica contacto" },
       ];

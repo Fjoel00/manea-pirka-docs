@@ -1,7 +1,14 @@
 import { defineConfig } from "astro/config";
 
+const base = process.env.ASTRO_BASE || "/";
+const basePath = base.replace(/\/?$/, "/");
+
 export default defineConfig({
   output: "static",
   trailingSlash: "always",
-  base: process.env.ASTRO_BASE || "/",
+  base,
+  redirects: {
+    "/tecnologia/resultados": `${basePath}proyecto/`,
+    "/tecnologia/plataforma/frontend": `${basePath}tecnologia/plataforma/#aplicacion-web`,
+  },
 });

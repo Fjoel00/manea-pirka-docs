@@ -1,102 +1,83 @@
 ---
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 import ArchitectureExplorer from "../../../components/ArchitectureExplorer.astro";
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
+import PlatformApp from "../../../components/PlatformApp.astro";
+import "../../../components/diagram-theme.css";
+
+const stack = [
+  { title: "Red e integración", technologies: "ChirpStack · EMQX Cloud (MQTT)", purpose: "Recibe reportes LoRaWAN y entrega eventos al backend." },
+  { title: "Backend y API", technologies: "Python · FastAPI · SQLAlchemy async", purpose: "Procesa la telemetría y atiende las consultas de la app." },
+  { title: "Persistencia", technologies: "PostgreSQL · PostGIS", purpose: "Guarda ubicaciones, eventos, geocercas y comandos." },
+  { title: "Tiempo real", technologies: "Redis Pub/Sub · WebSocket", purpose: "Distribuye nuevas ubicaciones y eventos a la app." },
+  { title: "Aplicación web", technologies: "React · TypeScript · Vite · Tailwind CSS", purpose: "Interfaz PWA con MapLibre GL y react-map-gl para el mapa, TanStack Query para las consultas y React Router para la navegación." },
+];
 ---
 
 <SiteLayout
   title="Plataforma de Software"
-  description="Arquitectura interactiva de la plataforma backend y frontend de Manea-Pirka."
+  description="Explorá cómo Manea procesa la telemetría de Pirka y qué podés hacer en la aplicación web: mapa en tiempo real, geocercas y gestión del rodeo."
 >
-  <div class="page-intro">
+  <div class="page-intro diagram-theme">
     <a class="breadcrumb" href={import.meta.env.BASE_URL}>Inicio <span aria-hidden="true">/</span> Tecnología</a>
     <span class="section-eyebrow">Backend · Frontend · Tiempo real</span>
     <h1>Plataforma de software</h1>
-    <p>La plataforma recibe y procesa datos de los dispositivos, aplica reglas de geocerca y permite consultar la operación desde la aplicación web.</p>
+    <p>Del reporte del collar al mapa: el backend procesa la telemetría y evalúa geocercas; la aplicación web permite seguir el rodeo y revisar alertas.</p>
+    <a class="app-jump" href="#aplicacion-web">Ver la aplicación web <span aria-hidden="true">↓</span></a>
   </div>
 
   <section class="architecture-section" aria-labelledby="architecture-title">
-    <div class="section-heading">
-      <span class="section-eyebrow">Explorá la arquitectura</span>
-      <h2 id="architecture-title">Cómo se conectan los componentes</h2>
-      <p>Seleccioná un componente para enfocarlo y conocer su función. Podés regresar al diagrama para seguir explorando.</p>
-    </div>
-
     <ArchitectureExplorer />
   </section>
 
-  <section class="stack-section" aria-labelledby="stack-title">
+  <PlatformApp />
+
+  <section class="stack-section diagram-theme" aria-labelledby="stack-title">
     <div class="section-heading">
       <span class="section-eyebrow">Tecnologías principales</span>
       <h2 id="stack-title">Resumen del stack</h2>
-      <p>El backend convierte la telemetría del campo en ubicaciones, alertas de geocerca e históricos para el mapa. La ingesta y el despacho de comandos funcionan por separado de la API que usa la aplicación web.</p>
+      <p>Las tecnologías que conectan los reportes del collar con la aplicación web.</p>
     </div>
-    <div class="stack-grid">
-      <article><span>01</span><h3>Red e integración</h3><p>ChirpStack y EMQX Cloud (MQTT)</p></article>
-      <article><span>02</span><h3>Backend / API</h3><p>Python, FastAPI, SQLAlchemy async</p></article>
-      <article><span>03</span><h3>Persistencia</h3><p>PostgreSQL + PostGIS</p></article>
-      <article><span>04</span><h3>Tiempo real</h3><p>Redis Pub/Sub y WebSocket</p></article>
-      <article><span>05</span><h3>Frontend</h3><p>React, TypeScript, Vite, Tailwind CSS y MapLibre</p></article>
-    </div>
-  </section>
-
-  <section class="subpages" aria-labelledby="subpages-title">
-    <div class="section-heading">
-      <span class="section-eyebrow">Más información</span>
-      <h2 id="subpages-title">Conocé la aplicación web</h2>
-    </div>
-    <div class="subpage-grid">
-      <a href={`${base}tecnologia/plataforma/frontend/`}><strong>Frontend y visualización</strong><small>Mapas, PWA y funcionalidades <b aria-hidden="true">→</b></small></a>
-    </div>
+    <ul class="stack-grid" role="list">
+      {stack.map(({ title, technologies, purpose }, index) => (
+        <li class="stack-card">
+          <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{title}</h3>
+          <p class="stack-card__technologies">{technologies}</p>
+          <p>{purpose}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 </SiteLayout>
 
 <style>
-  .page-intro {
-    max-width: 58rem;
-    padding: 2.4rem 0 0.7rem;
+  .architecture-section, .stack-section {
+    max-width: 76rem;
+    margin-inline: auto;
   }
 
-  @media (min-width: 901px) {
-    .page-intro {
-      padding-top: 1.25rem;
-      padding-bottom: 0;
-    }
-
-    .breadcrumb {
-      margin-bottom: 0.75rem;
-    }
-
-    .page-intro p {
-      font-size: 0.92rem;
-    }
-
-    .architecture-section .section-heading {
-      margin: 1rem 0 0.6rem;
-    }
-
-    .architecture-section .section-heading p {
-      display: none;
-    }
+  .page-intro {
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: clamp(1.15rem, 2.6vw, 2.2rem) 0 .8rem;
   }
 
   .page-intro h1 {
     margin: 0.4rem 0 0.7rem;
+    color: var(--diagram-ink);
   }
 
   .page-intro p {
     max-width: 48rem;
     margin: 0;
-    color: #52606d;
+    color: var(--diagram-muted);
     font-size: 1.05rem;
   }
 
   .breadcrumb {
     display: block;
-    margin-bottom: 1.7rem;
-    color: #52606d;
+    margin-bottom: .7rem;
+    color: var(--md-default-fg-color--light);
     font-size: 0.78rem;
     text-decoration: none;
   }
@@ -106,122 +87,84 @@ const base = import.meta.env.BASE_URL.endsWith("/")
     color: #a0acaa;
   }
 
+  .app-jump {
+    display: inline-block;
+    margin-top: .55rem;
+    color: var(--diagram-accent);
+    font-size: .82rem;
+    font-weight: 750;
+    text-underline-offset: .2em;
+  }
+  .app-jump:hover { color: var(--diagram-ink); }
+  .app-jump:focus-visible { outline: 2px solid var(--diagram-accent); outline-offset: 3px; }
+
   .section-heading {
     max-width: 52rem;
-    margin: 2.4rem 0 1rem;
+    margin: 0 0 1rem;
   }
 
   .section-heading h2 {
     margin: 0.3rem 0 0.5rem;
+    color: var(--diagram-ink);
   }
 
   .section-heading p {
     margin: 0;
-    color: var(--md-default-fg-color--light);
+    color: var(--diagram-muted);
   }
 
   .section-eyebrow {
-    color: #ad5c00;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
+    color: var(--diagram-accent);
+    font: 600 .72rem/1.45 var(--diagram-mono);
+    letter-spacing: .09em;
     text-transform: uppercase;
   }
 
   .stack-section {
-    margin-top: 3rem;
+    margin-top: clamp(2rem, 4vw, 3.4rem);
   }
 
   .stack-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 0.9rem;
-  }
-
-  .stack-grid article {
-    position: relative;
-    padding: 1.2rem 1.25rem;
-    border: 1px solid #dfe8e5;
-    border-radius: 1rem;
-    background: linear-gradient(145deg, #fff, #f8fbfa);
-  }
-
-  .stack-grid article > span {
-    color: #c56e0d;
-    font-size: 0.72rem;
-    font-weight: 800;
-  }
-
-  .stack-grid h3 {
-    margin: 0.4rem 0 0.25rem;
-    font-size: 1rem;
-  }
-
-  .stack-grid p {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.3fr);
+    gap: .75rem;
     margin: 0;
-    color: #52606d;
-    font-size: 0.88rem;
+    padding: 0;
+    list-style: none;
   }
 
-  :global([data-md-color-scheme="slate"]) .stack-grid article,
-  :global([data-md-color-scheme="slate"]) .subpage-grid a {
-    border-color: var(--manea-card-border);
-    background: color-mix(in srgb, var(--manea-card-bg) 65%, var(--manea-green-deep));
+  .stack-card {
+    padding: 1rem;
+    border: 1px solid var(--diagram-line);
+    border-radius: .9rem;
+    background: linear-gradient(145deg, var(--diagram-paper), var(--diagram-soft));
   }
 
-  :global([data-md-color-scheme="slate"]) .stack-grid article > span,
-  :global([data-md-color-scheme="slate"]) .subpage-grid b {
-    color: var(--manea-amber);
+  .stack-card > span {
+    color: var(--diagram-accent);
+    font: 600 .7rem var(--diagram-mono);
   }
 
-  :global([data-md-color-scheme="slate"]) .stack-grid h3,
-  :global([data-md-color-scheme="slate"]) .subpage-grid strong {
-    color: var(--md-default-fg-color);
+  .stack-card h3 {
+    margin: 0.4rem 0 0.25rem;
+    color: var(--diagram-ink);
+    font-size: .96rem;
   }
 
-  :global([data-md-color-scheme="slate"]) .stack-grid p,
-  :global([data-md-color-scheme="slate"]) .subpage-grid small {
-    color: var(--md-default-fg-color--light);
+  .stack-card p {
+    margin: 0;
+    color: var(--diagram-muted);
+    font-size: .82rem;
+    line-height: 1.55;
   }
 
-  .subpages {
-    margin-top: 3rem;
-  }
+  .stack-card .stack-card__technologies { margin-bottom: .3rem; font-weight: 700; }
 
-  .subpage-grid {
-    max-width: 36rem;
+  @media (max-width: 1020px) {
+    .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stack-card:last-child { grid-column: 1 / -1; }
   }
-
-  .subpage-grid a {
-    display: grid;
-    gap: 0.35rem;
-    padding: 1.1rem 1.2rem;
-    border: 1px solid #dce5e2;
-    border-radius: 0.9rem;
-    background: #fff;
-    text-decoration: none;
-    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-  }
-
-  .subpage-grid a:hover {
-    transform: translateY(-2px);
-    border-color: #ffa02e;
-    box-shadow: 0 9px 22px rgba(0, 43, 38, 0.08);
-  }
-
-  .subpage-grid strong {
-    color: #173f38;
-  }
-
-  .subpage-grid small {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
-    color: #52606d;
-    font-size: 0.78rem;
-  }
-
-  .subpage-grid b {
-    color: #ad5c00;
+  @media (max-width: 540px) {
+    .stack-grid { grid-template-columns: 1fr; gap: .55rem; }
   }
 </style>

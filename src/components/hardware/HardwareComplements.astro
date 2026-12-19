@@ -1,0 +1,45 @@
+---
+import { hardwareBase } from "../../data/hardware";
+---
+
+<section class="hw-section hw-complements" aria-labelledby="hardware-complements-title">
+  <div class="hw-heading">
+    <span class="hw-kicker">03 / Diseño del sistema</span>
+    <h2 id="hardware-complements-title">Piezas que completan Manea</h2>
+    <p>El collar y el gateway se diseñan para acompañar el trabajo en el campo.</p>
+  </div>
+  <div class="hw-complements__grid">
+    <article class="hw-complement-card">
+      <div class="hw-complement-card__visual">
+        <img
+          src={`${hardwareBase}cad-collar-contrapeso.webp`}
+          width="643"
+          height="572"
+          loading="lazy"
+          decoding="async"
+          alt="Dos vistas CAD de la carcasa Pirka y su contrapeso inferior"
+        />
+      </div>
+      <div class="hw-complement-card__copy">
+        <h3>Carcasa y contrapeso de Pirka</h3>
+        <p>El contrapeso inferior ayuda a mantener el módulo orientado hacia arriba sobre el cuello del animal.</p>
+      </div>
+    </article>
+    <article class="hw-complement-card">
+      <div class="hw-complement-card__visual">
+        <img
+          src={`${hardwareBase}cad-gateway-manea.webp`}
+          width="630"
+          height="785"
+          loading="lazy"
+          decoding="async"
+          alt="Render CAD del gabinete estanco del gateway Manea"
+        />
+      </div>
+      <div class="hw-complement-card__copy">
+        <h3>Gabinete del gateway rural</h3>
+        <p>Carcasa estanca con parasol térmico, pensada para montaje en un mástil del establecimiento.</p>
+      </div>
+    </article>
+  </div>
+</section>

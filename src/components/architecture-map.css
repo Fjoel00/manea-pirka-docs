@@ -1,68 +1,208 @@
 /* The HTML nodes and SVG paths use the same coordinate system. */
 .architecture-explorer[data-map-layout] {
-  --map-surface: var(--manea-card-bg, white);
-  --map-field: color-mix(in srgb, var(--manea-green) 5%, var(--map-surface));
+  --map-surface: var(--diagram-paper);
+  --map-field: var(--diagram-soft);
   --map-node: var(--map-surface);
-  --map-ink: var(--manea-green-deep);
-  --map-muted: var(--md-default-fg-color--light);
-  --map-heading: var(--manea-green);
-  --map-border: var(--manea-card-border);
-  --map-accent-text: #925000;
-  --map-tint: var(--manea-track-bg);
-  --map-process-fill: color-mix(in srgb, var(--manea-green) 6%, transparent);
-  --map-process-border: color-mix(in srgb, var(--manea-green) 28%, transparent);
-  --map-telemetry: #a95700;
-  --map-live: #087a59;
-  --map-access: #00524a;
-  --map-control: #c26a0a;
+  --map-ink: var(--diagram-ink);
+  --map-muted: var(--diagram-muted);
+  --map-heading: var(--diagram-ink);
+  --map-border: var(--diagram-line);
+  --map-accent-text: var(--diagram-accent);
+  --map-tint: color-mix(in srgb, var(--diagram-icon) 10%, transparent);
+  --map-process-fill: color-mix(in srgb, var(--diagram-icon) 4%, transparent);
+  --map-process-border: color-mix(in srgb, var(--diagram-icon) 29%, var(--map-border));
+  --map-telemetry: #93602b;
+  --map-live: #247558;
+  --map-access: #446f61;
+  --map-control: #a45a08;
   --explorer-ink: var(--map-ink);
   --explorer-muted: var(--map-muted);
   --explorer-line: var(--map-border);
-  --explorer-amber: var(--md-accent-fg-color);
+  --explorer-amber: var(--diagram-amber);
 }
 
 [data-md-color-scheme="slate"] .architecture-explorer[data-map-layout] {
-  --map-surface: color-mix(in srgb, var(--manea-card-bg) 60%, var(--manea-green-deep));
-  --map-field: color-mix(in srgb, var(--manea-green-deep) 55%, #111a18);
-  --map-node: color-mix(in srgb, var(--map-surface) 75%, #41695d);
-  --map-ink: var(--md-default-fg-color);
-  --map-muted: color-mix(in srgb, var(--md-default-fg-color) 77%, #82a89a);
-  --map-heading: #c2e4d7;
-  --map-border: #436259;
-  --map-accent-text: var(--manea-amber);
-  --map-process-fill: color-mix(in srgb, #77bfaa 8%, transparent);
-  --map-process-border: #5a8478;
-  --map-telemetry: #ffb65d;
-  --map-live: #69d4a4;
-  --map-access: #a0c9c0;
-  --map-control: #ff9d37;
+  --map-telemetry: #dcb079;
+  --map-live: #7ec6a3;
+  --map-access: #9cbbad;
+  --map-control: #ffc273;
 }
 
-.architecture-explorer[data-map-layout] :is(.architecture-explorer__map-shell, .architecture-explorer__toolbar, .architecture-explorer__simulation, .architecture-explorer__detail) {
+.architecture-explorer[data-map-layout] :is(.architecture-explorer__toolbar, .architecture-explorer__simulation, .architecture-explorer__detail) {
   background: var(--map-surface);
   border-color: var(--map-border);
   color: var(--map-ink);
+}
+
+.architecture-explorer[data-map-layout] :is(.architecture-explorer__toolbar, .architecture-explorer__simulation) {
+  display: grid;
+  gap: .45rem;
+  padding: .85rem;
+  box-shadow: var(--diagram-panel-shadow);
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__map-shell {
+  padding: 0;
+  border: 1px dashed var(--map-border);
+  border-radius: 1rem;
+  background: var(--diagram-dots), var(--map-field);
+  box-shadow: none;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__map-title {
+  margin: 0;
+  padding: .75rem .9rem;
+  border-bottom: 1px dashed var(--map-border);
+  color: var(--map-accent-text);
+  font: 600 .66rem/1.45 var(--diagram-mono);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__map-legend {
+  gap: .25rem .9rem;
+  padding: .55rem .9rem .15rem;
+}
+
+.architecture-explorer[data-map-layout] :is(.legend-item, .architecture-explorer__map-note) {
+  color: var(--map-muted);
+  font-size: .73rem;
+  line-height: 1.4;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__map-note {
+  margin: 0;
+  padding: .5rem .9rem .7rem;
+  border-top: 1px dashed var(--map-border);
 }
 
 .architecture-explorer[data-map-layout] :is(h3, h4, .architecture-explorer__simulation-status strong) {
   color: var(--map-heading);
 }
 
-.architecture-explorer[data-map-layout] :is(.architecture-explorer__rail-eyebrow, .architecture-explorer__detail-eyebrow, .architecture-explorer__simulation-icon, .simulation-button span),
+.architecture-explorer[data-map-layout] :is(.architecture-explorer__rail-eyebrow, .architecture-explorer__detail-eyebrow, .architecture-explorer__mode span),
 .architecture-explorer[data-map-layout] .connection-list li::before {
   color: var(--map-accent-text);
 }
 
-.architecture-explorer[data-map-layout] :is(.architecture-explorer__mode, .simulation-button, .simulation-control, .architecture-explorer__detail-close, .technology-tags li, .architecture-explorer__map-toggle) {
-  color: var(--map-heading);
+.architecture-explorer[data-map-layout] :is(.architecture-explorer__rail-eyebrow, .architecture-explorer__detail-eyebrow) {
+  display: block;
+  margin-bottom: .18rem;
+  font: 600 .59rem/1.45 var(--diagram-mono);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__rail-heading h3 {
+  margin: 0 .1rem .1rem 0;
+  font-size: .99rem;
+  line-height: 1.25;
+}
+
+.architecture-explorer[data-map-layout] :is(.architecture-explorer__mode, .simulation-button, .simulation-control, .architecture-explorer__detail-close, .technology-tags :where(li), .architecture-explorer__map-toggle) {
+  color: var(--map-ink);
   border-color: var(--map-border);
-  background: var(--map-node);
+  background: var(--map-field);
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__modes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.architecture-explorer[data-map-layout] :is(.architecture-explorer__mode, .simulation-button, .simulation-control) {
+  min-height: 2.5rem;
+  padding: .35rem .45rem;
+  border-radius: .55rem;
+  font-size: .75rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__mode {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  background: transparent;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__mode span {
+  font: 600 .59rem var(--diagram-mono);
 }
 
 .architecture-explorer[data-map-layout] .architecture-explorer__mode[aria-pressed="true"] {
-  color: var(--manea-cream);
-  background: var(--manea-green);
-  border-color: var(--map-process-border);
+  color: #fff8e8;
+  background: var(--diagram-green);
+  border-color: var(--diagram-green);
+  box-shadow: inset 3px 0 var(--diagram-amber);
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__mode[aria-pressed="true"] span {
+  color: #ffd391;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__mode-description {
+  color: var(--map-muted);
+  font-size: .75rem;
+  line-height: 1.45;
+}
+
+.architecture-explorer[data-map-layout] :is(.architecture-explorer__mode, .simulation-button, .simulation-control, .architecture-explorer__map-toggle):not(:disabled):hover {
+  border-color: var(--map-accent-text);
+  transform: none;
+}
+
+.architecture-explorer[data-map-layout] :is(.simulation-button:not([aria-pressed="true"]), .simulation-control:not([data-sim-play])):not(:disabled):hover {
+  background: var(--diagram-hover);
+  color: var(--map-ink);
+}
+
+.architecture-explorer[data-map-layout] :is(button, .architecture-map-viewport):focus-visible {
+  outline: 2px solid var(--map-accent-text);
+  outline-offset: 2px;
+}
+
+.architecture-explorer[data-map-layout] .simulation-button[aria-pressed="true"] {
+  border-color: var(--map-accent-text);
+  background: color-mix(in srgb, var(--map-accent-text) 12%, var(--map-field));
+}
+
+.architecture-explorer[data-map-layout] .simulation-transport {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.45rem 2.45rem;
+  gap: .3rem;
+}
+
+.architecture-explorer[data-map-layout] .simulation-control {
+  width: auto;
+  padding: .25rem;
+}
+
+.architecture-explorer[data-map-layout] .simulation-control[data-sim-play]:not(:disabled) {
+  background: var(--diagram-green);
+  color: #fff8e8;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__simulation-status {
+  min-height: 4.75rem;
+  margin-top: .1rem;
+  padding: .55rem .6rem;
+  border-left: 2px solid var(--diagram-amber);
+  border-radius: .35rem;
+  background: var(--map-field);
+  color: var(--map-muted);
+  font-size: .75rem;
+  line-height: 1.45;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__simulation-status strong {
+  font-size: .77rem;
+}
+
+.architecture-explorer[data-map-layout] .architecture-explorer__simulation-note {
+  margin: 0;
+  color: var(--map-muted);
+  font-size: .68rem;
+  line-height: 1.35;
 }
 
 .architecture-explorer[data-map-layout] .architecture-explorer__simulation-placeholder {
@@ -71,14 +211,14 @@
 
 .architecture-explorer[data-map-layout] .architecture-map {
   aspect-ratio: var(--map-wide-ratio);
-  background: radial-gradient(ellipse at 55% 55%, var(--map-process-fill), transparent 67%), var(--map-field);
+  background: none;
   border: 0;
+  border-radius: 0;
   container-type: inline-size;
 }
 
 .architecture-explorer[data-map-layout="flow"] .architecture-map {
-  aspect-ratio: var(--map-flow-ratio);
-  min-height: 900px;
+  height: clamp(56.25rem, 250vw, 70rem);
 }
 
 .architecture-explorer[data-map-layout="wide"] .architecture-map {
@@ -93,10 +233,11 @@
 
 .architecture-explorer[data-map-expanded] .architecture-map {
   min-width: 730px;
+  background: var(--diagram-dots), var(--map-field);
 }
 
 .architecture-explorer[data-map-layout] .architecture-explorer__map-toggle {
-  margin: .15rem 0 .55rem;
+  margin: .45rem .9rem 0;
   padding: .35rem .65rem;
   border: 1px solid var(--map-border);
   border-radius: .5rem;
@@ -122,15 +263,9 @@
   color: var(--map-ink);
   background: var(--map-node);
   border: 1px solid var(--map-border);
-  border-radius: clamp(.45rem, 1.1cqw, .9rem);
-  box-shadow: 0 3px 10px rgb(0 31 27 / .1);
+  border-radius: .65rem;
+  box-shadow: var(--diagram-node-shadow);
   pointer-events: auto;
-}
-
-.architecture-explorer[data-map-layout] .architecture-node:focus-visible,
-.architecture-explorer[data-map-layout] .architecture-node:hover,
-.architecture-explorer[data-map-layout] .architecture-node.is-selected {
-  border-color: var(--md-accent-fg-color);
 }
 
 .architecture-explorer[data-map-layout="flow"] .architecture-node {
@@ -142,13 +277,13 @@
 
 .architecture-explorer[data-map-layout] .architecture-node__icon {
   position: relative;
-  width: clamp(1.2rem, 3.1cqw, 2.25rem);
+  width: clamp(1.15rem, 2.7cqw, 1.6rem);
   height: auto;
   aspect-ratio: 1;
   flex: none;
   background: var(--map-tint);
-  color: var(--map-heading);
-  border-radius: .55rem;
+  color: var(--diagram-icon);
+  border-radius: .48rem;
 }
 
 .architecture-explorer[data-map-layout] .architecture-node__icon svg {
@@ -169,30 +304,24 @@
   line-height: 1.22;
 }
 
-.architecture-explorer[data-map-layout="flow"] .architecture-node strong { font-size: clamp(.72rem, 3cqw, .9rem); }
-.architecture-explorer[data-map-layout="flow"] .architecture-node small { font-size: clamp(.59rem, 2.5cqw, .75rem); }
-.architecture-explorer[data-map-layout="flow"] .architecture-node__icon { width: clamp(1.45rem, 7cqw, 2.25rem); }
+.architecture-explorer[data-map-layout="flow"] .architecture-node strong { font-size: clamp(.77rem, 3cqw, .9rem); }
+.architecture-explorer[data-map-layout="flow"] .architecture-node small { font-size: clamp(.62rem, 2.5cqw, .75rem); }
+.architecture-explorer[data-map-layout="flow"] .architecture-node__icon { width: clamp(1.45rem, 5cqw, 1.75rem); }
 
 .architecture-explorer[data-map-layout] .architecture-node--device {
-  background: color-mix(in srgb, var(--manea-amber) 12%, var(--map-node));
-  border-color: color-mix(in srgb, var(--manea-amber) 68%, var(--map-border));
-  border-radius: .95rem .95rem .55rem .95rem;
-}
-
-.architecture-explorer[data-map-layout] :is(.architecture-node--device, .architecture-node--network) .architecture-node__icon {
-  background: color-mix(in srgb, var(--manea-amber) 16%, transparent);
-  color: var(--map-accent-text);
+  border-color: var(--map-accent-text);
+  border-style: dashed;
 }
 
 .architecture-explorer[data-map-layout] .architecture-node--core {
-  background: var(--manea-green);
-  border-color: var(--map-process-border);
-  color: var(--manea-cream);
+  background: var(--diagram-green);
+  border-color: var(--diagram-green);
+  color: #fff8e8;
 }
 
-.architecture-explorer[data-map-layout] .architecture-node--core :is(small, .architecture-node__icon) { color: #e4f2ed; }
+.architecture-explorer[data-map-layout] .architecture-node--core small { color: #fff8e8; }
+.architecture-explorer[data-map-layout] .architecture-node--core .architecture-node__icon { background: rgb(255 255 255 / .13); color: #fff4dd; }
 .architecture-explorer[data-map-layout] .architecture-node--client {
-  background: color-mix(in srgb, var(--map-live) 10%, var(--map-node));
   border-color: var(--map-process-border);
 }
 
@@ -202,15 +331,18 @@
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: clamp(.25rem, .65cqw, .65rem);
   row-gap: .12rem;
-  background: color-mix(in srgb, var(--map-access) 8%, var(--map-node));
+  border-color: var(--map-process-border);
 }
 
 .architecture-explorer[data-map-layout] .architecture-node__category {
   grid-column: 1 / -1;
-  color: var(--map-heading);
-  font-size: clamp(.49rem, .81cqw, .66rem);
-  font-weight: 750;
-  line-height: 1;
+  justify-self: start;
+  padding: .11rem .23rem;
+  border: 1px solid var(--map-border);
+  border-radius: .25rem;
+  background: var(--map-field);
+  color: var(--map-accent-text);
+  font: 600 clamp(.47rem, .76cqw, .62rem)/1.1 var(--diagram-mono);
 }
 
 @container (max-width: 840px) {
@@ -236,7 +368,6 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: 1fr auto;
-  background: color-mix(in srgb, var(--map-live) 7%, var(--map-node));
   border-color: var(--map-process-border);
 }
 
@@ -247,7 +378,8 @@
   gap: .24rem;
   padding: .23rem .3rem;
   border: 1px dashed var(--map-process-border);
-  border-radius: .42rem;
+  border-radius: .25rem;
+  background: var(--map-field);
   color: var(--map-heading);
   font-size: clamp(.54rem, .86cqw, .68rem);
   font-weight: 750;
@@ -257,11 +389,26 @@
 .architecture-explorer[data-map-layout="flow"] .architecture-node__module { font-size: .65rem; }
 .architecture-node__module svg { width: .9rem; height: .9rem; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7px; }
 .architecture-explorer[data-map-layout] .architecture-node__module.is-active {
-  border-color: var(--md-accent-fg-color);
-  background: color-mix(in srgb, var(--manea-amber) 15%, transparent);
+  border-color: var(--map-accent-text);
+  background: color-mix(in srgb, var(--diagram-amber) 15%, var(--map-node));
 }
 
-.architecture-explorer[data-map-layout] .architecture-node.is-dimmed:not(:is(:hover, :focus-visible)) { opacity: .55; }
+.architecture-explorer[data-map-layout] .architecture-node.is-dimmed:not(:is(:hover, :focus-visible)) {
+  opacity: 1;
+  background: var(--map-field);
+  border-color: var(--map-border);
+  color: var(--map-ink);
+  box-shadow: none;
+}
+.architecture-explorer[data-map-layout] .architecture-node--core.is-dimmed:not(:is(:hover, :focus-visible)) small { color: var(--map-muted); }
+.architecture-explorer[data-map-layout] .architecture-node--core.is-dimmed:not(:is(:hover, :focus-visible)) .architecture-node__icon { color: var(--diagram-icon); background: var(--map-tint); }
+
+.architecture-explorer[data-map-layout] .architecture-node:is(:focus-visible, :hover, .is-selected, .is-connected, .is-flow-active),
+.architecture-explorer[data-map-layout][data-simulation] .architecture-node:not(.is-dimmed) {
+  border-color: var(--map-accent-text);
+  box-shadow: var(--diagram-highlight);
+}
+
 .architecture-explorer[data-map-layout] .architecture-map__backend-boundary {
   display: block;
   fill: var(--map-process-fill);
@@ -270,27 +417,28 @@
 }
 .architecture-explorer[data-map-layout] .architecture-map__backend-label {
   display: block;
-  fill: var(--map-heading);
-  font-size: 13px;
-  letter-spacing: 1.35px;
+  fill: var(--map-accent-text);
+  font: 600 12px var(--diagram-mono);
+  letter-spacing: .65px;
 }
 
 .architecture-explorer[data-map-layout="wide"] .map-geometry--flow,
 .architecture-explorer[data-map-layout="flow"] .map-geometry--wide { display: none; }
 
-.map-line--telemetry { color: var(--map-telemetry); --map-dash: 8 5; --map-weight: 2.1px; }
-.map-line--live { color: var(--map-live); --map-dash: 3 5; --map-weight: 2.6px; }
-.map-line--access { color: var(--map-access); --map-weight: 1.85px; }
-.map-line--control { color: var(--map-control); --map-weight: 2.8px; }
+.map-line--telemetry { color: var(--map-telemetry); --map-dash: 7 5; --map-weight: 1.65px; }
+.map-line--live { color: var(--map-live); --map-dash: 2 5; --map-weight: 2px; }
+.map-line--access { color: var(--map-access); --map-weight: 1.55px; }
+.map-line--control { color: var(--map-control); --map-weight: 2px; }
 
 .architecture-explorer[data-map-layout] :is(.architecture-edge, .architecture-edge.is-active, .architecture-edge.is-connected) {
-  opacity: 1;
+  opacity: .82;
   stroke: currentColor;
   stroke-width: var(--map-weight);
   stroke-dasharray: var(--map-dash, none);
   filter: none;
 }
 .architecture-explorer[data-map-layout] .architecture-edge { pointer-events: stroke; }
+.architecture-explorer[data-map-layout] .architecture-edge.is-connected { opacity: 1; stroke-width: calc(var(--map-weight) + .6px); }
 .architecture-explorer[data-map-layout] .architecture-edge.map-line--record { stroke-dasharray: 2 4; opacity: .8; }
 .architecture-explorer[data-map-layout] .architecture-pulse { fill: currentColor; filter: none; }
 
@@ -298,6 +446,14 @@
 .architecture-explorer[data-map-layout] .map-key { display: block; width: 1.72rem; min-width: 1.72rem; height: .67rem; }
 .map-key path { stroke: currentColor; stroke-width: var(--map-weight); stroke-dasharray: var(--map-dash, none); fill: none; }
 .map-key .map-key__arrow { fill: currentColor; stroke: none; }
+
+@media (max-width: 760px) {
+  .architecture-explorer[data-map-layout] :is(.architecture-explorer__mode, .simulation-button, .simulation-control, .architecture-explorer__map-toggle) { min-height: 2.75rem; }
+}
+
+@media (max-width: 600px) {
+  .architecture-explorer[data-map-layout] .architecture-explorer__simulation-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* Keep the native modal and its focus handling; only the placement changes. */
 @media (max-width: 729px) and (orientation: portrait) {

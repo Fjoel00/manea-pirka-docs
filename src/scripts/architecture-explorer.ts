@@ -35,6 +35,7 @@ export function initializeArchitectureExplorer(): void {
     const playButton = getElement<HTMLButtonElement>(root, "[data-sim-play]");
     const pauseButton = getElement<HTMLButtonElement>(root, "[data-sim-pause]");
     const resetButton = getElement<HTMLButtonElement>(root, "[data-sim-reset]");
+    const simulationButtons = root.querySelectorAll<HTMLButtonElement>("[data-sim-start]");
     const detailPanel = getElement<HTMLDialogElement>(root, "[data-node-detail]");
     const detailContent = getElement<HTMLElement>(root, "[data-detail-content]");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -207,6 +208,9 @@ export function initializeArchitectureExplorer(): void {
 
     function updateSimulationControls(): void {
       const hasSimulation = simulationId !== null;
+      simulationButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(hasSimulation && button.dataset.simStart === simulationId));
+      });
       if (playButton) {
         playButton.disabled = !hasSimulation || playing;
         playButton.setAttribute("aria-label", playing ? "Simulación en curso" : "Reproducir simulación");
@@ -397,7 +401,7 @@ export function initializeArchitectureExplorer(): void {
     detailPanel?.addEventListener("click", (event) => {
       if (event.target === detailPanel) closeDetails();
     });
-    root.querySelectorAll<HTMLButtonElement>("[data-sim-start]").forEach((button) => {
+    simulationButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const id = button.dataset.simStart;
         startSimulation(id === "geofence-exit" ? "geofence-exit" : "gps");

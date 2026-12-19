@@ -9,15 +9,12 @@ sitio-publico/
 ├── .github/workflows/deploy-docs.yml   # Despliegue automático a GitHub Pages
 ├── docs/
 │   ├── assets/                         # Logos, renders del collar y fotos editoriales
-│   ├── datos/resultados.json           # Datos editables para los gráficos Chart.js
-│   ├── javascripts/charts.js           # Renderizado interactivo de métricas
 │   ├── javascripts/colaborar.js        # Lógica del formulario de consultas y MVP
 │   ├── stylesheets/manea.css           # Identidad visual (#00453D, #FFA02E, #FAF4DC)
 │   ├── index.md                        # Portada centrada en consumo y objetivos
-│   ├── tecnologia/                     # Arquitectura, resultados y plataforma
+│   ├── tecnologia/                     # Arquitectura y plataforma
 │   │   ├── plataforma/                 # Backend / Frontend / Infraestructura
-│   │   ├── arquitectura.md             # Arquitectura funcional y diagramas Mermaid
-│   │   └── resultados.md               # Gráficos interactivos y métricas
+│   │   └── arquitectura.md             # Arquitectura funcional
 │   ├── proyecto/index.md               # Avance y hoja de ruta
 │   └── participar/index.md             # Consultas, problemas reales y MVP
 ├── COMO-CONTRIBUIR.md                  # Guía directa para colaboradores del repo

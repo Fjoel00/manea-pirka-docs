@@ -210,7 +210,7 @@ export const architectureNodes: ArchitectureNode[] = [
   {
     id: "event-worker",
     title: "Telemetry Event Worker",
-    subtitle: "Proceso · ingesta MQTT",
+    subtitle: "Ingesta MQTT",
     icon: "worker",
     variant: "service",
     responsibility: "Proceso independiente que consume y deduplica eventos MQTT, valida y decodifica telemetría, asocia dispositivos con animales, procesa ubicaciones y evalúa geocercas. Persiste los cambios y publica actualizaciones realtime después del commit.",
@@ -243,7 +243,8 @@ export const architectureNodes: ArchitectureNode[] = [
   {
     id: "redis",
     title: "Redis Pub/Sub",
-    subtitle: "Ubicaciones",
+    mapTitle: "Redis",
+    subtitle: "Pub/Sub",
     icon: "realtime",
     variant: "storage",
     responsibility: "Infraestructura compartida. Recibe del Telemetry Event Worker las actualizaciones publicadas después del commit y las entrega por Pub/Sub a FastAPI.",

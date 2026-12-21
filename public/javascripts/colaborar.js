@@ -8,8 +8,8 @@
   // =========================================================================
   const CONFIG = {
     FORMSPREE_ENDPOINT: "",
-    CONTACT_EMAIL: "",
-    WHATSAPP_NUMBER: "", // Ej: "5493510000000" (sin +, espacios ni guiones)
+    CONTACT_EMAIL: "contacto.manea.agro@gmail.com",
+    WHATSAPP_NUMBER: "5492657390802", // +54 9 2657 390802
   };
 
   function buildSummary(form) {

@@ -1,6 +1,6 @@
 # Sitio Astro
 
-Astro genera las páginas públicas de **Inicio**, **Tecnología**, **Proyecto** y **Participar**. Las páginas de contenido reutilizan los Markdown existentes en `docs/`, mientras Astro controla las rutas, navegación y componentes de interfaz.
+Astro genera las páginas públicas de **Inicio**, **Proyecto** (Cómo funciona, Hardware, Firmware y Plataforma) y **Participar**. Las páginas de contenido reutilizan los Markdown existentes en `docs/`, mientras Astro controla las rutas, navegación y componentes de interfaz.
 
 ## Requisitos
 
@@ -29,4 +29,4 @@ Los archivos Markdown fuente y `mkdocs.yml` permanecen disponibles. Los assets, 
 
 ## Actualizar los renders de Hardware
 
-La página de Hardware de Astro usa los WebP de `public/assets/hardware/` y la geometría de `src/data/hardware-images.json`. Ambos se regeneran con `python3 scripts/prepare-hardware-assets.py` (requiere Pillow y la entrega de ingeniería local). Las tres fuentes `05-pcb-*.png` se guardan en `entrega-web-hardware/pcb/`. Revisá los recortes, los indicadores y la supresión de leyendas de pines antes de publicar una revisión nueva. El build no necesita Python ni acceso a la entrega privada: no incorpores los PNG originales, las referencias internas ni los CAD al repositorio público.
+La página de Hardware de Astro usa los WebP de `public/assets/hardware/` y la geometría de `src/data/hardware-images.json`. Ambos se regeneran con `python3 scripts/prepare-hardware-assets.py` (requiere Pillow y la entrega de ingeniería local). Las fuentes del visor se guardan en `entrega-web-hardware/pcb/`; la del dorso es `PCB_3D_Bottom.png`. Revisá los recortes, los indicadores y la supresión de leyendas de pines antes de publicar una revisión nueva. El build no necesita Python ni acceso a la entrega privada: no incorpores los PNG originales, las referencias internas ni los CAD al repositorio público.

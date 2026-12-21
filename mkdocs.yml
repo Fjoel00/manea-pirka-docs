@@ -39,13 +39,11 @@ theme:
 
 nav:
   - Inicio: index.md
-  - Tecnología:
+  - Proyecto:
       - Cómo funciona: tecnologia/arquitectura.md
       - Plataforma (Backend & Frontend):
           - Resumen Tecnológico: tecnologia/plataforma/index.md
           - Frontend y Visualización: tecnologia/plataforma/frontend.md
-  - Proyecto:
-      - Estado y Hoja de Ruta: proyecto/index.md
   - Participar:
       - Consultas y Colaboración: participar/index.md
 

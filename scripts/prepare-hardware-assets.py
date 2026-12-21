@@ -13,7 +13,7 @@ MANIFEST = ROOT / "src/data/hardware-images.json"
 PARTS = json.loads((SOURCE / "references/parts.json").read_text(encoding="utf-8"))
 PCB_SOURCES = {
     "front": SOURCE / "pcb/05-pcb-3d-frente.png",
-    "back": SOURCE / "pcb/05-pcb-layout-kicad.png",
+    "back": SOURCE / "pcb/PCB_3D_Bottom.png",
     "perspective": SOURCE / "pcb/05-pcb-3d-isometrica.png",
 }
 

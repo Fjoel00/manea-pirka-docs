@@ -44,7 +44,7 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
         <nav class="site-nav" id="site-navigation" aria-label="Navegación principal">
           <a href={base} aria-current={currentPath === "/" ? "page" : undefined}>Inicio</a>
           <details class="site-nav__group">
-            <summary aria-current={currentPath.startsWith("/tecnologia/") ? "page" : undefined}>Tecnología</summary>
+            <summary aria-current={currentPath.startsWith("/tecnologia/") ? "page" : undefined}>Proyecto</summary>
             <div class="site-nav__submenu">
               <a href={`${base}tecnologia/arquitectura/`} aria-current={currentPath === "/tecnologia/arquitectura/" ? "page" : undefined}>Cómo funciona</a>
               <a href={`${base}tecnologia/hardware/`} aria-current={currentPath === "/tecnologia/hardware/" ? "page" : undefined}>Hardware</a>
@@ -52,7 +52,6 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
               <a href={`${base}tecnologia/plataforma/`} aria-current={currentPath === "/tecnologia/plataforma/" ? "page" : undefined}>Plataforma</a>
             </div>
           </details>
-          <a href={`${base}proyecto/`} aria-current={currentPath === "/proyecto/" ? "page" : undefined}>Proyecto</a>
           <a href={`${base}participar/`} aria-current={currentPath === "/participar/" ? "page" : undefined}>Participar</a>
         </nav>
         <div class="site-tools">
@@ -112,7 +111,6 @@ const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL, "/");
         { title: "Firmware del collar Pirka", url: `${base}tecnologia/firmware/`, terms: "firmware embebido eventos STOP2 reposo consumo bateria bypass inercial acelerometro gnss posicion HDOP telemetria lorawan uplink downlink fPort RTC CRC32 memoria flash simulacion" },
         { title: "Plataforma de software", url: `${base}tecnologia/plataforma/`, terms: "backend ingesta frontend FastAPI React mapa geocercas stack API Python MQTT PostgreSQL worker WebSocket eventos" },
         { title: "Aplicación web de Manea", url: `${base}tecnologia/plataforma/#aplicacion-web`, terms: "frontend PWA React TypeScript mapas de calor tiempo real MapLibre geocercas alertas animales rodeos collares administración" },
-        { title: "Estado del proyecto", url: `${base}proyecto/`, terms: "avance hoja ruta MVP hito piloto campo" },
         { title: "Consultas y colaboración", url: `${base}participar/`, terms: "formulario productor colaboración técnica contacto" },
       ];
       const search = document.querySelector<HTMLDetailsElement>(".site-search");

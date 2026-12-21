@@ -15,7 +15,6 @@ sitio-publico/
 │   ├── tecnologia/                     # Arquitectura y plataforma
 │   │   ├── plataforma/                 # Backend / Frontend / Infraestructura
 │   │   └── arquitectura.md             # Arquitectura funcional
-│   ├── proyecto/index.md               # Avance y hoja de ruta
 │   └── participar/index.md             # Consultas, problemas reales y MVP
 ├── COMO-CONTRIBUIR.md                  # Guía directa para colaboradores del repo
 ├── mkdocs.yml                          # Configuración de MkDocs Material

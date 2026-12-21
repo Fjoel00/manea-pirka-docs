@@ -18,7 +18,7 @@ hide:
       tus animales en campos extensos, anticipar problemas y ahorrar tiempo en cada recorrida.
     </p>
     <div class="manea-hero__actions">
-      <a href="proyecto/" class="manea-btn manea-btn--primary">Ver Avance del Proyecto</a>
+      <a href="tecnologia/arquitectura/" class="manea-btn manea-btn--primary">Conocé el proyecto</a>
       <a href="participar/" class="manea-btn manea-btn--outline">Consultas y MVP Real</a>
     </div>
   </div>
@@ -103,6 +103,5 @@ El foco principal del collar es lograr la **máxima duración de batería posibl
 
 ## Explorá el Proyecto
 
-- **¿Querés ver qué tanto avanzamos?** Visitá [Estado y Hoja de Ruta](proyecto/index.md).
-- **¿Querés conocer la tecnología?** Mirá [Cómo funciona](tecnologia/arquitectura.md) y [Plataforma (Backend & Frontend)](tecnologia/plataforma/index.md).
+- **¿Querés conocer el proyecto?** Mirá [Cómo funciona](tecnologia/arquitectura.md), [Hardware](tecnologia/hardware/) y [Plataforma (Backend & Frontend)](tecnologia/plataforma/index.md).
 - **¿Tenés campo para probar el MVP o querés aportar desde lo técnico?** Completá el formulario en [Consultas y Colaboración](participar/index.md).

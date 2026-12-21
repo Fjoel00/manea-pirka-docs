@@ -99,9 +99,9 @@ const pcbHotspots: Record<PcbViewId, PcbHotspot[]> = {
     { id: "diagnostic", name: "Interfaz de diagnóstico", detail: "Conexión para diagnóstico y pruebas de banco.", x: 0.66, y: 0.10 },
   ],
   back: [
-    { id: "back-diagnostic", name: "Puntos de diagnóstico", detail: "Puntos de acceso para comprobar señales durante las pruebas de banco.", x: 0.67, y: 0.52 },
-    { id: "back-programming", name: "Conexiones de programación", detail: "Pads de servicio para programar y revisar la placa durante el desarrollo.", x: 0.47, y: 0.13 },
-    { id: "back-tests", name: "Pistas y conexiones", detail: "El trazado conecta las distintas etapas funcionales de la placa.", x: 0.68, y: 0.73 },
+    { id: "back-diagnostic", name: "Puntos de diagnóstico", detail: "Puntos de acceso para comprobar señales durante las pruebas de banco.", x: 0.92, y: 0.49 },
+    { id: "back-programming", name: "Conexiones de programación", detail: "Pads de servicio para programar y revisar la placa durante el desarrollo.", x: 0.53, y: 0.10 },
+    { id: "back-tests", name: "Pistas y conexiones", detail: "El trazado conecta las distintas etapas funcionales de la placa.", x: 0.71, y: 0.76 },
     { id: "back-revision", name: "Identidad Manea", detail: "La marca Manea identifica la placa propia diseñada para el collar Pirka v1.0.", x: 0.43, y: 0.28 },
   ],
   perspective: [],

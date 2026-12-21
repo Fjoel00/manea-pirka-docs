@@ -8,7 +8,7 @@ export default defineConfig({
   trailingSlash: "always",
   base,
   redirects: {
-    "/tecnologia/resultados": `${basePath}proyecto/`,
+    "/tecnologia/resultados": `${basePath}tecnologia/arquitectura/`,
     "/tecnologia/plataforma/frontend": `${basePath}tecnologia/plataforma/#aplicacion-web`,
   },
 });

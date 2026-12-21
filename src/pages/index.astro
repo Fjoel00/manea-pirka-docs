@@ -132,6 +132,32 @@ const integrations = [
       <a href={`${base}tecnologia/hardware/`}><span>03</span><strong>Hardware del collar</strong><small>Explorá el diseño de Pirka <b aria-hidden="true">→</b></small></a>
     </div>
   </section>
+
+  <section class="home-section team-section" aria-labelledby="team-title">
+    <div class="section-heading">
+      <span class="section-eyebrow">Detrás de Manea</span>
+      <h2 id="team-title">Quiénes creamos el proyecto</h2>
+      <p>Unimos desarrollo de software y electrónica para llevar Manea del prototipo al campo.</p>
+    </div>
+    <div class="team-grid">
+      <article class="team-card">
+        <img src={`${base}assets/team/juan.jpeg`} width="1728" height="2304" alt="Juan, co-creador de Manea" loading="lazy" decoding="async" />
+        <div class="team-card__copy">
+          <h3>Juan Ignacio Rossi</h3>
+          <span class="team-card__role">Plataforma e infraestructura</span>
+          <p>Responsable del desarrollo del backend y el frontend, y de la infraestructura de comunicación: MQTT, ChirpStack y los servicios que conectan el collar con la plataforma.</p>
+        </div>
+      </article>
+      <article class="team-card">
+        <img src={`${base}assets/team/joel.jpeg`} width="1728" height="2304" alt="Joel, co-creador de Manea" loading="lazy" decoding="async" />
+        <div class="team-card__copy">
+          <h3>Joel Figueroa</h3>
+          <span class="team-card__role">Hardware y firmware</span>
+          <p>Responsable del diseño del hardware y del firmware del collar Pirka, desde la electrónica hasta el software integrado en el dispositivo.</p>
+        </div>
+      </article>
+    </div>
+  </section>
 </SiteLayout>
 
 <style>
@@ -256,6 +282,21 @@ const integrations = [
   .explore-grid b { color: var(--home-accent); }
   :global([data-md-color-scheme="slate"]) .explore-grid a { border-color: #35423f; background: linear-gradient(145deg, #1e2925, #17221f); }
 
+  .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .team-card {
+    display: grid;
+    grid-template-columns: minmax(8rem, .7fr) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--manea-card-border);
+    border-radius: 1rem;
+    background: var(--home-paper);
+  }
+  .team-card img { display: block; width: 100%; height: 100%; min-height: 15rem; object-fit: cover; object-position: center 35%; }
+  .team-card__copy { align-self: center; padding: clamp(.9rem, 2vw, 1.4rem); }
+  .team-card h3 { margin: 0 0 .15rem; color: var(--home-ink); font-size: 1.2rem; }
+  .team-card__role { color: var(--home-accent); font-size: .8rem; font-weight: 750; }
+  .team-card p { margin: .65rem 0 0; color: var(--home-muted); font-size: .88rem; line-height: 1.55; }
+
   @media (max-width: 1050px) {
     .home-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -268,10 +309,13 @@ const integrations = [
     .home-hero .manea-hero-banner__content { width: 100%; padding: clamp(1.1rem, 4vw, 1.75rem); }
     .home-hero .manea-hero-banner__content h1 { font-size: clamp(2rem, 6vw, 3.2rem) !important; }
     .home-integrations { grid-template-columns: minmax(0, 1fr); }
+    .team-grid { grid-template-columns: minmax(0, 1fr); }
   }
 
   @media (max-width: 520px) {
     .home-goals, .home-invitation { grid-template-columns: minmax(0, 1fr); }
     .home-invitation a { justify-self: start; }
+    .team-card { grid-template-columns: minmax(0, 1fr); }
+    .team-card img { aspect-ratio: 4 / 3; min-height: 0; }
   }
 </style>
